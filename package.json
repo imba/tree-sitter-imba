@@ -9,6 +9,8 @@
     "wasm": "wireit",
     "pg": "wireit",
     "test": "wireit",
+    "test:corpus": "tree-sitter test",
+    "test:parser-metrics": "node scripts/check-parser-metrics.js",
     "only": "npm run test --watch -- -f only -d"
   },
   "wireit": {
@@ -48,7 +50,7 @@
       ]
     },
     "test": {
-      "command": "tree-sitter test",
+      "command": "tree-sitter test && node scripts/check-parser-metrics.js",
       "dependencies": [
         "generate-grammar"
       ],

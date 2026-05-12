@@ -435,7 +435,7 @@ module.exports = grammar
 		
 		call_expression: do choice
 			prec 'call', seq
-				field('function', $1.expression_statement),
+				field('function', $1.primary_expression),
 				field 'arguments', choice
 					$1.arguments
 					# $1.parenless_args
@@ -706,7 +706,7 @@ module.exports = grammar
 
 	
 		member_expression: do prec('member', seq(
-			field('object', choice($1.expression_statement, $1.primary_expression))
+			field('object', $1.primary_expression)
 			choice('.', field('optional_chain', $1.optional_chain))
 			field('property', choice(
 				$1.private_property_identifier,
@@ -715,7 +715,7 @@ module.exports = grammar
 		))
 
 		subscript_expression: do prec.right('member', seq(
-			field('object', choice($1.expression_statement, $1.primary_expression))
+			field('object', $1.primary_expression)
 			optional(field('optional_chain', $1.optional_chain))
 			'[', field('index', $1.expression_statement), ']'
 		))

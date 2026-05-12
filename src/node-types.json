@@ -498,7 +498,7 @@
         "required": true,
         "types": [
           {
-            "type": "expression_statement",
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -1035,7 +1035,7 @@
         "required": true,
         "types": [
           {
-            "type": "expression_statement",
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -1555,7 +1555,7 @@
         "required": true,
         "types": [
           {
-            "type": "expression_statement",
+            "type": "primary_expression",
             "named": true
           }
         ]

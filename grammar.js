@@ -492,7 +492,7 @@ module.exports = grammar(
 		
 		call_expression: function(_0) { return choice(
 			prec('call',seq(
-				field('function',_0.expression_statement),
+				field('function',_0.primary_expression),
 				field('arguments',choice(
 					_0.arguments
 				// $1.parenless_args
@@ -806,7 +806,7 @@ module.exports = grammar(
 		
 		
 		member_expression: function(_0) { return prec('member',seq(
-			field('object',choice(_0.expression_statement,_0.primary_expression)),
+			field('object',_0.primary_expression),
 			choice('.',field('optional_chain',_0.optional_chain)),
 			field('property',choice(
 				_0.private_property_identifier,
@@ -815,7 +815,7 @@ module.exports = grammar(
 		)); },
 		
 		subscript_expression: function(_0) { return prec.right('member',seq(
-			field('object',choice(_0.expression_statement,_0.primary_expression)),
+			field('object',_0.primary_expression),
 			optional(field('optional_chain',_0.optional_chain)),
 			'[',field('index',_0.expression_statement),']'
 		)); },

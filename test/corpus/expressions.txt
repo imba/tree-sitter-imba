@@ -324,3 +324,74 @@ method("test", do 1)
   (comment)
   (comment)
   (comment))
+
+================================================================================
+Chained calls, members, and subscripts
+================================================================================
+
+user.profile.name
+user.profile().name
+user.profile[0].name
+user..profile()
+method(1).another(2)
+object.method(arg).property
+fn(do 1)
+a = method(1).value
+--------------------------------------------------------------------------------
+
+(program
+  (member_expression
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (property_identifier))
+  (member_expression
+    (call_expression
+      (member_expression
+        (identifier)
+        (property_identifier))
+      (arguments))
+    (property_identifier))
+  (member_expression
+    (subscript_expression
+      (member_expression
+        (identifier)
+        (property_identifier))
+      (number))
+    (property_identifier))
+  (call_expression
+    (member_expression
+      (identifier)
+      (optional_chain)
+      (property_identifier))
+    (arguments))
+  (call_expression
+    (member_expression
+      (call_expression
+        (identifier)
+        (arguments
+          (number)))
+      (property_identifier))
+    (arguments
+      (number)))
+  (member_expression
+    (call_expression
+      (member_expression
+        (identifier)
+        (property_identifier))
+      (arguments
+        (identifier)))
+    (property_identifier))
+  (call_expression
+    (identifier)
+    (arguments
+      (arrow_function
+        (number))))
+  (assignment_expression
+    (identifier)
+    (member_expression
+      (call_expression
+        (identifier)
+        (arguments
+          (number)))
+      (property_identifier))))
