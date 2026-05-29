@@ -15,12 +15,12 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `620/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `60.02%` file coverage.
-- `../scrimba-next`: byte coverage is `1314239/4591773`, or `28.62%`.
-- `../op`: `159/239` files parse without `ERROR` or `MISSING` nodes, or
-  `66.53%` file coverage.
-- `../op`: byte coverage is `295277/648947`, or `45.50%`.
+- `../scrimba-next`: `638/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `61.76%` file coverage.
+- `../scrimba-next`: byte coverage is `1447441/4593112`, or `31.51%`.
+- `../op`: `161/239` files parse without `ERROR` or `MISSING` nodes, or
+  `67.36%` file coverage.
+- `../op`: byte coverage is `306896/648947`, or `47.29%`.
 
 This means the grammar is useful for focused highlighting and many smaller
 files, but it is not yet at 80% practical syntax coverage by a strict
@@ -39,6 +39,7 @@ large Scrimba IDE/model files. Current top examples:
 - `scrimba-next/op/src/adapter.node.imba`
 - `scrimba-next/app/ide/monaco/languages/imba/grammar.imba`
 - `scrimba-next/op/test/examples/opai/playground.example.imba`
+- `scrimba-next/app/models/app.imba`
 - `op/src/server.imba`
 - `op/src/adapter.node.imba`
 - `op/test/setup.imba`
@@ -135,12 +136,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `17695387`
-- `stateCount`: `9559`
-- `largeStateCount`: `3270`
+- `parserBytes`: `18686831`
+- `stateCount`: `9918`
+- `largeStateCount`: `3482`
 - `symbolCount`: `389`
 - `tokenCount`: `191`
-- `wasmBytes`: `3515201`
+- `wasmBytes`: `3698134`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
@@ -163,6 +164,17 @@ Recent broad-rule experiments were intentionally backed out:
   getters and class fields.
 
 Those constructs remain important blockers, but they need narrower designs.
+
+Recent deliberate budget spend:
+
+- Class field initializers now accept `new_expression`, which fixed early
+  class-body cascades such as `prop sockets = new Set` at essentially no size
+  cost.
+- Bodyless getters are accepted as class members because OP uses declaration-
+  shaped getters such as `get byteLength`.
+- Multiline object separators now allow `, # comment`, and `break`/`continue`
+  can carry values. This cost roughly `342` parser states but moved Scrimba
+  whole-file coverage by ten files and byte coverage by about `1.76` points.
 
 ### Scanner-Backed CSS And Indentation
 

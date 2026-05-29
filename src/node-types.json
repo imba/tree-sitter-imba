@@ -906,7 +906,17 @@
   {
     "type": "break_statement",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "expression_statement",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "call_expression",
@@ -1165,7 +1175,17 @@
   {
     "type": "continue_statement",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "expression_statement",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "continued_member_statement",
@@ -2445,6 +2465,10 @@
       "required": true,
       "types": [
         {
+          "type": "comment",
+          "named": true
+        },
+        {
           "type": "pair",
           "named": true
         },
@@ -2949,7 +2973,18 @@
   {
     "type": "object",
     "named": true,
-    "fields": {},
+    "fields": {
+      "trailing_comment": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,

@@ -3,7 +3,7 @@ def newlineCommaSep(_, rule)
 		rule
 		repeat seq
 			# _._newline
-			seq optional(','), _._newline
+			seq optional(','), optional(_.comment), _._newline
 			rule
 	# seq(rule, repeat(seq(seq(optional(","), _._newline), rule)))
 
@@ -176,8 +176,8 @@ module.exports = grammar
 		program: do repeat seq $1.statement, optional(";")
 
 		debugger_statement: do 'debugger'
-		break_statement: do 'break'
-		continue_statement: do 'continue'
+		break_statement: do prec.right 2, seq('break', optional $1.expression_statement)
+		continue_statement: do prec.right 2, seq('continue', optional $1.expression_statement)
 
 		statement: do seq(
 			choice
@@ -1044,6 +1044,7 @@ module.exports = grammar
 					$1.comment
 					$1._initializer_object_entry
 				optional ','
+				optional field('trailing_comment', $1.comment)
 				$1._newline
 			$1._dedent
 

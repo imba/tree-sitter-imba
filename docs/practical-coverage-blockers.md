@@ -13,10 +13,10 @@ node scripts/check-practical-coverage.js --details --min 0 ../scrimba-next ../op
 
 Current result:
 
-- `../scrimba-next`: `620/1033` clean files, or `60.02%`.
-- `../scrimba-next`: `1314239/4591773` clean bytes, or `28.62%`.
-- `../op`: `159/239` clean files, or `66.53%`.
-- `../op`: `295277/648947` clean bytes, or `45.50%`.
+- `../scrimba-next`: `638/1033` clean files, or `61.76%`.
+- `../scrimba-next`: `1447441/4593112` clean bytes, or `31.51%`.
+- `../op`: `161/239` clean files, or `67.36%`.
+- `../op`: `306896/648947` clean bytes, or `47.29%`.
 
 This is not 80%+ yet. The low byte coverage means the remaining failures are
 concentrated in large, important files, not only small edge cases.
@@ -37,14 +37,14 @@ This budget should be spent on constructs that move real-code coverage. It is
 not enough to justify a compiler-equivalent grammar; previous broad expression
 experiments produced a wasm near `4.9 MB` and more than `11000` states.
 
-Current measured size after the latest typed/tag pass and wasm rebuild:
+Current measured size after the latest class/object recovery pass and wasm rebuild:
 
-- `parserBytes`: `17695387`
-- `stateCount`: `9559`
-- `largeStateCount`: `3270`
+- `parserBytes`: `18686831`
+- `stateCount`: `9918`
+- `largeStateCount`: `3482`
 - `symbolCount`: `389`
 - `tokenCount`: `191`
-- `wasmBytes`: `3515201`
+- `wasmBytes`: `3698134`
 
 ## Main Blockers
 
@@ -91,6 +91,8 @@ Current measured size after the latest typed/tag pass and wasm rebuild:
 7. Object and config literal recovery.
    Examples include comments inside bare objects, large option/config arrays,
    and object literal arguments after parenless calls or constructors.
+   Trailing comments after commas in multiline object entries are now covered;
+   the remaining gap is broader object-as-argument and config-literal recovery.
 
 8. Export, modifier, and decorator variants.
    Examples: `export global class ...`, `global def ...`,

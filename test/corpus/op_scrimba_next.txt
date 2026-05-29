@@ -1193,6 +1193,57 @@ class FileBlob < OPBlob
           (yes))))))
 
 ================================================================================
+Trailing object comments and break values
+================================================================================
+
+let opts = {
+	maxPayloadLength: 1024 * 4096, # keep payload bounded
+	upgrade: upgrade
+}
+
+def check workers
+	for worker of workers
+		if worker.idle?
+			break worker.check!
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (object
+        (pair
+          key: (property_identifier)
+          value: (binary_expression
+            left: (number)
+            operator: (binary_operator)
+            right: (number)))
+        (comment)
+        (pair
+          key: (property_identifier)
+          value: (identifier)))))
+  (function_declaration
+    name: (identifier)
+    parameters: (formal_parameters
+      (identifier))
+    body: (statement_block
+      (for_statement
+        left: (identifier)
+        right: (identifier)
+        body: (block
+          (if_statement
+            condition: (member_expression
+              object: (identifier)
+              property: (property_identifier))
+            consequence: (block
+              (break_statement
+                (bang_expression
+                  function: (member_expression
+                    object: (identifier)
+                    property: (property_identifier)))))))))))
+
+================================================================================
 Inline fragment body
 ================================================================================
 

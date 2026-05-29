@@ -6,7 +6,7 @@ function newlineCommaSep(_,rule){
 		rule,
 		repeat(seq(
 			// _._newline
-						seq(optional(','),_._newline),
+						seq(optional(','),optional(_.comment),_._newline),
 			rule
 		))
 	);
@@ -185,8 +185,8 @@ module.exports = grammar(
 		program: function(_0) { return repeat(seq(_0.statement,optional(";"))); },
 
 		debugger_statement: function() { return 'debugger'; },
-		break_statement: function() { return 'break'; },
-		continue_statement: function() { return 'continue'; },
+		break_statement: function(_0) { return prec.right(2,seq('break',optional(_0.expression_statement))); },
+		continue_statement: function(_0) { return prec.right(2,seq('continue',optional(_0.expression_statement))); },
 
 		statement: function(_0) { return seq(
 			choice(
@@ -1173,6 +1173,7 @@ module.exports = grammar(
 					_0._initializer_object_entry
 				),
 				optional(','),
+				optional(field('trailing_comment',_0.comment)),
 				_0._newline
 			)),
 			_0._dedent
