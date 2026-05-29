@@ -1129,6 +1129,70 @@ let client = new GoogleGenAI
                   (string_fragment))))))))))
 
 ================================================================================
+Class field new expression initializer
+================================================================================
+
+export class Room < Component
+	prop name
+	prop sockets = new Set
+	prop inbox = []
+
+	def awaited
+		yes
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_statement
+    declaration: (class_declaration
+      name: (class_name
+        (identifier))
+      (class_heritage
+        (type_reference))
+      body: (class_body
+        member: (field_definition
+          property: (property_identifier))
+        member: (field_definition
+          property: (property_identifier)
+          value: (new_expression
+            constructor: (identifier)))
+        member: (field_definition
+          property: (property_identifier)
+          value: (array))
+        member: (method_definition
+          name: (property_identifier)
+          body: (statement_block
+            (yes)))))))
+
+================================================================================
+Bodyless getter member
+================================================================================
+
+class FileBlob < OPBlob
+	get byteLength
+
+	def loadFromUrl url
+		yes
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    name: (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    body: (class_body
+      member: (getter
+        name: (property_identifier))
+      member: (method_definition
+        name: (property_identifier)
+        parameters: (formal_parameters
+          (identifier))
+        body: (statement_block
+          (yes))))))
+
+================================================================================
 Inline fragment body
 ================================================================================
 

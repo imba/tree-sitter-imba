@@ -1106,6 +1106,7 @@ module.exports = grammar
 			'='
 			field 'value', choice(
 				$1.parenless_named_call_expression
+				$1.new_expression
 				$1.assignment_expression
 				$1.ternary_expression
 				$1.unary_expression
@@ -1230,7 +1231,10 @@ module.exports = grammar
 			'get'
 			field('name', $1._typed_property_name)
 			optional field('trailing_comment', $1.comment)
-			field('body', $1.statement_block)
+			choice(
+				field('body', $1.statement_block)
+				$1._newline
+			)
 		)
 
 		setter: do prec 2, seq(

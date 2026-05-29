@@ -1606,6 +1606,10 @@
             "named": true
           },
           {
+            "type": "new_expression",
+            "named": true
+          },
+          {
             "type": "parenless_named_call_expression",
             "named": true
           },
@@ -1984,6 +1988,10 @@
             "named": true
           },
           {
+            "type": "new_expression",
+            "named": true
+          },
+          {
             "type": "parenless_named_call_expression",
             "named": true
           },
@@ -2174,7 +2182,7 @@
     "fields": {
       "body": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "statement_block",
@@ -2557,6 +2565,10 @@
         "types": [
           {
             "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "new_expression",
             "named": true
           },
           {

@@ -1246,6 +1246,7 @@ module.exports = grammar(
 			'=',
 			field('value',choice(
 				_0.parenless_named_call_expression,
+				_0.new_expression,
 				_0.assignment_expression,
 				_0.ternary_expression,
 				_0.unary_expression,
@@ -1385,7 +1386,10 @@ module.exports = grammar(
 			'get',
 			field('name',_0._typed_property_name),
 			optional(field('trailing_comment',_0.comment)),
-			field('body',_0.statement_block)
+			choice(
+				field('body',_0.statement_block),
+				_0._newline
+			)
 		)); },
 
 		setter: function(_0) { return prec(2,seq(

@@ -5928,6 +5928,10 @@
                 },
                 {
                   "type": "SYMBOL",
+                  "name": "new_expression"
+                },
+                {
+                  "type": "SYMBOL",
                   "name": "assignment_expression"
                 },
                 {
@@ -6790,12 +6794,21 @@
             ]
           },
           {
-            "type": "FIELD",
-            "name": "body",
-            "content": {
-              "type": "SYMBOL",
-              "name": "statement_block"
-            }
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "body",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "statement_block"
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_newline"
+              }
+            ]
           }
         ]
       }
