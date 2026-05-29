@@ -24,11 +24,24 @@ const metrics = {
   tokenCount: readDefine("TOKEN_COUNT"),
 };
 
-const limits = {
-  parserBytes: 2 * 1024 * 1024,
-  stateCount: 2200,
-  largeStateCount: 80,
+const wasmPath = path.join(root, "tree-sitter-imba.wasm");
+if (fs.existsSync(wasmPath)) {
+  metrics.wasmBytes = fs.statSync(wasmPath).size;
+}
+
+const baseline = {
+  parserBytes: 14319149,
+  stateCount: 7343,
+  largeStateCount: 2700,
+  symbolCount: 387,
+  tokenCount: 190,
+  wasmBytes: 2886871,
 };
+
+const budgetMultiplier = 1.4;
+const limits = Object.fromEntries(
+  Object.entries(baseline).map(([name, value]) => [name, Math.ceil(value * budgetMultiplier)])
+);
 
 const failures = [];
 

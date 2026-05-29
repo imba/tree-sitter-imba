@@ -1,0 +1,175 @@
+================================================================================
+typed declarations, imports, and class heritage
+================================================================================
+
+$node$ import OpenAI from 'openai'
+import type {StreamChunk} from "./StreamParser"
+global const OP_DATA_MIMETYPE = 'application/vnd.op.msgpack'
+
+global class OPRefProp<F extends OPRefField = any,K = ""> < OPProp<F,K>
+	declare request\OPServerRequest
+	declare cached_items\(string[]?)
+	def save item\OPObject?, o = {}
+		yes
+
+--------------------------------------------------------------------------------
+
+(program
+  (method_modifier)
+  (import_statement
+    (import_clause
+      (identifier))
+    (string
+      (string_fragment)))
+  (import_statement
+    (import_clause
+      (named_imports
+        (import_specifier
+          (identifier))))
+    (string
+      (string_fragment)))
+  (lexical_declaration
+    (class_modifier)
+    (variable_declarator
+      (identifier)
+      (string
+        (string_fragment))))
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier)
+      (type_parameters))
+    (class_heritage
+      (type_reference))
+    (class_body
+      (field_definition
+        (property_identifier)
+        (type_reference))
+      (field_definition
+        (property_identifier)
+        (type_reference))
+      (method_definition
+        (property_identifier)
+        (formal_parameters
+          (typed_parameter)
+          (assignment_expression
+            (identifier)
+            (object)))
+        (statement_block
+          (yes))))))
+
+================================================================================
+tag declaration with css members
+================================================================================
+
+tag op-interval
+	css d:none
+	set interval time
+		#time = time
+	def exec
+		emit('tick',bubble: no)
+
+--------------------------------------------------------------------------------
+
+(program
+  (tag_declaration
+    (identifier)
+    (class_body
+      (css_statement
+        (css_property
+          (css_property_name))
+        (css_value))
+      (setter
+        (property_identifier)
+        (formal_parameters
+          (identifier))
+        (statement_block
+          (assignment_expression
+            (private_property_identifier)
+            (identifier))))
+      (method_definition
+        (property_identifier)
+        (statement_block
+          (call_expression
+            (identifier)
+            (arguments
+              (string
+                (string_fragment))
+              (pair
+                (property_identifier)
+                (no)))))))))
+
+================================================================================
+course parenless and postfix forms
+================================================================================
+
+def calls
+	console.log error, storageState
+	eq obj.a, 1
+	await OP.db.insert item.id,item
+	if let last = toc.desc('visited',yes).find(&.lesson?)
+		APP.open(last)
+	yes while script != script = script.replace(/OPS{(\S+?)}/g,dump)
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (parenless_call_statement
+        (member_expression
+          (identifier)
+          (property_identifier))
+        (parenless_call_statement_tail
+          (parenless_call_statement_raw_tail)))
+      (parenless_call_statement
+        (identifier)
+        (parenless_call_statement_tail
+          (parenless_call_statement_raw_tail)))
+      (parenless_call_statement
+        (member_expression
+          (member_expression
+            (identifier)
+            (property_identifier))
+          (property_identifier))
+        (parenless_call_statement_tail
+          (parenless_call_statement_raw_tail)))
+      (if_statement
+        (lexical_declaration
+          (variable_declarator
+            (identifier)
+            (call_expression
+              (member_expression
+                (call_expression
+                  (member_expression
+                    (identifier)
+                    (property_identifier))
+                  (arguments
+                    (string
+                      (string_fragment))
+                    (yes)))
+                (property_identifier))
+              (arguments
+                (shorthand_function
+                  (property_identifier))))))
+        (block
+          (call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (arguments
+              (identifier)))))
+      (postfix_condition_statement
+        (yes)
+        (identifier)
+        (binary_operator)
+        (assignment_expression
+          (identifier)
+          (call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (arguments
+              (regex)
+              (identifier))))))))

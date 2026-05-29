@@ -13,6 +13,42 @@
     - to run a specific test containing "only" : `npm run test --watch -- -f only`
     - to debug a specific test: `npm run test --watch -- -d -f only`
 
+### Coverage and CI
+
+Run the normal local gate:
+
+```
+npm test
+```
+
+The test scripts set `HOME=$PWD/.tmp/tree-sitter-home` for tree-sitter so the
+compiled parser cache is written inside the ignored workspace temp directory
+instead of `~/.tree-sitter`.
+
+Run the practical coverage check against sibling `../scrimba-next` and `../op`
+repositories:
+
+```
+npm run test:practical-coverage
+```
+
+For failed-file and byte-coverage diagnostics:
+
+```
+npm run test:practical-coverage:details
+```
+
+Current design decisions, coverage status, and tradeoffs are documented in
+`docs/grammar-design-status.md`.
+
+The parser architecture decision is documented in
+`docs/tree-sitter-design-evaluation.md`.
+
+Current parser budget is enforced by `npm test` through
+`scripts/check-parser-metrics.js`. The grammar deliberately uses compact raw
+tokens for some Imba constructs, especially types and parenless call tails, to
+keep the Zed wasm under the documented size cap.
+
 ### Debugging
 	- In order to debug indentation logic, check the scanner code, add print statements and (if you know how) add 
 	breakpoints in C code and step through them by using a C debugger. Something like this should work:

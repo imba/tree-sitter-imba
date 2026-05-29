@@ -9,8 +9,10 @@
     "wasm": "wireit",
     "pg": "wireit",
     "test": "wireit",
-    "test:corpus": "tree-sitter test",
+    "test:corpus": "HOME=$PWD/.tmp/tree-sitter-home tree-sitter test",
     "test:parser-metrics": "node scripts/check-parser-metrics.js",
+    "test:practical-coverage": "node scripts/check-practical-coverage.js",
+    "test:practical-coverage:details": "node scripts/check-practical-coverage.js --details",
     "only": "npm run test --watch -- -f only -d"
   },
   "wireit": {
@@ -34,13 +36,13 @@
       ]
     },
     "compile-grammar": {
-      "command": "imbac grammar.imba --cjs",
+      "command": "imbac grammar.imba --cjs && perl -0pi -e 's/[ \\t]+$//gm' grammar.js",
       "output": [
         "grammar.js"
       ],
       "files": [
         "grammar.imba",
-        "src/scanner.cc"
+        "src/scanner.c"
       ]
     },
     "generate-grammar": {
@@ -50,12 +52,18 @@
       ]
     },
     "test": {
-      "command": "tree-sitter test && node scripts/check-parser-metrics.js",
+      "command": "HOME=$PWD/.tmp/tree-sitter-home tree-sitter test && node scripts/check-parser-metrics.js",
       "dependencies": [
         "generate-grammar"
       ],
       "files": [
         "test/**/*"
+      ]
+    },
+    "test:practical-coverage": {
+      "command": "node scripts/check-practical-coverage.js",
+      "dependencies": [
+        "generate-grammar"
       ]
     }
   },

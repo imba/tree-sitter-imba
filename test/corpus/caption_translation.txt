@@ -1,0 +1,618 @@
+================================================================================
+global OP class fields
+================================================================================
+global class CaptionTranslation < OPObject
+	id @key.r(ADMIN|REVIEWER).wxcd(ADMIN|REVIEWER)
+	captions @ref(Captions).r(ADMIN|REVIEWER).w(ADMIN|REVIEWER).composite.index
+	status @enum(
+		not_started: {default: yes}
+		translated: {}
+		published: {}
+	).r(ADMIN|REVIEWER).w(ADMIN|REVIEWER)
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    (class_body
+      (field_definition
+        (property_identifier)
+        (decorator
+          (call_expression
+            (member_expression
+              (call_expression
+                (member_expression
+                  (decorator_identifier)
+                  (property_identifier))
+                (arguments
+                  (binary_expression
+                    (identifier)
+                    (binary_operator)
+                    (identifier))))
+              (property_identifier))
+            (arguments
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (identifier))))))
+      (field_definition
+        (property_identifier)
+        (decorator
+          (member_expression
+            (member_expression
+              (call_expression
+                (member_expression
+                  (call_expression
+                    (member_expression
+                      (call_expression
+                        (decorator_identifier)
+                        (arguments
+                          (identifier)))
+                      (property_identifier))
+                    (arguments
+                      (binary_expression
+                        (identifier)
+                        (binary_operator)
+                        (identifier))))
+                  (property_identifier))
+                (arguments
+                  (binary_expression
+                    (identifier)
+                    (binary_operator)
+                    (identifier))))
+              (property_identifier))
+            (property_identifier))))
+      (field_definition
+        (property_identifier)
+        (decorator
+          (call_expression
+            (member_expression
+              (call_expression
+                (member_expression
+                  (call_expression
+                    (decorator_identifier)
+                    (arguments
+                      (object
+                        (pair
+                          (property_identifier)
+                          (object
+                            (pair
+                              (property_identifier)
+                              (yes))))
+                        (pair
+                          (property_identifier)
+                          (object))
+                        (pair
+                          (property_identifier)
+                          (object)))))
+                  (property_identifier))
+                (arguments
+                  (binary_expression
+                    (identifier)
+                    (binary_operator)
+                    (identifier))))
+              (property_identifier))
+            (arguments
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (identifier)))))))))
+
+================================================================================
+method params and expression chains
+================================================================================
+global class CaptionTranslation < OPObject
+	static def translation_models
+		LanguageModel.all!.compact!.filter(do $1 and $1.model_id and $1.use_for_translation).asc('name')
+
+	static def duration-label-for ms
+		ms = Math.max(0, Math.round(ms or 0))
+		return "{ms}ms" if ms < 1000
+		let seconds = Math.round(ms / 1000)
+		"{seconds}s"
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    (class_body
+      (method_definition
+        (property_identifier)
+        (statement_block
+          (call_expression
+            (member_expression
+              (call_expression
+                (member_expression
+                  (bang_expression
+                    (member_expression
+                      (bang_expression
+                        (member_expression
+                          (identifier)
+                          (property_identifier)))
+                      (property_identifier)))
+                  (property_identifier))
+                (arguments
+                  (arrow_function
+                    (binary_expression
+                      (identifier)
+                      (binary_operator)
+                      (member_expression
+                        (identifier)
+                        (property_identifier))
+                      (binary_operator)
+                      (member_expression
+                        (identifier)
+                        (property_identifier))))))
+              (property_identifier))
+            (arguments
+              (string
+                (string_fragment))))))
+      (method_definition
+        (property_identifier)
+        (formal_parameters
+          (identifier))
+        (statement_block
+          (assignment_expression
+            (identifier)
+            (call_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (arguments
+                (number)
+                (call_expression
+                  (member_expression
+                    (identifier)
+                    (property_identifier))
+                  (arguments
+                    (binary_expression
+                      (identifier)
+                      (binary_operator)
+                      (number)))))))
+          (postfix_control_statement
+            (string
+              (string_interpolation
+                (identifier))
+              (string_fragment))
+            (identifier)
+            (binary_operator)
+            (number))
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (call_expression
+                (member_expression
+                  (identifier)
+                  (property_identifier))
+                (arguments
+                  (binary_expression
+                    (identifier)
+                    (binary_operator)
+                    (number))))))
+          (string
+            (string_interpolation
+              (identifier))
+            (string_fragment)))))))
+
+================================================================================
+loops and postfix conditions
+================================================================================
+global class CaptionTranslation < OPObject
+	static def source-groups-for words = null
+		words ||= []
+		return [] unless words.len
+		let groups = []
+		for word, i in words
+			let text = String(word.body or '').trim!
+			let is_end = /[.!?]$/.test(text)
+			if is_end or !words[i + 1]
+				groups.push({
+					body: text
+					word_count: groups.len + 1
+				})
+		groups
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    (class_body
+      (method_definition
+        (property_identifier)
+        (formal_parameters
+          (assignment_expression
+            (identifier)
+            (null)))
+        (statement_block
+          (augmented_assignment_expression
+            (identifier)
+            (array))
+          (postfix_control_statement
+            (array)
+            (member_expression
+              (identifier)
+              (property_identifier)))
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (array)))
+          (for_statement
+            (identifier)
+            (identifier)
+            (identifier)
+            (block
+              (lexical_declaration
+                (variable_declarator
+                  (identifier)
+                  (bang_expression
+                    (member_expression
+                      (call_expression
+                        (identifier)
+                        (arguments
+                          (binary_expression
+                            (member_expression
+                              (identifier)
+                              (property_identifier))
+                            (binary_operator)
+                            (string))))
+                      (property_identifier)))))
+              (lexical_declaration
+                (variable_declarator
+                  (identifier)
+                  (call_expression
+                    (member_expression
+                      (regex)
+                      (property_identifier))
+                    (arguments
+                      (identifier)))))
+              (if_statement
+                (binary_expression
+                  (identifier)
+                  (binary_operator)
+                  (unary_expression
+                    (subscript_expression
+                      (identifier)
+                      (binary_expression
+                        (identifier)
+                        (binary_operator)
+                        (number)))))
+                (block
+                  (call_expression
+                    (member_expression
+                      (identifier)
+                      (property_identifier))
+                    (arguments
+                      (object
+                        (pair
+                          (property_identifier)
+                          (identifier))
+                        (pair
+                          (property_identifier)
+                          (binary_expression
+                            (member_expression
+                              (identifier)
+                              (property_identifier))
+                            (binary_operator)
+                            (number))))))))))
+          (identifier))))))
+
+================================================================================
+await sql templates and ternaries
+================================================================================
+global class CaptionTranslation < OPObject
+	$node$ static def fetch-for-scrims scrims = null, languages = null
+		let scrim_ids = Array.from(scrims or []).map(do $1..id or $1).compact!.unique
+		let language_list = languages ? (languages isa Array ? languages : [languages]) : []
+		let raw_rows = await OP.sql`
+			select id
+			from _captiontranslation
+			where scrim = any({scrim_ids})
+		`
+		raw_rows isa Array ? raw_rows : raw_rows..rows or []
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    (class_body
+      (method_definition
+        (method_modifier)
+        (property_identifier)
+        (formal_parameters
+          (assignment_expression
+            (identifier)
+            (null))
+          (assignment_expression
+            (identifier)
+            (null)))
+        (statement_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (member_expression
+                (bang_expression
+                  (member_expression
+                    (call_expression
+                      (member_expression
+                        (call_expression
+                          (member_expression
+                            (identifier)
+                            (property_identifier))
+                          (arguments
+                            (binary_expression
+                              (identifier)
+                              (binary_operator)
+                              (array))))
+                        (property_identifier))
+                      (arguments
+                        (arrow_function
+                          (binary_expression
+                            (member_expression
+                              (identifier)
+                              (optional_chain)
+                              (property_identifier))
+                            (binary_operator)
+                            (identifier)))))
+                    (property_identifier)))
+                (property_identifier))))
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (ternary_expression
+                (identifier)
+                (parenthesized_expression
+                  (ternary_expression
+                    (binary_expression
+                      (identifier)
+                      (binary_operator)
+                      (identifier))
+                    (identifier)
+                    (array
+                      (identifier))))
+                (array))))
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (unary_expression
+                (call_expression
+                  (member_expression
+                    (identifier)
+                    (property_identifier))
+                  (template_string
+                    (string_fragment)
+                    (string_fragment)
+                    (string_fragment)
+                    (string_fragment)
+                    (string_fragment)
+                    (string_fragment)
+                    (string_interpolation
+                      (identifier))
+                    (string_fragment)
+                    (string_fragment)
+                    (string_fragment))))))
+          (parenless_call_statement
+            (identifier)
+            (parenless_call_statement_tail
+              (parenless_call_statement_raw_tail))))))))
+
+================================================================================
+try catch finally and while
+================================================================================
+global class CaptionTranslation < OPObject
+	static def run-bulk rows = []
+		let pending = rows.slice!
+		let active = []
+		let worker = do(state)
+			try
+				let row = pending.shift!
+				return null unless row
+				await processor(row, state.model, state)
+			catch e
+				{status: 'failed', error: String(e.message or e)}
+			finally
+				state.in_flight -= 1
+		while pending.len or active.len
+			let task = await Promise.race(active.map do(task) task.promise)
+			active = active.filter(do(item) item != task)
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    (class_body
+      (method_definition
+        (property_identifier)
+        (formal_parameters
+          (assignment_expression
+            (identifier)
+            (array)))
+        (statement_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (bang_expression
+                (member_expression
+                  (identifier)
+                  (property_identifier)))))
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (array)))
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (arrow_function
+                (formal_parameters
+                  (identifier))
+                (try_statement
+                  (block
+                    (lexical_declaration
+                      (variable_declarator
+                        (identifier)
+                        (bang_expression
+                          (member_expression
+                            (identifier)
+                            (property_identifier)))))
+                    (postfix_control_statement
+                      (null)
+                      (identifier))
+                    (unary_expression
+                      (call_expression
+                        (identifier)
+                        (arguments
+                          (identifier)
+                          (member_expression
+                            (identifier)
+                            (property_identifier))
+                          (identifier)))))
+                  (catch_clause
+                    (identifier)
+                    (block
+                      (object
+                        (pair
+                          (property_identifier)
+                          (string
+                            (string_fragment)))
+                        (pair
+                          (property_identifier)
+                          (call_expression
+                            (identifier)
+                            (arguments
+                              (binary_expression
+                                (member_expression
+                                  (identifier)
+                                  (property_identifier))
+                                (binary_operator)
+                                (identifier))))))))
+                  (finally_clause
+                    (block
+                      (parenless_call_statement
+                        (member_expression
+                          (identifier)
+                          (property_identifier))
+                        (parenless_call_statement_tail
+                          (parenless_call_statement_raw_tail)))))))))
+          (while_statement
+            (binary_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (binary_operator)
+              (member_expression
+                (identifier)
+                (property_identifier)))
+            (block
+              (lexical_declaration
+                (variable_declarator
+                  (identifier)
+                  (unary_expression
+                    (call_expression
+                      (member_expression
+                        (identifier)
+                        (property_identifier))
+                      (arguments
+                        (call_expression
+                          (member_expression
+                            (identifier)
+                            (property_identifier))
+                          (arrow_function
+                            (formal_parameters
+                              (identifier))
+                            (member_expression
+                              (identifier)
+                              (property_identifier)))))))))
+              (assignment_expression
+                (identifier)
+                (call_expression
+                  (member_expression
+                    (identifier)
+                    (property_identifier))
+                  (arguments
+                    (arrow_function
+                      (formal_parameters
+                        (identifier))
+                      (binary_expression
+                        (identifier)
+                        (binary_operator)
+                        (identifier)))))))))))))
+
+================================================================================
+mixins actions and extends
+================================================================================
+mixin CaptionTranslationCourseModule < OPMixin
+	open-caption-translations @action.rx(ADMIN|REVIEWER).label('Caption Translations').g(700) do
+		imba.router.go(caption_translations_url)
+
+extend class Course
+	isa CaptionTranslationCourseModule
+	isa CaptionTranslationTarget
+--------------------------------------------------------------------------------
+
+(program
+  (mixin_declaration
+    (identifier)
+    (class_heritage
+      (type_reference))
+    (class_body
+      (field_definition
+        (property_identifier)
+        (decorator
+          (call_expression
+            (member_expression
+              (call_expression
+                (member_expression
+                  (call_expression
+                    (member_expression
+                      (decorator_identifier)
+                      (property_identifier))
+                    (arguments
+                      (binary_expression
+                        (identifier)
+                        (binary_operator)
+                        (identifier))))
+                  (property_identifier))
+                (arguments
+                  (string
+                    (string_fragment))))
+              (property_identifier))
+            (arguments
+              (number))))
+        (statement_block
+          (arrow_function
+            (call_expression
+              (member_expression
+                (member_expression
+                  (identifier)
+                  (property_identifier))
+                (property_identifier))
+              (arguments
+                (identifier))))))))
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_body
+      (mixin_application
+        (identifier))
+      (mixin_application
+        (identifier)))))

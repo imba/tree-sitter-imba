@@ -1,0 +1,241 @@
+# Imba Grammar Design, Coverage, And Tradeoffs
+
+This document records the current engineering posture of this grammar: what is
+covered, how coverage is measured, what CI proves, and which tradeoffs are
+intentional.
+
+## Current Status
+
+As of the latest local measurement, strict practical coverage is below the
+target for the two real codebases this grammar is being tuned against:
+
+```sh
+node scripts/check-practical-coverage.js --details
+```
+
+Current result:
+
+- `../scrimba-next`: `620/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `60.02%` file coverage.
+- `../scrimba-next`: byte coverage is `1314239/4591773`, or `28.62%`.
+- `../op`: `159/239` files parse without `ERROR` or `MISSING` nodes, or
+  `66.53%` file coverage.
+- `../op`: byte coverage is `295277/648947`, or `45.50%`.
+
+This means the grammar is useful for focused highlighting and many smaller
+files, but it is not yet at 80% practical syntax coverage by a strict
+whole-file parse criterion.
+
+The largest remaining failures by byte size are concentrated in OP UI/core and
+large Scrimba IDE/model files. Current top examples:
+
+- `scrimba-next/op/src/ui/editable/core/index.imba`
+- `scrimba-next/op/test/markdown/core.web.test.imba`
+- `scrimba-next/app/ide/core/branch.imba`
+- `scrimba-next/op/src/web-server.imba`
+- `scrimba-next/app/ide/models/ai/panel-view.imba`
+- `scrimba-next/app/ide/core/scrim.imba`
+- `scrimba-next/app/ide/core/action.imba`
+- `scrimba-next/op/src/adapter.node.imba`
+- `scrimba-next/app/ide/monaco/languages/imba/grammar.imba`
+- `scrimba-next/op/test/examples/opai/playground.example.imba`
+- `op/src/server.imba`
+- `op/src/adapter.node.imba`
+- `op/test/setup.imba`
+- `op/src/ui/dnd.imba`
+- `op/src/adapter.web.imba`
+
+Those files should drive the next 80/20 syntax work.
+
+## Test Posture
+
+The baseline test suite has three layers:
+
+- `npm test`: regenerates the grammar, runs `tree-sitter test`, and enforces
+  parser metrics.
+- `npm run test:parser-metrics`: checks generated parser size/state budgets and
+  wasm size when `tree-sitter-imba.wasm` exists.
+- `npm run test:practical-coverage`: fast aggregate coverage check against
+  local sibling `../scrimba-next` and `../op` directories.
+- `npm run test:practical-coverage:details`: slower diagnostic mode that also
+  isolates failed files and byte coverage.
+
+Tree-sitter test and coverage commands use `./.tmp/tree-sitter-home` as `HOME`.
+That keeps the CLI's compiled parser cache at
+`./.tmp/tree-sitter-home/.tree-sitter/bin/imba.so` instead of writing to the
+user-level `~/.tree-sitter` directory.
+
+The corpus tests are in a better posture than before because they now include
+real syntax slices from Scrimba and OP: decorators, class fields, getters,
+caption translation constructs, CSS blocks, tags, interpolation, comments,
+range expressions, initializer objects with comments, CSS parent selectors,
+CSS data URLs, `css @.done`, `extend tag`, dynamic tag modifiers such as
+`.{kind}`, fragment tags with postfix `for`, inline fragment bodies such as
+`<> display(item, index)`, typed identifiers in common field/assignment/loop
+positions, `new <tag ...>` expressions, dynamic tag heads, comments inside tag
+heads, trailing whitespace before indentation, `for` expressions, `for await`,
+and decorated method names such as `def @action\OPActionField ...params`.
+
+Corpus snapshots intentionally contain no expected `ERROR`, `MISSING`, or
+`UNEXPECTED` nodes. When a construct is not in scope for the current grammar
+budget, its test case should be removed or documented as future work rather
+than blessed as an error-shaped tree.
+
+The tests are still not sufficient as a completion proof. The practical
+coverage script is the current source of truth for whether the grammar is
+approaching real-world completeness.
+
+## CI
+
+GitHub Actions is configured in `.github/workflows/ci.yml`.
+
+CI currently runs:
+
+```sh
+npm install --no-audit --no-fund
+npm test
+npm run test:practical-coverage -- --optional
+```
+
+The practical coverage step is optional in CI because `../scrimba-next` and
+`../op` are local sibling repositories, not guaranteed checkout dependencies.
+On a developer machine with those repos present, the same command gives the
+real coverage signal.
+
+## Design Decisions
+
+### Prefer Practical Coverage Over Abstract Completeness
+
+The grammar is being optimized against Imba used in practice in Scrimba and OP,
+not every possible historical or theoretical Imba construct. A syntax feature
+gets priority when it unblocks many files or large files.
+
+The deeper tree-sitter versus Imba compiler design evaluation is documented in
+`docs/tree-sitter-design-evaluation.md`.
+
+The current blocker inventory for reaching 80%+ practical coverage is tracked
+in `docs/practical-coverage-blockers.md`.
+
+### Keep Tree Shape Useful, But Accept Lossy Nodes When Needed
+
+The grammar keeps JavaScript-compatible node names where that helps editor
+tooling: `call_expression`, `member_expression`, `binary_expression`,
+`class_declaration`, `method_definition`, `lexical_declaration`, and similar.
+
+For difficult Imba-specific constructs, the grammar sometimes uses compact
+lossy tokens. Examples:
+
+- Parenless call tails are often captured as `parenless_call_raw_tail`.
+- Types are captured as compact `type_reference` and `type_parameters` tokens
+  rather than a full type AST.
+- Binary expressions are flattened instead of deeply precedence-structured.
+
+This is intentional for now. It avoids parser explosion and improves
+highlighting/recovery before full semantic precision.
+
+The current measured parser budget is:
+
+- `parserBytes`: `17695387`
+- `stateCount`: `9559`
+- `largeStateCount`: `3270`
+- `symbolCount`: `389`
+- `tokenCount`: `191`
+- `wasmBytes`: `3515201`
+
+The previous full type/binary experiment produced a `4870171` byte wasm and
+more than `11000` states. That size is not acceptable for the Zed extension, so
+typed syntax stays lossy until there is evidence that a narrower structured
+rule pays for itself.
+
+The parser metric guard now allows 40% headroom over the pre-headroom baseline
+from the design pause. That budget is intended for high-value real-code
+blockers, not for a compiler-equivalent grammar. Future additions should still
+usually replace or narrow existing rules instead of adding tokens or broad
+expression alternatives.
+
+Recent broad-rule experiments were intentionally backed out:
+
+- Structured multiline parenless arguments parsed `cp.spawnSync cmd, [ ... ]`,
+  but stole many raw parenless call tails and collapsed real-code coverage.
+- Postfix `for` parsed `x = y for row of rows`, but competed with normal
+  assignments across line breaks.
+- Generic bare class methods parsed `constructor(target)`, but stole typed
+  getters and class fields.
+
+Those constructs remain important blockers, but they need narrower designs.
+
+### Scanner-Backed CSS And Indentation
+
+The external scanner handles indentation and contextual CSS tokens. This is
+necessary for Imba's offside syntax and CSS shorthand style blocks, but it also
+creates tradeoffs: CSS-like tokens must not leak into normal expression/type
+contexts. When leakage appears, prefer narrow grammar fixes or scanner
+context-tightening over broad permissive grammar rules.
+
+### Whole-File Clean Parse Is A Strict Metric
+
+The practical coverage check counts a file as failed if tree-sitter emits any
+`ERROR` or `MISSING` node. This is stricter than "most of the file highlights".
+It is the right acceptance metric for parser quality, but it means one rare
+construct can mark a large otherwise-useful file as failing.
+
+## 80/20 Next Work
+
+Use the following priority order. Each item should start from a failing real
+file, get reduced into a corpus test, then be implemented narrowly.
+
+1. Fix high-frequency UI/tag constructs.
+   `scrimba-next/app/client/views/**` and OP UI files dominate failed Scrimba
+   bytes. Dynamic tag modifiers, the common `<> for ...` fragment form, and
+   `new <tag ...>` expressions are now covered with compact rules. Dynamic tag
+   heads, tag-head comments, and inline fragment expression bodies are also
+   covered. View files still need tag body recovery, chained `do` blocks,
+   additional attribute/value forms, and nested CSS coverage.
+
+2. Fix object/array/comment recovery without broad ambiguity.
+   Braced object comments, indented array comments, and initializer objects with
+   comments are supported. Bare indentation objects with comments still need a
+   careful rule because a broad version regressed whole-corpus coverage.
+
+3. Fix parenless call and `do` block combinations.
+   Real code frequently uses `setTimeout(&,10) do`, `.then do`, chained calls,
+   postfix conditions, and parenless raw tails. These are high leverage for
+   Scrimba and OP. Broad parenless-call expression support in control-flow
+   conditions was tested and rejected because it pushed the generated parser
+   over the current state budget while only moving a few failures forward.
+   `do |arg|` remains explicitly out of scope because it is rare in the target
+   codebases.
+
+4. Fix OP field/decorator variants.
+   OP code uses decorated fields and decorated method names heavily:
+   `@key`, `@ref`, `@action`, `def @action\OPActionField ...params`, chained
+   decorators, field modifiers, and permission expressions.
+
+5. Improve typed syntax only where it appears in real failures.
+   Keep type support compact. Add structure only when it improves queries or
+   unblocks many files. Top-level typed function names and common typed
+   field/assignment/loop positions are supported as compact islands. Remaining
+   typed blockers include decorated generic helper methods, typed default
+   parameters, and some function-signature variants.
+
+6. Keep low-frequency constructs out of the hot path until evidence changes.
+   Current examples: `do |arg|` block parameters and OP type casts such as
+   `self\(typeof OPObject)`. Standalone update statements and indented member
+   continuation now appear in high-byte failures, but they should still be
+   added only through narrow rules, not broad expression rewrites. The latest
+   attempts at multiline parenless args and generic bare methods demonstrate
+   that broad grammar alternatives reduce practical coverage.
+
+## Definition Of Done For 80% Practical Coverage
+
+The grammar can be called 80%+ practical only when current evidence shows:
+
+- `npm test` passes.
+- `node scripts/check-parser-metrics.js` passes.
+- `node scripts/check-practical-coverage.js --details` reports at least `80%`
+  file coverage for both `../scrimba-next` and `../op`.
+- The byte coverage from detailed mode is also close enough to explain honestly.
+  If file coverage is above 80% but byte coverage is much lower, the remaining
+  failures are concentrated in large files and should still be treated as a
+  practical gap.
+- The remaining unsupported constructs are documented with examples.

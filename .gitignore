@@ -1,5 +1,7 @@
 Cargo.lock
 tmp
+.tmp/
+.tmp/tree-sitter-home/
 node_modules
 build
 *.log

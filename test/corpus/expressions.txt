@@ -141,9 +141,9 @@ let a = {a: 3}
           (number)))))
   (comment))
 
-============================================
+================================================================================
 Arrays with indentation
-============================================
+================================================================================
 [
 	1
 	2
@@ -159,30 +159,32 @@ Arrays with indentation
 		3
 	]
 ]
----------------------------------------------
+--------------------------------------------------------------------------------
+
 (program
-	(array
-		(number)
-		(number)
-		(yes))
-	(array
-		(object
-			(pair
-				(property_identifier)
-				(number)))
-		(string
-			(string_fragment))
-		(array
-			(number)
-			(number)
-			(number))
-		(array
-			(number)
-			(number)
-			(number))))
-============================================
+  (array
+    (number)
+    (number)
+    (yes))
+  (array
+    (object
+      (pair
+        (property_identifier)
+        (number)))
+    (string
+      (string_fragment))
+    (array
+      (number)
+      (number)
+      (number))
+    (array
+      (number)
+      (number)
+      (number))))
+
+================================================================================
 Arrays
-============================================
+================================================================================
 
 [];
 [ "item1" ];
@@ -191,16 +193,26 @@ Arrays
 [ , item2 ];
 [ item2 = 5 ];
 
----
+--------------------------------------------------------------------------------
 
 (program
   (array)
-  (array (string (string_fragment)))
-  (array (string (string_fragment)))
-  (array (string (string_fragment)) (identifier))
-  (array (identifier))
-  (array (assignment_expression (identifier) (number))))
-
+  (array
+    (string
+      (string_fragment)))
+  (array
+    (string
+      (string_fragment)))
+  (array
+    (string
+      (string_fragment))
+    (identifier))
+  (array
+    (identifier))
+  (array
+    (assignment_expression
+      (identifier)
+      (number))))
 
 ================================================================================
 Arrays with indentation and no parens mixed with objects
@@ -211,16 +223,18 @@ c =
 
 
 --------------------------------------------------------------------------------
+
 (program
-      (assignment_expression
-        (identifier)
+  (assignment_expression
+    (identifier)
+    (object
+      (pair
+        (property_identifier)
         (object
           (pair
             (property_identifier)
-            (object
-              (pair
-                (property_identifier)
-                (number)))))))
+            (number)))))))
+
 ================================================================================
 Objects with indentation and no parens
 ================================================================================
@@ -233,32 +247,34 @@ a =
 		let a = 3
 		return a
 --------------------------------------------------------------------------------
+
 (program
-	(assignment_expression
-		(identifier)
-		(object
-			(pair
-				(property_identifier)
-				(object
-					(pair
-						(property_identifier)
-						(number))))
-			(pair
-				(property_identifier)
-				(yes))
-			(pair
-				(property_identifier)
-				(arrow_function
-					(number)))
-			(pair
-				(property_identifier)
-				(arrow_function
-					(lexical_declaration
-						(variable_declarator
-							(identifier)
-							(number)))
-					(return_statement
-						(identifier)))))))
+  (assignment_expression
+    (identifier)
+    (object
+      (pair
+        (property_identifier)
+        (object
+          (pair
+            (property_identifier)
+            (number))))
+      (pair
+        (property_identifier)
+        (yes))
+      (pair
+        (property_identifier)
+        (arrow_function
+          (number)))
+      (pair
+        (property_identifier)
+        (arrow_function
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (number)))
+          (return_statement
+            (identifier)))))))
+
 ================================================================================
 Objects with indentation and parentheses
 ================================================================================
@@ -271,29 +287,31 @@ a = {
 		return a
 }
 --------------------------------------------------------------------------------
+
 (program
-	(assignment_expression
-		(identifier)
-		(object
-			(pair
-				(property_identifier)
-				(number))
-			(pair
-				(property_identifier)
-				(yes))
-			(pair
-				(property_identifier)
-				(arrow_function
-					(number)))
-			(pair
-				(property_identifier)
-				(arrow_function
-					(lexical_declaration
-						(variable_declarator
-							(identifier)
-							(number)))
-					(return_statement
-						(identifier)))))))
+  (assignment_expression
+    (identifier)
+    (object
+      (pair
+        (property_identifier)
+        (number))
+      (pair
+        (property_identifier)
+        (yes))
+      (pair
+        (property_identifier)
+        (arrow_function
+          (number)))
+      (pair
+        (property_identifier)
+        (arrow_function
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (number)))
+          (return_statement
+            (identifier)))))))
+
 ================================================================================
 Function calls
 ================================================================================
@@ -395,3 +413,157 @@ a = method(1).value
         (arguments
           (number)))
       (property_identifier))))
+
+================================================================================
+Comments inside literals
+================================================================================
+
+[
+	# disabled value
+	{enabled:yes}
+]
+
+{
+	# default config
+	value: 1
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (array
+    (comment)
+    (object
+      (pair
+        (property_identifier)
+        (yes))))
+  (object
+    (comment)
+    (pair
+      (property_identifier)
+      (number))))
+
+================================================================================
+Initializer object with comments
+================================================================================
+
+const OPTIONS =
+	ALLOWED_TAGS: [
+		'b', 'strong', 'i', 'em', 'u', # Basic formatting
+		'a',                           # Links
+	]
+
+	# permitted attributes
+	ALLOWED_ATTR: ['href']
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (object
+        (pair
+          (property_identifier)
+          (array
+            (string
+              (string_fragment))
+            (string
+              (string_fragment))
+            (string
+              (string_fragment))
+            (string
+              (string_fragment))
+            (string
+              (string_fragment))
+            (comment)
+            (string
+              (string_fragment))
+            (comment)))
+        (comment)
+        (pair
+          (property_identifier)
+          (array
+            (string
+              (string_fragment))))))))
+
+================================================================================
+Range expression in array
+================================================================================
+
+[0 ... count]
+
+--------------------------------------------------------------------------------
+
+(program
+  (array
+    (binary_expression
+      (number)
+      (binary_operator)
+      (identifier))))
+
+================================================================================
+Regex literal with character class
+================================================================================
+
+const URL_REGEX = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (regex))))
+
+================================================================================
+Binary ampersand is not placeholder
+================================================================================
+
+let dereg = deleted? or prev & OPFLAGS.DEREFERENCED
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (binary_expression
+        (identifier)
+        (binary_operator)
+        (identifier))))
+  (placeholder)
+  (member_expression
+    (identifier)
+    (property_identifier)))
+
+================================================================================
+Bitwise and shift operators
+================================================================================
+
+let nr = 1 << bit
+fl !& F.MOUNTED
+let add = ~fl0 & fl
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (binary_expression
+        (number)
+        (binary_operator)
+        (identifier))))
+  (parenless_call_statement
+    (identifier)
+    (parenless_call_statement_tail
+      (parenless_call_statement_raw_tail)))
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (binary_expression
+        (unary_expression
+          (identifier))
+        (binary_operator)
+        (identifier)))))

@@ -1,0 +1,33 @@
+{
+  "grammars": [
+    {
+      "name": "imba",
+      "camelcase": "Imba",
+      "scope": "source.imba",
+      "path": ".",
+      "external-files": [
+        "src/scanner.c"
+      ],
+      "file-types": [
+        "imba",
+        "imba2"
+      ],
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm",
+      "injection-regex": "imba"
+    }
+  ],
+  "metadata": {
+    "version": "0.0.2",
+    "license": "MIT",
+    "description": "Imba grammar for tree-sitter",
+    "links": {
+      "repository": "https://github.com/tree-sitter/tree-sitter-imba"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "node": true,
+    "rust": true
+  }
+}
