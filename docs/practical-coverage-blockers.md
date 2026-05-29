@@ -13,8 +13,8 @@ node scripts/check-practical-coverage.js --details --min 0 ../scrimba-next ../op
 
 Current result:
 
-- `../scrimba-next`: `638/1033` clean files, or `61.76%`.
-- `../scrimba-next`: `1447441/4593112` clean bytes, or `31.51%`.
+- `../scrimba-next`: `639/1033` clean files, or `61.86%`.
+- `../scrimba-next`: `1447088/4584364` clean bytes, or `31.57%`.
 - `../op`: `161/239` clean files, or `67.36%`.
 - `../op`: `306896/648947` clean bytes, or `47.29%`.
 
@@ -37,14 +37,14 @@ This budget should be spent on constructs that move real-code coverage. It is
 not enough to justify a compiler-equivalent grammar; previous broad expression
 experiments produced a wasm near `4.9 MB` and more than `11000` states.
 
-Current measured size after the latest class/object recovery pass and wasm rebuild:
+Current measured size after the latest typed-arrow type recovery pass and wasm rebuild:
 
-- `parserBytes`: `18686831`
+- `parserBytes`: `18690353`
 - `stateCount`: `9918`
 - `largeStateCount`: `3482`
 - `symbolCount`: `389`
 - `tokenCount`: `191`
-- `wasmBytes`: `3698134`
+- `wasmBytes`: `3699952`
 
 ## Main Blockers
 
@@ -52,7 +52,9 @@ Current measured size after the latest class/object recovery pass and wasm rebui
    Common field, assignment, loop, and `new <tag ...>` constructor cases are
    now covered. Remaining examples include `def onmessage raw\ArrayBuffer, ws`,
    `def @zset\OPZSetField<K,V> key\K,score\V = 1`, complex decorated generic
-   methods, and some typed getter/method variants.
+   methods, and some typed getter/method variants. Typed function-parameter
+   arrow types such as `setup\((walker:...,item:...)=>any)` are now covered as
+   a scoped type-cast island without broadening standalone type references.
 
 2. Tags as expressions and tag bodies.
    `new <op-tip data=val anchor=node>` and

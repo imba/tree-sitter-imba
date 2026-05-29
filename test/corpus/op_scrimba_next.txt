@@ -1269,3 +1269,31 @@ Inline fragment body
               (arguments
                 (identifier)
                 (identifier)))))))))
+
+================================================================================
+Typed function parameter arrow type
+================================================================================
+
+def pub cond\T,setup\((walker:OPPubResults,item:(InstanceType<T>))=>any),options={}
+	OP.pub(cond,setup,options)
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    name: (identifier)
+    parameters: (formal_parameters
+      (typed_parameter)
+      (typed_parameter)
+      (assignment_expression
+        left: (identifier)
+        right: (object)))
+    body: (statement_block
+      (call_expression
+        function: (member_expression
+          object: (identifier)
+          property: (property_identifier))
+        arguments: (arguments
+          (identifier)
+          (identifier)
+          (identifier))))))

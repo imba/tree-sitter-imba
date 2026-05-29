@@ -15,9 +15,9 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `638/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `61.76%` file coverage.
-- `../scrimba-next`: byte coverage is `1447441/4593112`, or `31.51%`.
+- `../scrimba-next`: `639/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `61.86%` file coverage.
+- `../scrimba-next`: byte coverage is `1447088/4584364`, or `31.57%`.
 - `../op`: `161/239` files parse without `ERROR` or `MISSING` nodes, or
   `67.36%` file coverage.
 - `../op`: byte coverage is `306896/648947`, or `47.29%`.
@@ -75,7 +75,8 @@ CSS data URLs, `css @.done`, `extend tag`, dynamic tag modifiers such as
 `<> display(item, index)`, typed identifiers in common field/assignment/loop
 positions, `new <tag ...>` expressions, dynamic tag heads, comments inside tag
 heads, trailing whitespace before indentation, `for` expressions, `for await`,
-and decorated method names such as `def @action\OPActionField ...params`.
+typed-arrow function parameter types, and decorated method names such as
+`def @action\OPActionField ...params`.
 
 Corpus snapshots intentionally contain no expected `ERROR`, `MISSING`, or
 `UNEXPECTED` nodes. When a construct is not in scope for the current grammar
@@ -136,12 +137,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `18686831`
+- `parserBytes`: `18690353`
 - `stateCount`: `9918`
 - `largeStateCount`: `3482`
 - `symbolCount`: `389`
 - `tokenCount`: `191`
-- `wasmBytes`: `3698134`
+- `wasmBytes`: `3699952`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
