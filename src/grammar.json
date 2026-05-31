@@ -747,6 +747,10 @@
                   },
                   {
                     "type": "SYMBOL",
+                    "name": "css_interpolation"
+                  },
+                  {
+                    "type": "SYMBOL",
                     "name": "css_value"
                   }
                 ]
@@ -850,6 +854,15 @@
           "name": "css_function"
         },
         {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "tag_dynamic_call"
+          },
+          "named": true,
+          "value": "css_value"
+        },
+        {
           "type": "SYMBOL",
           "name": "css_group"
         },
@@ -860,6 +873,10 @@
         {
           "type": "SYMBOL",
           "name": "css_string"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "css_interpolation"
         },
         {
           "type": "SYMBOL",
@@ -929,8 +946,26 @@
             }
           },
           {
-            "type": "SYMBOL",
-            "name": "css_arguments"
+            "type": "FIELD",
+            "name": "arguments",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "css_arguments"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "tag_dynamic_call"
+                  },
+                  "named": true,
+                  "value": "css_arguments"
+                }
+              ]
+            }
           }
         ]
       }
@@ -962,6 +997,10 @@
               {
                 "type": "SYMBOL",
                 "name": "css_string"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "css_interpolation"
               },
               {
                 "type": "SYMBOL",
@@ -1014,6 +1053,10 @@
               },
               {
                 "type": "SYMBOL",
+                "name": "css_interpolation"
+              },
+              {
+                "type": "SYMBOL",
                 "name": "css_selector"
               },
               {
@@ -1032,6 +1075,13 @@
           "value": ")"
         }
       ]
+    },
+    "css_interpolation": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "\\{[^}\\n]*\\}"
+      }
     },
     "css_number": {
       "type": "SEQ",
@@ -3842,7 +3892,7 @@
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "[#]?[A-Za-z_][A-Za-z0-9_$%()-]*"
+        "value": "#[A-Za-z0-9_][A-Za-z0-9_$%()-]*|[A-Za-z_][A-Za-z0-9_$%()-]*"
       }
     },
     "tag_value_raw": {

@@ -1246,6 +1246,10 @@
           "named": true
         },
         {
+          "type": "css_interpolation",
+          "named": true
+        },
+        {
           "type": "css_number",
           "named": true
         },
@@ -1287,6 +1291,16 @@
     "type": "css_function",
     "named": true,
     "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "css_arguments",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -1301,16 +1315,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "css_arguments",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -1327,6 +1331,10 @@
         },
         {
           "type": "css_group",
+          "named": true
+        },
+        {
+          "type": "css_interpolation",
           "named": true
         },
         {
@@ -1396,6 +1404,10 @@
         },
         {
           "type": "css_group",
+          "named": true
+        },
+        {
+          "type": "css_interpolation",
           "named": true
         },
         {
@@ -1487,6 +1499,10 @@
         "types": [
           {
             "type": "css_function",
+            "named": true
+          },
+          {
+            "type": "css_interpolation",
             "named": true
           },
           {
@@ -5628,6 +5644,10 @@
   {
     "type": "css",
     "named": false
+  },
+  {
+    "type": "css_interpolation",
+    "named": true
   },
   {
     "type": "css_number_value",

@@ -925,6 +925,38 @@ Dynamic tag modifier
           (tag_value_identifier))))))
 
 ================================================================================
+Tag hex color style value
+================================================================================
+
+def render
+	<a[cursor:pointer c:#61bdff9e] @click=dispute>
+		"Dispute here"
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (tag_statement
+        (tag_element
+          (tag_name)
+          (tag_style_block
+            (tag_style_property
+              (tag_style_property_name)
+              (tag_value_identifier))
+            (tag_style_property
+              (tag_style_property_name)
+              (tag_style_value)))
+          (tag_event
+            (tag_modifier_name)
+            (tag_value
+              (tag_value_identifier))))
+        (block
+          (string
+            (string_fragment)))))))
+
+================================================================================
 Fragment tag with postfix for
 ================================================================================
 

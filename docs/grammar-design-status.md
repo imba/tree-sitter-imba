@@ -15,12 +15,12 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `645/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `62.44%` file coverage.
-- `../scrimba-next`: byte coverage is `1475653/4582799`, or `32.20%`.
-- `../op`: `161/239` files parse without `ERROR` or `MISSING` nodes, or
-  `67.36%` file coverage.
-- `../op`: byte coverage is `306896/648947`, or `47.29%`.
+- `../scrimba-next`: `652/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `63.12%` file coverage.
+- `../scrimba-next`: byte coverage is `1475311/4582799`, or `32.19%`.
+- `../op`: `164/239` files parse without `ERROR` or `MISSING` nodes, or
+  `68.62%` file coverage.
+- `../op`: byte coverage is `312648/648947`, or `48.18%`.
 
 This means the grammar is useful for focused highlighting and many smaller
 files, but it is not yet at 80% practical syntax coverage by a strict
@@ -140,12 +140,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `19244790`
-- `stateCount`: `9951`
+- `parserBytes`: `19253400`
+- `stateCount`: `9955`
 - `largeStateCount`: `3690`
-- `symbolCount`: `389`
-- `tokenCount`: `191`
-- `wasmBytes`: `3842599`
+- `symbolCount`: `390`
+- `tokenCount`: `192`
+- `wasmBytes`: `3852152`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so

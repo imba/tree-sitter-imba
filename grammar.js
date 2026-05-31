@@ -317,7 +317,7 @@ module.exports = grammar(
 		css_statement: function(_0) { return prec.right(4,seq(
 			optional('global'),
 			'css',
-			repeat(field('selector',choice(_0.css_function,_0.css_selector,_0.css_operator,_0.css_property,_0.css_number,_0.css_string,_0.css_value))),
+			repeat(field('selector',choice(_0.css_function,_0.css_selector,_0.css_operator,_0.css_property,_0.css_number,_0.css_string,_0.css_interpolation,_0.css_value))),
 			choice(
 				field('body',_0.css_block),
 				_0._newline
@@ -344,9 +344,11 @@ module.exports = grammar(
 		css_part: function(_0) { return choice(
 			_0.css_property,
 			_0.css_function,
+			alias(_0.tag_dynamic_call,_0.css_value),
 			_0.css_group,
 			_0.css_number,
 			_0.css_string,
+			_0.css_interpolation,
 			_0.css_selector,
 			_0.css_value,
 			_0.css_operator,
@@ -360,7 +362,10 @@ module.exports = grammar(
 
 		css_function: function(_0) { return prec(1,seq(
 			field('name',choice(_0.css_value,_0.css_selector)),
-			_0.css_arguments
+			field('arguments',choice(
+				_0.css_arguments,
+				alias(_0.tag_dynamic_call,_0.css_arguments)
+			))
 		)); },
 
 		css_arguments: function(_0) { return seq(
@@ -370,6 +375,7 @@ module.exports = grammar(
 				_0.css_group,
 				_0.css_number,
 				_0.css_string,
+				_0.css_interpolation,
 				_0.css_selector,
 				_0.css_value,
 				_0.css_operator
@@ -384,12 +390,15 @@ module.exports = grammar(
 				_0.css_group,
 				_0.css_number,
 				_0.css_string,
+				_0.css_interpolation,
 				_0.css_selector,
 				_0.css_value,
 				_0.css_operator
 			)),
 			')'
 		); },
+
+		css_interpolation: function() { return token(/\{[^}\n]*\}/); },
 
 		css_number: function(_0) { return seq(
 			field('value',_0.css_number_value),
@@ -891,7 +900,7 @@ module.exports = grammar(
 		tag_number_value: function() { return token(/(?:\d[\d_]*(\.\d[\d_]*)?|\.\d[\d_]*)/); },
 		tag_unit: function() { return token.immediate(/[A-Za-z%]+/); },
 		tag_expr_operator: function() { return token(/[.,?:!+\-*\/<>=]+/); },
-		tag_style_value: function() { return token(/[#]?[A-Za-z_][A-Za-z0-9_$%()-]*/); },
+		tag_style_value: function() { return token(/#[A-Za-z0-9_][A-Za-z0-9_$%()-]*|[A-Za-z_][A-Za-z0-9_$%()-]*/); },
 		tag_value_raw: function() { return token(/[^\s0-9>\]\)\(]+/); },
 		tag_expr_raw: function() { return token(/[^\s\(\)\[\]\{\}"'`.,?:!+\-*\/<>=]+/); },
 		tag_raw: function() { return token(/[^\s>\[\]\/.#$%@=()"'`]+/); },

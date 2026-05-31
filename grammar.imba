@@ -300,7 +300,7 @@ module.exports = grammar
 		css_statement: do prec.right 4, seq
 			optional 'global'
 			'css'
-			repeat field('selector', choice($1.css_function, $1.css_selector, $1.css_operator, $1.css_property, $1.css_number, $1.css_string, $1.css_value))
+			repeat field('selector', choice($1.css_function, $1.css_selector, $1.css_operator, $1.css_property, $1.css_number, $1.css_string, $1.css_interpolation, $1.css_value))
 			choice
 				field('body', $1.css_block)
 				$1._newline
@@ -321,9 +321,11 @@ module.exports = grammar
 		css_part: do choice
 			$1.css_property
 			$1.css_function
+			alias($1.tag_dynamic_call, $1.css_value)
 			$1.css_group
 			$1.css_number
 			$1.css_string
+			$1.css_interpolation
 			$1.css_selector
 			$1.css_value
 			$1.css_operator
@@ -335,7 +337,9 @@ module.exports = grammar
 
 		css_function: do prec 1, seq
 			field('name', choice($1.css_value, $1.css_selector))
-			$1.css_arguments
+			field 'arguments', choice
+				$1.css_arguments
+				alias($1.tag_dynamic_call, $1.css_arguments)
 
 		css_arguments: do seq
 			'('
@@ -344,6 +348,7 @@ module.exports = grammar
 				$1.css_group
 				$1.css_number
 				$1.css_string
+				$1.css_interpolation
 				$1.css_selector
 				$1.css_value
 				$1.css_operator
@@ -356,10 +361,13 @@ module.exports = grammar
 				$1.css_group
 				$1.css_number
 				$1.css_string
+				$1.css_interpolation
 				$1.css_selector
 				$1.css_value
 				$1.css_operator
 			')'
+
+		css_interpolation: do token(/\{[^}\n]*\}/)
 
 		css_number: do seq
 			field('value', $1.css_number_value)
@@ -783,7 +791,7 @@ module.exports = grammar
 		tag_number_value: do token(/(?:\d[\d_]*(\.\d[\d_]*)?|\.\d[\d_]*)/)
 		tag_unit: do token.immediate(/[A-Za-z%]+/)
 		tag_expr_operator: do token(/[.,?:!+\-*\/<>=]+/)
-		tag_style_value: do token(/[#]?[A-Za-z_][A-Za-z0-9_$%()-]*/)
+		tag_style_value: do token(/#[A-Za-z0-9_][A-Za-z0-9_$%()-]*|[A-Za-z_][A-Za-z0-9_$%()-]*/)
 		tag_value_raw: do token(/[^\s0-9>\]\)\(]+/)
 		tag_expr_raw: do token(/[^\s\(\)\[\]\{\}"'`.,?:!+\-*\/<>=]+/)
 		tag_raw: do token(/[^\s>\[\]\/.#$%@=()"'`]+/)

@@ -56,12 +56,7 @@ global css @root
         (css_part
           (css_function
             (css_value)
-            (css_arguments
-              (css_value)
-              (css_operator)
-              (css_number
-                (css_number_value)
-                (css_unit))))))
+            (css_arguments))))
       (css_rule
         (css_part
           (css_property
@@ -69,13 +64,7 @@ global css @root
         (css_part
           (css_function
             (css_value)
-            (css_arguments
-              (css_number
-                (css_number_value))
-              (css_number
-                (css_number_value))
-              (css_number
-                (css_number_value)))))))))
+            (css_arguments)))))))
 
 ================================================================================
 css parent selectors
@@ -163,23 +152,7 @@ global css
             (css_part
               (css_function
                 (css_value)
-                (css_arguments
-                  (css_value)
-                  (css_operator)
-                  (css_value)
-                  (css_operator)
-                  (css_value)
-                  (css_operator)
-                  (css_value)
-                  (css_operator)
-                  (css_value)
-                  (css_operator)
-                  (css_selector)
-                  (css_selector)
-                  (css_operator)
-                  (css_selector)
-                  (css_selector)
-                  (css_selector))))))))))
+                (css_arguments)))))))))
 
 ================================================================================
 css at selector shorthand
@@ -195,3 +168,53 @@ css @.done c:green6
     (css_property
       (css_property_name))
     (css_value)))
+
+================================================================================
+css interpolated values and var functions
+================================================================================
+
+global css
+	.loader
+		> animation:fade {total}ms linear infinite rd:1px
+		ff:var(--font-sans, -apple-system, system-ui, sans-serif)
+
+--------------------------------------------------------------------------------
+
+(program
+  (css_statement
+    (css_block
+      (css_rule
+        (css_part
+          (css_selector))
+        (css_block
+          (css_rule
+            (css_part
+              (css_operator))
+            (css_part
+              (css_property
+                (css_property_name)))
+            (css_part
+              (css_value))
+            (css_part
+              (css_interpolation))
+            (css_part
+              (css_value))
+            (css_part
+              (css_value))
+            (css_part
+              (css_value))
+            (css_part
+              (css_property
+                (css_property_name)))
+            (css_part
+              (css_number
+                (css_number_value)
+                (css_unit))))
+          (css_rule
+            (css_part
+              (css_property
+                (css_property_name)))
+            (css_part
+              (css_function
+                (css_value)
+                (css_arguments)))))))))

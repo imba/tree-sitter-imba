@@ -293,7 +293,7 @@ static bool scan_css_word(TSLexer *lexer, const bool *valid_symbols) {
     return true;
   }
 
-  if (!selector_like && is_imba_reserved_word(word, word_length)) {
+  if (!selector_like && is_imba_reserved_word(word, word_length) && lexer->lookahead != '(') {
     return false;
   }
 

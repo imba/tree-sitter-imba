@@ -16,10 +16,10 @@ We are not at 80%+ practical coverage.
 
 Current strict whole-file coverage over the local target repos:
 
-- `../scrimba-next`: `645/1033` clean files, or `62.44%`.
-- `../scrimba-next`: `32.20%` clean bytes.
-- `../op`: `161/239` clean files, or `67.36%`.
-- `../op`: `47.29%` clean bytes.
+- `../scrimba-next`: `652/1033` clean files, or `63.12%`.
+- `../scrimba-next`: `32.19%` clean bytes.
+- `../op`: `164/239` clean files, or `68.62%`.
+- `../op`: `48.18%` clean bytes.
 
 The tests are in a good baseline posture:
 

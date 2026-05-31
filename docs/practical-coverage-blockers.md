@@ -13,10 +13,10 @@ node scripts/check-practical-coverage.js --details --min 0 ../scrimba-next ../op
 
 Current result:
 
-- `../scrimba-next`: `645/1033` clean files, or `62.44%`.
-- `../scrimba-next`: `1475653/4582799` clean bytes, or `32.20%`.
-- `../op`: `161/239` clean files, or `67.36%`.
-- `../op`: `306896/648947` clean bytes, or `47.29%`.
+- `../scrimba-next`: `652/1033` clean files, or `63.12%`.
+- `../scrimba-next`: `1475311/4582799` clean bytes, or `32.19%`.
+- `../op`: `164/239` clean files, or `68.62%`.
+- `../op`: `312648/648947` clean bytes, or `48.18%`.
 
 This is not 80%+ yet. The low byte coverage means the remaining failures are
 concentrated in large, important files, not only small edge cases.
@@ -37,14 +37,14 @@ This budget should be spent on constructs that move real-code coverage. It is
 not enough to justify a compiler-equivalent grammar; previous broad expression
 experiments produced a wasm near `4.9 MB` and more than `11000` states.
 
-Current measured size after the latest `do()` recovery pass and wasm rebuild:
+Current measured size after the latest CSS/tag recovery pass and wasm rebuild:
 
-- `parserBytes`: `19244790`
-- `stateCount`: `9951`
+- `parserBytes`: `19253400`
+- `stateCount`: `9955`
 - `largeStateCount`: `3690`
-- `symbolCount`: `389`
-- `tokenCount`: `191`
-- `wasmBytes`: `3842599`
+- `symbolCount`: `390`
+- `tokenCount`: `192`
+- `wasmBytes`: `3852152`
 
 ## Main Blockers
 
