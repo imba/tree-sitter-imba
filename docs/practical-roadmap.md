@@ -45,16 +45,18 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `class-shape`: class, tag, and member declaration shapes.
-2. `other`: still-unclassified slices that need more categorization.
-3. `string-or-interpolation`: string/template/interpolation recovery.
-4. `object-array-config`: implicit objects, config literals, arrays, comments.
-5. `postfix-loop-statement`: same-line postfix loops and loop-like bodies.
-6. `css-island`: CSS selectors, style shorthand, and tag-local CSS/value lines.
+1. `expression-statement-recovery`: expression statements, often after parser
+   sync has already been lost.
+2. `class-shape`: class, tag, and member declaration shapes.
+3. `css-island`: CSS selectors, style shorthand, and tag-local CSS/value lines.
+4. `postfix-loop-statement`: same-line postfix loops and loop-like bodies.
+5. `control-flow-condition`: control heads and suite recovery.
+6. `lexical-declaration-recovery`: `let`/`const` declarations and initializer
+   variants.
 7. `tag-island`: tag expression and body recovery.
 8. `member-chain`: optional/private member-chain recovery.
-9. `do-parameterized-function`: `do(...)` callback/function bodies.
-10. `loop-control`: advanced loop/control heads.
+9. `return-throw-expression`: return/throw expression recovery.
+10. `string-or-interpolation`: string/template/interpolation recovery.
 
 The first design task is not "fix everything in rank order". The first design
 task is to reduce parser ambiguity where these categories overlap. Today, a
@@ -88,11 +90,11 @@ under control.
 
 Question: Which blocker should drive the next grammar redesign?
 
-Recommended answer: `class-shape` should drive the next redesign. After
-isolating failures into unitary slices, class/tag/member declaration shapes are
-still the top measured blocker. CSS/tag recovery remains important for
-highlight fidelity and large UI files, but broad CSS work should not displace
-class-shape unless a measured slice shows a larger byte-coverage payoff.
+Recommended answer: first split `expression-statement-recovery`. It is now the
+largest measured bucket, but it mostly signals parser sync loss around ordinary
+statements. The next design work should identify which subset is real grammar
+surface and which subset is fallout from an earlier failure. After that split,
+`class-shape` and `css-island` are the clearest concrete grammar buckets.
 
 Question: How should postfix loops be handled after the parser-size spike?
 
@@ -114,7 +116,9 @@ Question: How should `other` be treated?
 Recommended answer: Treat `other` as instrumentation debt, not a grammar design
 category. Before implementing from `other`, classify the largest slices into
 real categories. The isolation script should keep improving until `other` stops
-being a top-two bucket.
+being a top-two bucket. Current evidence satisfies that instrumentation goal:
+`other` is now below 1% usage score, so it should no longer drive grammar
+design.
 
 Question: Is the current parser-size budget still valid?
 
@@ -154,18 +158,20 @@ Move the grammar toward a "structural shell plus islands" design:
    grammar experiments. Use the generated `.tmp` slices to create reduced
    corpus cases.
 
-2. Expand class-shape support.
+2. Split expression-statement recovery before implementing it.
+   This is now the largest usage-scored bucket, but it is not a single grammar
+   construct. Treat it as a sync-loss category until it is split into concrete
+   cases such as callbacks, member-call statements, postfix conditions,
+   lexicals, and scanner/token leakage. Do not add a broad expression fallback;
+   previous broad rules regressed large files and exceeded parser metrics.
+
+3. Expand class-shape support.
    Cover decorated generic methods, computed methods such as
    `def [Symbol.iterator]`, constructor methods, top-level method-like
    functions with defaults, typed `static def`/`def static`, class expressions,
    and the remaining OP typed/decorated member forms. Keep each addition tied
    to a unitary slice because this bucket overlaps with tags, CSS, and
    object/config recovery.
-
-3. Reduce `other`.
-   Inspect the largest `other` slices and update the classifier/report before
-   treating them as grammar work. Most are likely CSS/tag, parenless condition,
-   or class-shape cases.
 
 4. Continue callback recovery with bounded `do` islands.
    `do()` with trailing block/comment recovery is covered. Remaining callback

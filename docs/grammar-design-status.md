@@ -209,19 +209,27 @@ construct can mark a large otherwise-useful file as failing.
 Use the following priority order. Each item should start from a failing real
 file, get reduced into a corpus test, then be implemented narrowly.
 
-1. Fix class/tag/member declaration shapes.
-   `class-shape` remains the top usage-scored blocker. The grammar now covers
-   a narrow OP case for parenthesized function-union field types, empty `#`
-   class comments, and `new class` expressions, but still needs computed
-   methods, `def static`/`static def` variants, constructor-like methods, and
-   top-level method-like functions with defaults.
+1. Split expression-statement recovery.
+   This is now the top usage-scored blocker, but it is a sync-loss category,
+   not a single construct. Split it into concrete cases before implementation:
+   callbacks, member-call statements, lexicals, postfix conditions, scanner
+   leakage, and parser recovery after earlier failures. Do not add a broad
+   expression fallback; previous broad expression work regressed large files
+   and exceeded parser metrics.
 
-2. Fix object/array/comment recovery without broad ambiguity.
+2. Fix class/tag/member declaration shapes.
+   `class-shape` remains a high usage-scored blocker. The grammar now covers a
+   narrow OP case for parenthesized function-union field types, empty `#` class
+   comments, and `new class` expressions, but still needs computed methods,
+   `def static`/`static def` variants, constructor-like methods, and top-level
+   method-like functions with defaults.
+
+3. Fix object/array/comment recovery without broad ambiguity.
    Braced object comments, indented array comments, and initializer objects with
    comments are supported. Bare indentation objects with comments still need a
    careful rule because a broad version regressed whole-corpus coverage.
 
-3. Fix parenless call and `do` block combinations.
+4. Fix parenless call and `do` block combinations.
    Real code frequently uses `setTimeout(&,10) do`, `.then do`, chained calls,
    postfix conditions, and parenless raw tails. These are high leverage for
    Scrimba and OP. Broad parenless-call expression support in control-flow
@@ -230,7 +238,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    `do |arg|` remains explicitly out of scope because it is rare in the target
    codebases.
 
-4. Fix high-frequency UI/tag constructs.
+5. Fix high-frequency UI/tag constructs.
    `scrimba-next/app/client/views/**` and OP UI files dominate failed Scrimba
    bytes. Dynamic tag modifiers, the common `<> for ...` fragment form, and
    `new <tag ...>` expressions are now covered with compact rules. Dynamic tag
@@ -238,7 +246,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    covered. View files still need tag body recovery, chained `do` blocks,
    additional attribute/value forms, and nested CSS coverage.
 
-5. Improve typed syntax only where it appears in real failures.
+6. Improve typed syntax only where it appears in real failures.
    Keep type support compact. Add structure only when it improves queries or
    unblocks many files. Top-level typed function names and common typed
    field/assignment/loop positions are supported as compact islands. Remaining

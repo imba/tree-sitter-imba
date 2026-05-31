@@ -216,6 +216,15 @@ function classify(file, diagnostic, snippet, focusLine = "") {
 	if (/^\s*(?:throw|return)\b/.test(focus)) {
 		return ["return-throw-expression", "`return`/`throw` expression recovery"];
 	}
+	if (/^\s*(?:if|elif|unless|while)\b/.test(focus)) {
+		return ["control-flow-condition", "Control-flow condition or suite recovery"];
+	}
+	if (/^\s*try\s+[A-Za-z_$#][\w$#.-]*\s*=/.test(focus)) {
+		return ["try-assignment", "Prefix `try` before assignment"];
+	}
+	if (/^\s*[A-Za-z_$#][\w$#.-]*(?:!|\+\+|--)?\s+if\b/.test(focus)) {
+		return ["postfix-condition-statement", "Expression with postfix `if`/`unless`"];
+	}
 	if (/\?\?/.test(focus)) {
 		return ["nullish-expression", "Nullish coalescing or nullish assignment expression"];
 	}
@@ -225,12 +234,27 @@ function classify(file, diagnostic, snippet, focusLine = "") {
 	if (/^\s*(global\s+)?css\b|^\s*(?:>|&|@@?[\w-]*|[%.*#][\w-])/.test(focus)) {
 		return ["css-island", "CSS selector/value island"];
 	}
-	if (/\b(?:as|bg|bdr|c|d|ff|fl|fs|fw|g|gtc|h|lh|mah|maw|max-height|miw|ml|mt|of|ofy|pos|px|py|rd|rdt|ta|w|ws|zi):[^\n]*/.test(focus)) {
+	if (/^\s*(?:[a-zA-Z_][\w-]*|\d[\w-]*):[^\n]*/.test(focus) || /\b(?:as|bd|bg|bdr|bwr|bxs|c|d|ff|fl|fs|fw|g|gtc|h|lh|mah|maw|max-height|miw|ml|mr|mt|of|ofy|pe|pos|px|py|rd|rdt|ta|w|ws|zi):[^\n]*/.test(focus)) {
 		return ["css-island", "CSS selector/value island"];
 	}
-  if (/^\s*<[$%]|^\s*<self|^\s*<\w|<>\s+\S/.test(focus)) {
+  if (/^\s*(?:const|let)\s+\w+\s*=\s*new\s+<|^\s*<[$%]|^\s*<self|^\s*<\w|<>\s+\S/.test(focus)) {
     return ["tag-island", "Tag expression/body island"];
   }
+	if (/^\s*#/.test(focus)) {
+		return ["comment-recovery", "Comment or comment-like line recovery"];
+	}
+	if (/^\s*(?:let|const)\s+\w+\s*=\s*(?:await\s+)?[A-Za-z_$][\w$.-]*\s+(?=[^\n:]+:)(?![^\n?]*\?)/.test(focus)) {
+		return ["parenless-call-initializer", "Parenless call used as initializer value"];
+	}
+	if (/^\s*(?:let|const)\b/.test(focus) && !/\bdo\b|=>/.test(focus)) {
+		return ["lexical-declaration-recovery", "Lexical declaration recovery"];
+	}
+	if (/^\s*(?:await\s+)?[A-Za-z_$#][\w$#.-]*(?:!|\([^)\n]*\))?/.test(focus) && !/\bdo\b|=>/.test(focus)) {
+		return ["expression-statement-recovery", "Expression statement recovery"];
+	}
+	if (/^\s*[!~+-]?[A-Za-z_$#][\w$#.-]*\s+(?:or|and|isa|is|isnt|[=!<>]=?)\s+/.test(focus)) {
+		return ["binary-expression-recovery", "Binary/unary expression recovery"];
+	}
 	if (/\bdo\b|=>/.test(text)) {
 		if (!hasCodeDo(text)) {
 			return ["commented-do-noise", "`do` only appears in a comment near the diagnostic"];

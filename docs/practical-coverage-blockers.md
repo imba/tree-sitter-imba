@@ -58,20 +58,22 @@ The generated unitary report is the source of truth:
 
 Current usage-scored blockers:
 
-1. `class-shape`: class, tag, typed member, `declare`, and top-level function
-   shapes. This is now the largest bucket after the focused-line classifier
-   split previously broad `other` diagnostics.
-2. `other`: still-unclassified slices. This remains instrumentation debt and
-   should be reduced before making broad grammar choices.
-3. `string-or-interpolation`: string/template/interpolation recovery.
-4. `object-array-config`: implicit objects, config literals, arrays, comments,
-   and object/array arguments.
-5. `postfix-loop-statement`: same-line postfix loops.
-6. `css-island`: CSS selectors, style shorthand, and tag-local CSS/value lines.
+1. `expression-statement-recovery`: broad sync-loss around expression
+   statements. This must be split further before grammar work.
+2. `class-shape`: class, tag, typed member, `declare`, and top-level function
+   shapes.
+3. `css-island`: CSS selectors, style shorthand, and tag-local CSS/value lines.
+4. `postfix-loop-statement`: same-line postfix loops.
+5. `control-flow-condition`: control heads and suite recovery.
+6. `lexical-declaration-recovery`: `let`/`const` declarations and initializer
+   variants.
 7. `tag-island`: tag expression and body recovery.
 8. `member-chain`: optional/private member-chain recovery.
-9. `do-parameterized-function`: `do(...)` callback/function bodies.
-10. `loop-control`: advanced loop/control heads.
+9. `return-throw-expression`: `return`/`throw` expression recovery.
+10. `string-or-interpolation`: string/template/interpolation recovery.
+
+`other` is now below 1% after focused-line classification. It is no longer a
+top design driver.
 
 `if-initializer` is now isolated separately. A structured grammar experiment for
 `let value =\n\tif ...` parsed the reduced case but exceeded the parser metric
@@ -81,13 +83,14 @@ guard, so it should be revisited only with a cheaper island/scanner design.
 
 Use this order unless new coverage measurements contradict it:
 
-1. Split `class-shape` into member declarations, typed declarations, tag
+1. Split `expression-statement-recovery` into concrete syntax cases. Treat it
+   as sync-loss evidence, not as permission to add a broad expression fallback.
+2. Reclaim parser-size headroom or move ambiguous tails into scanner-backed
+   islands before adding more grammar alternatives.
+3. Split `class-shape` into member declarations, typed declarations, tag
    declarations, and top-level function shapes.
-2. Reduce `other` with focused-line classification until it is no longer a top
-   blocker.
-3. Fix high-byte string/interpolation and object/config islands.
-4. Revisit postfix loops with a bounded same-line tail or scanner token.
-5. Continue CSS/tag recovery in small scanner-backed increments.
+4. Continue CSS/tag recovery in small scanner-backed increments.
+5. Revisit postfix loops with a bounded same-line tail or scanner token.
 6. Add member-chain and callback islands only when measurements show a clear
    coverage gain.
 
