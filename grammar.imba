@@ -112,7 +112,6 @@ module.exports = grammar
 		$1._update_argument
 		$1.parenless_call_tail
 		$1.parenless_call_statement_tail
-		$1.bitwise_and_operator
 		$1.update_operator
 	],
 
@@ -892,9 +891,7 @@ module.exports = grammar
 			$1.unary_expression
 		)
 
-		binary_operator: do choice('or', '||', '??', 'and', '&&', 'is', 'isnt', 'isa', '!isa', 'in', 'of', '==', '!=', '===', '!==', '!&', '<', '<=', '>', '>=', '>>>', '>>', '<<', '|', '^', $1.bitwise_and_operator, '+', '-', '*', '/', '%', '**', '...')
-
-		bitwise_and_operator: do '&'
+		binary_operator: do choice('or', '||', '??', 'and', '&&', 'is', 'isnt', 'isa', '!isa', 'instanceof', 'in', 'of', '==', '!=', '===', '!==', '!&', '<', '<=', '>', '>=', '>>>', '>>', '<<', '|', '^', '&', '+', '-', '*', '/', '%', '**', '...')
 
 		ternary_expression: do prec.right 1, seq(
 			field('condition', $1.expression_statement)

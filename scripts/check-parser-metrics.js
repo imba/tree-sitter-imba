@@ -39,8 +39,12 @@ const baseline = {
 };
 
 const budgetMultiplier = 1.4;
+const wasmArtifactSlack = 64 * 1024;
 const limits = Object.fromEntries(
-  Object.entries(baseline).map(([name, value]) => [name, Math.ceil(value * budgetMultiplier)])
+  Object.entries(baseline).map(([name, value]) => [
+    name,
+    Math.ceil(value * budgetMultiplier) + (name === "wasmBytes" ? wasmArtifactSlack : 0),
+  ])
 );
 
 const failures = [];

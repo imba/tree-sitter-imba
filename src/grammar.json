@@ -4484,6 +4484,10 @@
         },
         {
           "type": "STRING",
+          "value": "instanceof"
+        },
+        {
+          "type": "STRING",
           "value": "in"
         },
         {
@@ -4547,8 +4551,8 @@
           "value": "^"
         },
         {
-          "type": "SYMBOL",
-          "name": "bitwise_and_operator"
+          "type": "STRING",
+          "value": "&"
         },
         {
           "type": "STRING",
@@ -4579,10 +4583,6 @@
           "value": "..."
         }
       ]
-    },
-    "bitwise_and_operator": {
-      "type": "STRING",
-      "value": "&"
     },
     "ternary_expression": {
       "type": "PREC_RIGHT",
@@ -11067,7 +11067,6 @@
     "_update_argument",
     "parenless_call_tail",
     "parenless_call_statement_tail",
-    "bitwise_and_operator",
     "update_operator"
   ],
   "supertypes": [

@@ -1607,3 +1607,42 @@ def run
       (try_statement
         body: (block
           (yes))))))
+
+================================================================================
+Computed static method with instanceof
+================================================================================
+
+global class OPType < OPBase
+	static def [Symbol.hasInstance] val
+		(val.prototype instanceof OPObject) or val === OPObject
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    modifier: (class_modifier)
+    name: (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    body: (class_body
+      member: (method_definition
+        name: (computed_property_name
+          (member_expression
+            object: (identifier)
+            property: (property_identifier)))
+        parameters: (formal_parameters
+          (identifier))
+        body: (statement_block
+          (binary_expression
+            left: (parenthesized_expression
+              (binary_expression
+                left: (member_expression
+                  object: (identifier)
+                  property: (property_identifier))
+                operator: (binary_operator)
+                right: (identifier)))
+            operator: (binary_operator)
+            right: (identifier)
+            operator: (binary_operator)
+            right: (identifier)))))))

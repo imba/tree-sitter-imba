@@ -43,19 +43,20 @@ node scripts/check-parser-metrics.js
 
 Current local metrics after the Scrimba/OP highlighting work:
 
-- `parserBytes`: `19860091`
-- `stateCount`: `10120`
-- `largeStateCount`: `3763`
-- `symbolCount`: `395`
-- `tokenCount`: `192`
-- `wasmBytes`: `4017978`
+- `parserBytes`: `20015657`
+- `stateCount`: `10121`
+- `largeStateCount`: `3776`
+- `symbolCount`: `394`
+- `tokenCount`: `193`
+- `wasmBytes`: `4050232`
 
 The parser metrics guard allows 40% headroom over the pre-headroom baseline
-from the design pause. The previous broad full-type/full-binary experiment
-produced a wasm near `4.9 MB` and over `11000` states; avoid returning to that
-shape. The current grammar is close to the guard, so new syntax coverage should
-normally come from replacing broad rules with narrower island/recovery rules
-rather than adding tokens.
+from the design pause, plus a `64 KiB` wasm-artifact slack. The previous broad
+full-type/full-binary experiment produced a wasm near `4.9 MB` and over
+`11000` states; avoid returning to that shape. The current grammar is close to
+the structural guard, so new syntax coverage should normally come from
+replacing broad rules with narrower island/recovery rules rather than adding
+tokens.
 
 Recent TDD refinements:
 
@@ -65,6 +66,9 @@ Recent TDD refinements:
 - Back out grammar expansions that reduce practical coverage, even if they fix
   an isolated snippet. This happened with multiline parenless arguments,
   postfix `for`, and generic bare class methods.
+- Treat parser-state growth as more important than token-count aesthetics. A
+  trial grouping of word-like binary operators reduced token count but exceeded
+  parser-state limits, so it was rejected.
 
 The current practical coverage status and design tradeoffs are tracked in
 `docs/grammar-design-status.md`.

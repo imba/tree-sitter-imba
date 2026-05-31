@@ -16,10 +16,10 @@ We are not at 80%+ practical coverage.
 
 Current strict whole-file coverage over the local target repos:
 
-- `../scrimba-next`: `669/1033` clean files, or `64.76%`.
-- `../scrimba-next`: `34.60%` clean bytes.
-- `../op`: `165/239` clean files, or `69.04%`.
-- `../op`: `48.21%` clean bytes.
+- `../scrimba-next`: `670/1033` clean files, or `64.86%`.
+- `../scrimba-next`: `34.62%` clean bytes.
+- `../op`: `166/239` clean files, or `69.46%`.
+- `../op`: `48.29%` clean bytes.
 
 The tests are in a good baseline posture:
 
@@ -45,24 +45,24 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `class-shape` (`20.28%`): class, tag, and member declaration shapes.
-2. `css-island` (`16.42%`): CSS selectors, style shorthand, and tag-local
+1. `class-shape` (`20.30%`): class, tag, and member declaration shapes.
+2. `css-island` (`16.47%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-3. `string-or-interpolation` (`14.08%`): strings, regex-like syntax, template
+3. `string-or-interpolation` (`14.12%`): strings, regex-like syntax, template
    literals, and interpolation recovery.
-4. `call-expression-statement` (`13.68%`): call and parenless-call statements.
-5. `postfix-loop-statement` (`13.23%`): same-line postfix loops and loop-like
+4. `call-expression-statement` (`13.62%`): call and parenless-call statements.
+5. `postfix-loop-statement` (`13.38%`): same-line postfix loops and loop-like
    bodies.
-6. `control-flow-condition` (`10.19%`): control heads and suite recovery.
-7. `assignment-expression-recovery` (`6.51%`): assignment expression recovery.
-8. `lexical-declaration-recovery` (`6.43%`): `let`/`const` declarations and
+6. `control-flow-condition` (`9.96%`): control heads and suite recovery.
+7. `assignment-expression-recovery` (`6.53%`): assignment expression recovery.
+8. `lexical-declaration-recovery` (`6.45%`): `let`/`const` declarations and
    initializer variants.
-9. `tag-island` (`6.39%`): tag expression and body recovery.
-10. `object-array-config` (`5.40%`): object, array, and config literal
+9. `tag-island` (`6.41%`): tag expression and body recovery.
+10. `object-array-config` (`5.42%`): object, array, and config literal
     recovery.
 
 The earlier `expression-statement-recovery` bucket has been split enough to
-fall to `3.15%`. It is now instrumentation and sync-loss debt, not the primary
+fall to `3.20%`. It is now instrumentation and sync-loss debt, not the primary
 design driver. The first design task is to avoid reintroducing broad expression
 ambiguity while fixing the concrete buckets now exposed.
 
@@ -117,6 +117,14 @@ parsed the reduced corpus case, but pushed generated parser metrics past the
 current guard (`stateCount` above `10281`, `largeStateCount` above `3780`).
 Keep it as an isolated blocker and revisit with a cheaper scanner/island shape.
 
+Question: Should update expressions become normal expression terms?
+
+Recommended answer: Not with the current design. Adding `update_expression` as
+a binary term fixed `current++ < limit`, but it pushed parser bytes and
+`largeStateCount` over the guard. Keep update statements and targeted update
+islands, and revisit condition/update combinations with a scanner-backed or
+same-line island.
+
 Question: How should `other` be treated?
 
 Recommended answer: Treat `other` as instrumentation debt, not a grammar design
@@ -165,18 +173,19 @@ Move the grammar toward a "structural shell plus islands" design:
    corpus cases.
 
 2. Reclaim parser-size headroom before broad syntax work.
-   The current parser is close to the guard, especially `largeStateCount` and
-   `wasmBytes`. The next production grammar change should either replace an
-   expensive ambiguous rule, tighten scanner/context boundaries, or add a very
-   narrow island with measured coverage impact.
+   The current parser is close to the structural guard, especially
+   `largeStateCount`. The wasm check has a small artifact slack, but the next
+   production grammar change should still either replace an expensive ambiguous
+   rule, tighten scanner/context boundaries, or add a very narrow island with
+   measured coverage impact.
 
 3. Expand class-shape support.
-   Cover decorated generic methods, computed methods such as
-   `def [Symbol.iterator]`, constructor methods, top-level method-like
-   functions with defaults, typed `static def`/`def static`, class expressions,
-   and the remaining OP typed/decorated member forms. Keep each addition tied
-   to a unitary slice because this bucket overlaps with tags, CSS, and
-   object/config recovery.
+   Computed static methods with `instanceof` are covered. Continue with
+   decorated generic methods, constructor methods, top-level method-like
+   functions with defaults, bodyless method declarations, typed `static def`/
+   `def static`, class expressions, and the remaining OP typed/decorated
+   member forms. Keep each addition tied to a unitary slice because this bucket
+   overlaps with tags, CSS, and object/config recovery.
 
 4. Build a CSS/tag recovery layer.
    Prioritize CSS value lines with functions such as `var(...)`, tag style

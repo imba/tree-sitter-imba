@@ -122,7 +122,6 @@ module.exports = grammar(
 		_0._update_argument,
 		_0.parenless_call_tail,
 		_0.parenless_call_statement_tail,
-		_0.bitwise_and_operator,
 		_0.update_operator
 	]; },
 
@@ -1003,9 +1002,7 @@ module.exports = grammar(
 			_0.unary_expression
 		); },
 
-		binary_operator: function(_0) { return choice('or','||','??','and','&&','is','isnt','isa','!isa','in','of','==','!=','===','!==','!&','<','<=','>','>=','>>>','>>','<<','|','^',_0.bitwise_and_operator,'+','-','*','/','%','**','...'); },
-
-		bitwise_and_operator: function() { return '&'; },
+		binary_operator: function() { return choice('or','||','??','and','&&','is','isnt','isa','!isa','instanceof','in','of','==','!=','===','!==','!&','<','<=','>','>=','>>>','>>','<<','|','^','&','+','-','*','/','%','**','...'); },
 
 		ternary_expression: function(_0) { return prec.right(1,seq(
 			field('condition',_0.expression_statement),
