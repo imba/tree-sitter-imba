@@ -1342,7 +1342,7 @@ module.exports = grammar(
 			)
 		); },
 
-		class_heritage: function(_0) { return seq(field('extends','<'),_0._type); },
+		class_heritage: function(_0) { return seq(field('extends',choice('<','>')),_0._type); },
 
 		class_modifier: function() { return prec(3,choice('global','local','extend')); },
 

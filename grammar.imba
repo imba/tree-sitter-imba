@@ -1190,7 +1190,7 @@ module.exports = grammar
 				$1._dedent
 				# optional($1._automatic_semicolon)
 
-		class_heritage: do seq(field('extends', '<'), $1._type)
+		class_heritage: do seq(field('extends', choice('<', '>')), $1._type)
 
 		class_modifier: do prec(3, choice('global', 'local', 'extend'))
 

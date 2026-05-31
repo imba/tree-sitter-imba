@@ -207,7 +207,35 @@ extend tag element
               (identifier)
               (property_identifier))
             (arguments
-              (identifier))))))))
+                (identifier))))))))
+
+================================================================================
+tag declaration with greater-than heritage
+================================================================================
+
+tag ide-transcript-modal > op-simple-modal
+	prop data\ClipTimeline
+	prop ide\scrim-view
+
+	display_timestamps = yes
+
+--------------------------------------------------------------------------------
+
+(program
+  (tag_declaration
+    name: (identifier)
+    (class_heritage
+      (type_reference))
+    body: (class_body
+      member: (field_definition
+        property: (property_identifier)
+        type: (type_reference))
+      member: (field_definition
+        property: (property_identifier)
+        type: (type_reference))
+      member: (field_definition
+        property: (property_identifier)
+        value: (yes)))))
 
 ================================================================================
 typed local with indexed access type
