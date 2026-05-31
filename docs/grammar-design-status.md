@@ -32,7 +32,6 @@ large Scrimba IDE/model files. Current top examples:
 - `scrimba-next/op/src/ui/editable/core/index.imba`
 - `scrimba-next/op/test/markdown/core.web.test.imba`
 - `scrimba-next/app/ide/core/branch.imba`
-- `scrimba-next/app/ide/models/ai/panel-view.imba`
 - `scrimba-next/app/ide/core/scrim.imba`
 - `scrimba-next/app/ide/core/action.imba`
 - `scrimba-next/op/src/adapter.node.imba`
@@ -40,6 +39,7 @@ large Scrimba IDE/model files. Current top examples:
 - `scrimba-next/op/test/examples/opai/playground.example.imba`
 - `scrimba-next/app/models/stripe-service.imba`
 - `scrimba-next/app/ide/views/markers.imba`
+- `scrimba-next/app/models/ai-chat.imba`
 - `op/src/server.imba`
 - `op/src/adapter.node.imba`
 - `op/test/setup.imba`
@@ -54,12 +54,14 @@ The baseline test suite has three layers:
 
 - `npm test`: regenerates the grammar, runs `tree-sitter test`, and enforces
   parser metrics.
+- `npm run check:generated`: verifies generated parser artifacts are committed
+  after `grammar.imba` changes.
 - `npm run test:parser-metrics`: checks generated parser size/state budgets and
   wasm size when `tree-sitter-imba.wasm` exists.
-- `npm run test:practical-coverage`: fast aggregate coverage check against
-  local sibling `../scrimba-next` and `../op` directories.
-- `npm run test:practical-coverage:details`: slower diagnostic mode that also
-  isolates failed files and byte coverage.
+- `npm run test:practical-coverage`: 80% target gate against local sibling
+  `../scrimba-next` and `../op` directories.
+- `npm run report:practical-coverage`: non-gating diagnostic mode that reports
+  failed files and byte coverage at the current baseline.
 - `npm run report:practical-shortcomings`: splits failed real-code files into
   unitary diagnostic slices, writes `docs/practical-shortcomings.md`, and writes
   gitignored cutouts under `./.tmp/practical-shortcomings-slices`.
@@ -97,15 +99,16 @@ GitHub Actions is configured in `.github/workflows/ci.yml`.
 CI currently runs:
 
 ```sh
-npm install --no-audit --no-fund
+npm ci --no-audit --no-fund
 npm test
-npm run test:practical-coverage -- --optional
+npm run check:generated
+npm run report:practical-coverage -- --optional
 ```
 
-The practical coverage step is optional in CI because `../scrimba-next` and
+The practical coverage report is optional in CI because `../scrimba-next` and
 `../op` are local sibling repositories, not guaranteed checkout dependencies.
 On a developer machine with those repos present, the same command gives the
-real coverage signal.
+real coverage signal without pretending the grammar has reached the 80% gate.
 
 ## Design Decisions
 

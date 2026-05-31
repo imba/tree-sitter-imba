@@ -32,10 +32,20 @@ repositories:
 npm run test:practical-coverage
 ```
 
+That command is the 80% target gate and currently fails until practical
+coverage reaches the documented target.
+
 For failed-file and byte-coverage diagnostics:
 
 ```
-npm run test:practical-coverage:details
+npm run report:practical-coverage
+```
+
+Check that generated parser artifacts are committed after changing
+`grammar.imba`:
+
+```
+npm run check:generated
 ```
 
 Current design decisions, coverage status, and tradeoffs are documented in

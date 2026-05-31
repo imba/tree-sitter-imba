@@ -16,15 +16,16 @@ We are not at 80%+ practical coverage.
 
 Current strict whole-file coverage over the local target repos:
 
-- `../scrimba-next`: `675/1033` clean files, or `65.34%`.
-- `../scrimba-next`: `35.40%` clean bytes.
-- `../op`: `167/239` clean files, or `69.87%`.
-- `../op`: `48.42%` clean bytes.
+- `../scrimba-next`: `679/1033` clean files, or `65.73%`.
+- `../scrimba-next`: `36.56%` clean bytes.
+- `../op`: `168/239` clean files, or `70.29%`.
+- `../op`: `48.47%` clean bytes.
 
 The tests are in a good baseline posture:
 
 - `npm test` regenerates the grammar, runs corpus tests, and enforces parser
   metrics.
+- `npm run check:generated` verifies generated parser artifacts are committed.
 - `scripts/check-practical-coverage.js` measures strict real-code coverage.
 - `scripts/isolate-practical-shortcomings.js` splits failed files into unitary
   diagnostic slices and scores blockers by usage.
@@ -34,9 +35,10 @@ The tests are in a good baseline posture:
 CI exists in `.github/workflows/ci.yml`:
 
 - Node 20 setup.
-- `npm install --no-audit --no-fund`.
+- `npm ci --no-audit --no-fund`.
 - `npm test`.
-- optional practical coverage check against sibling repos when available.
+- `npm run check:generated`.
+- optional practical coverage report against sibling repos when available.
 
 The main CI gap is intentional for now: CI does not enforce 80% practical
 coverage because the grammar has not reached that mark yet.

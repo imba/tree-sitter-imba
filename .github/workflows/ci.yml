@@ -20,10 +20,13 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Run corpus tests and parser metrics
         run: npm test
 
-      - name: Run optional practical coverage check
-        run: npm run test:practical-coverage -- --optional
+      - name: Check generated parser artifacts
+        run: npm run check:generated
+
+      - name: Run optional practical coverage report
+        run: npm run report:practical-coverage -- --optional
