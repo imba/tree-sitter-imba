@@ -1134,6 +1134,10 @@
       "required": true,
       "types": [
         {
+          "type": "at_property_identifier",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },

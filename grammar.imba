@@ -1160,7 +1160,7 @@ module.exports = grammar
 			$1.spread_element
 
 		class_name: do seq(
-			$1.identifier
+			choice($1.identifier, $1.at_property_identifier)
 			optional $1.type_parameters
 		)
 

@@ -15,9 +15,9 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `674/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `65.25%` file coverage.
-- `../scrimba-next`: byte coverage is `1620808/4582799`, or `35.37%`.
+- `../scrimba-next`: `675/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `65.34%` file coverage.
+- `../scrimba-next`: byte coverage is `1622137/4582799`, or `35.40%`.
 - `../op`: `167/239` files parse without `ERROR` or `MISSING` nodes, or
   `69.87%` file coverage.
 - `../op`: byte coverage is `314202/648947`, or `48.42%`.
@@ -140,12 +140,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `20029563`
+- `parserBytes`: `20029900`
 - `stateCount`: `10113`
 - `largeStateCount`: `3776`
 - `symbolCount`: `395`
 - `tokenCount`: `195`
-- `wasmBytes`: `4067294`
+- `wasmBytes`: `4067310`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
@@ -229,6 +229,10 @@ Recent deliberate budget spend:
   value tree. This keeps `css size:(1ics)px`, `course.imba`, and
   `op/src/ui/styles.imba` parsing cleanly, keeps strict practical coverage
   unchanged, and reclaims roughly `7.9 KB` of generated parser C size.
+- `class_name` now accepts existing `at_property_identifier` tokens, covering
+  `export class @prop` without adding a new lexical form. This fixes
+  `app/ide/core/decorators.imba` and moves Scrimba coverage to `675/1033`
+  files.
 
 ### Scanner-Backed CSS And Indentation
 
@@ -257,12 +261,13 @@ file, get reduced into a corpus test, then be implemented narrowly.
    scanner contexts, or add compact islands with measured coverage impact.
 
 2. Fix class/tag/member declaration shapes.
-   `class-shape` is the top usage-scored blocker at `21.83%`. The grammar now
+   `class-shape` is the top usage-scored blocker at `21.96%`. The grammar now
    covers a narrow OP case for parenthesized function-union field types, empty
    `#` class comments, `new class` expressions, computed static
-   `Symbol.hasInstance` methods, and `tag ... > Base` heritage, but still needs
-   decorated generic methods, constructor-like methods, top-level method-like
-   functions with defaults, and remaining typed/decorated member forms.
+   `Symbol.hasInstance` methods, `tag ... > Base` heritage, and at-property
+   class names such as `export class @prop`, but still needs decorated generic
+   methods, constructor-like methods, top-level method-like functions with
+   defaults, and remaining typed/decorated member forms.
 
 3. Build the CSS/tag recovery layer.
    `css-island` and `tag-island` together cover high-frequency UI syntax in
@@ -273,8 +278,8 @@ file, get reduced into a corpus test, then be implemented narrowly.
    tag-local CSS, and CSS value lines with functions or interpolation.
 
 4. Fix remaining string and interpolation recovery.
-   `string-or-interpolation` is now the third usage-scored blocker at
-   `14.09%`. Preserve Imba's string-mode distinction: double/backtick strings
+   `string-or-interpolation` is now the fourth usage-scored blocker at
+   `13.88%`. Preserve Imba's string-mode distinction: double/backtick strings
    interpolate `{...}`, while single and triple-single strings do not.
    Prioritize triple strings, SQL/template-like literals, regex-adjacent
    syntax, and large-file cascades where a bad string token destroys the rest
@@ -289,7 +294,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    statement boundaries.
 
 6. Revisit postfix loops with a scanner or same-line island.
-   Postfix loops remain high usage at `13.31%`, but the earlier structured
+   Postfix loops remain high usage at `13.48%`, but the earlier structured
    grammar rule competed with normal assignments and block loops. The next
    attempt should prove it only captures same-line postfix tails.
 

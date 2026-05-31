@@ -150,8 +150,17 @@
     (identifier) @type)
   (#set! "priority" 105))
 
+(class_declaration
+  name: (class_name
+    (at_property_identifier) @type)
+  (#set! "priority" 105))
+
 (class_name
   (identifier) @type
+  (#set! "priority" 105))
+
+(class_name
+  (at_property_identifier) @type
   (#set! "priority" 105))
 
 (tag_declaration

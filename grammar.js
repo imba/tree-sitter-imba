@@ -1307,7 +1307,7 @@ module.exports = grammar(
 		); },
 
 		class_name: function(_0) { return seq(
-			_0.identifier,
+			choice(_0.identifier,_0.at_property_identifier),
 			optional(_0.type_parameters)
 		); },
 

@@ -1674,3 +1674,22 @@ global class OPType < OPBase
             right: (identifier)
             operator: (binary_operator)
             right: (identifier)))))))
+
+================================================================================
+Exported at-property class name
+================================================================================
+
+export class @prop
+	callback = null
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_statement
+    declaration: (class_declaration
+      name: (class_name
+        (at_property_identifier))
+      body: (class_body
+        member: (field_definition
+          property: (property_identifier)
+          value: (null))))))
