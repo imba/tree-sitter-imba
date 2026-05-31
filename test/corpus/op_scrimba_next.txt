@@ -1759,3 +1759,60 @@ export class @prop
         member: (field_definition
           property: (property_identifier)
           value: (null))))))
+
+================================================================================
+Union and unicode type references
+================================================================================
+
+global class CachedResource < OPObject
+	static def from-url(url\string|URL)
+		url
+
+global class OPRefField<T> < OPEmbedField<T>
+	declare $options\ƒ?
+
+def @ref<T extends ƒc = typeof OPObject>\OPRefField<OPInstanceType<T>> type\T?
+	new OPRefField(type ?? OPObject)
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    modifier: (class_modifier)
+    name: (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    body: (class_body
+      member: (method_definition
+        name: (property_identifier)
+        parameters: (formal_parameters
+          (typed_parameter))
+        body: (statement_block
+          (identifier)))))
+  (class_declaration
+    modifier: (class_modifier)
+    name: (class_name
+      (identifier)
+      (type_parameters))
+    (class_heritage
+      (type_reference))
+    body: (class_body
+      member: (field_definition
+        property: (property_identifier)
+        type: (type_reference))))
+  (function_declaration
+    name: (decorated_method_name
+      name: (decorator_identifier)
+      (type_parameters)
+      type: (type_reference))
+    parameters: (formal_parameters
+      (typed_parameter))
+    body: (statement_block
+      (new_expression
+        constructor: (identifier)
+        arguments: (arguments
+          (binary_expression
+            left: (identifier)
+            operator: (binary_operator)
+            right: (identifier)))))))

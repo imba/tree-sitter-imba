@@ -16,8 +16,8 @@ We are not at 80%+ practical coverage.
 
 Current strict whole-file coverage over the local target repos:
 
-- `../scrimba-next`: `679/1033` clean files, or `65.73%`.
-- `../scrimba-next`: `36.56%` clean bytes.
+- `../scrimba-next`: `685/1033` clean files, or `66.31%`.
+- `../scrimba-next`: `37.25%` clean bytes.
 - `../op`: `168/239` clean files, or `70.29%`.
 - `../op`: `48.47%` clean bytes.
 
@@ -47,24 +47,24 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `class-shape` (`21.93%`): class, tag, and member declaration shapes.
-2. `css-island` (`15.22%`): CSS selectors, style shorthand, and tag-local
+1. `class-shape` (`20.57%`): class, tag, and member declaration shapes.
+2. `css-island` (`15.41%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-3. `call-expression-statement` (`14.14%`): call and parenless-call statements.
-4. `string-or-interpolation` (`13.92%`): strings, regex-like syntax, template
+3. `call-expression-statement` (`14.32%`): call and parenless-call statements.
+4. `string-or-interpolation` (`14.25%`): strings, regex-like syntax, template
    literals, and interpolation recovery.
-5. `postfix-loop-statement` (`13.27%`): same-line postfix loops and loop-like
+5. `postfix-loop-statement` (`13.43%`): same-line postfix loops and loop-like
    bodies.
-6. `control-flow-condition` (`9.60%`): control heads and suite recovery.
-7. `assignment-expression-recovery` (`6.43%`): assignment expression recovery.
-8. `tag-island` (`6.13%`): tag expression and body recovery.
-9. `lexical-declaration-recovery` (`5.90%`): `let`/`const` declarations and
+6. `control-flow-condition` (`9.72%`): control heads and suite recovery.
+7. `assignment-expression-recovery` (`6.51%`): assignment expression recovery.
+8. `tag-island` (`6.20%`): tag expression and body recovery.
+9. `lexical-declaration-recovery` (`6.18%`): `let`/`const` declarations and
    initializer variants.
-10. `object-array-config` (`5.18%`): object, array, and config literal
+10. `object-array-config` (`5.24%`): object, array, and config literal
     recovery.
 
 The earlier `expression-statement-recovery` bucket has been split enough to
-fall to `3.63%`. It is now instrumentation and sync-loss debt, not the primary
+fall to `3.68%`. It is now instrumentation and sync-loss debt, not the primary
 design driver. The first design task is to avoid reintroducing broad expression
 ambiguity while fixing the concrete buckets now exposed.
 
@@ -182,19 +182,24 @@ Move the grammar toward a "structural shell plus islands" design:
    measured coverage impact. The latest kept reclaim changed `css_group` from
    a nested CSS value tree to a compact parenthesized token; practical coverage
    stayed unchanged and generated parser C headroom increased to `17,246`
-   bytes, but `largeStateCount` remains at `3776/3780`.
+   bytes. The latest type-island change consumes most of that reclaimed C-size
+   headroom again, leaving `8,967` parser-C bytes and `largeStateCount` still
+   at `3776/3780`.
 
 3. Expand class-shape support.
-   Computed static methods with `instanceof` and `tag ... > Base` declarations
-   are covered. Continue with decorated generic methods, constructor methods,
-   top-level method-like functions with defaults, bodyless method declarations,
-   typed `static def`/`def static`, class expressions, and the remaining OP
+   Computed static methods with `instanceof`, `tag ... > Base` declarations,
+   decorated generic methods such as `def @ref<T ...>\Return`, union
+   parameter types such as `url\string|URL`, and narrow OP unicode type names
+   such as `ƒ?` are covered. Continue with constructor methods, top-level
+   method-like functions with defaults, bodyless method declarations, typed
+   `static def`/`def static`, class expressions, and the remaining OP
    typed/decorated member forms. Direct decorator repetition on class
-   declarations and a narrow constructor-like member rule were both measured
-   over budget, so the next class-shape work should start by refactoring or
-   scanner-bounding, not by appending another broad member alternative. Keep
-   each addition tied to a unitary slice because this bucket overlaps with
-   tags, CSS, and object/config recovery.
+   declarations, `declare global class`, `global mixin`, and a narrow
+   constructor-like member rule were measured over budget or conflict-heavy, so
+   the next class-shape work should start by refactoring or scanner-bounding,
+   not by appending another broad member alternative. Keep each addition tied
+   to a unitary slice because this bucket overlaps with tags, CSS, and
+   object/config recovery.
 
 4. Build a CSS/tag recovery layer.
    Parenthesized CSS statement-header units, tag style functions such as

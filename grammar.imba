@@ -1340,6 +1340,7 @@ module.exports = grammar
 		decorated_method_name: do seq(
 			'@'
 			field('name', alias($1.identifier, $1.decorator_identifier))
+			optional $1.type_parameters
 			optional seq(
 				'\\'
 				field('type', $1._type)
@@ -1395,7 +1396,7 @@ module.exports = grammar
 		)
 
 		type_cast_expression: do token(
-			/#?[A-Za-z_$][A-Za-z0-9_$?-]*(?:\.[A-Za-z_$][A-Za-z0-9_$?-]*)*\\(?:[A-Za-z_$][A-Za-z0-9_.$-]*(?:<[^>\n]+>)?(?:\[\])?\??|<[^>\n]+>\??|\[[^\]\n]+\]\??|\([^\n]*=>[^\n]+\)|\([^)\n]+\)|\{[^}\n]+\})/
+			/#?[A-Za-z_$][A-Za-z0-9_$?-]*(?:\.[A-Za-z_$][A-Za-z0-9_$?-]*)*\\(?:[A-Za-z_$][A-Za-z0-9_.$|-]*(?:<[^>\n]+>)?(?:\[\])?\??|<[^>\n]+>\??|\[[^\]\n]+\]\??|\([^\n]*=>[^\n]+\)|\([^)\n]+\)|\{[^}\n]+\})/
 		)
 
 
@@ -1492,8 +1493,8 @@ module.exports = grammar
 
 		type_reference: do token(choice(
 			'?'
-			/[A-Za-z_$][A-Za-z0-9_.$-]*(?:\[[^\]\n]+\])+\??/
-			/[A-Za-z_$][A-Za-z0-9_.$-]*(?:<[^\n]+>)?(?:\[\])?\??/
+			/[A-Za-z_$\u0192][A-Za-z0-9_.$|\-\u0192]*(?:\[[^\]\n]+\])+\??/
+			/[A-Za-z_$\u0192][A-Za-z0-9_.$|\-\u0192]*(?:<[^\n]+>)?(?:\[\])?\??/
 			/<[^>\n]+>\??/
 			/\[[^\]\n]+\]\??/
 			/\([^()\n]*(?:\([^)\n]*\)[^()\n]*)*\)\??/

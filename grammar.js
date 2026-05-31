@@ -1494,6 +1494,7 @@ module.exports = grammar(
 		decorated_method_name: function(_0) { return seq(
 			'@',
 			field('name',alias(_0.identifier,_0.decorator_identifier)),
+			optional(_0.type_parameters),
 			optional(seq(
 				'\\',
 				field('type',_0._type)
@@ -1557,7 +1558,7 @@ module.exports = grammar(
 		); },
 
 		type_cast_expression: function() { return token(
-			/#?[A-Za-z_$][A-Za-z0-9_$?-]*(?:\.[A-Za-z_$][A-Za-z0-9_$?-]*)*\\(?:[A-Za-z_$][A-Za-z0-9_.$-]*(?:<[^>\n]+>)?(?:\[\])?\??|<[^>\n]+>\??|\[[^\]\n]+\]\??|\([^\n]*=>[^\n]+\)|\([^)\n]+\)|\{[^}\n]+\})/
+			/#?[A-Za-z_$][A-Za-z0-9_$?-]*(?:\.[A-Za-z_$][A-Za-z0-9_$?-]*)*\\(?:[A-Za-z_$][A-Za-z0-9_.$|-]*(?:<[^>\n]+>)?(?:\[\])?\??|<[^>\n]+>\??|\[[^\]\n]+\]\??|\([^\n]*=>[^\n]+\)|\([^)\n]+\)|\{[^}\n]+\})/
 		); },
 
 
@@ -1663,8 +1664,8 @@ module.exports = grammar(
 
 		type_reference: function() { return token(choice(
 			'?',
-			/[A-Za-z_$][A-Za-z0-9_.$-]*(?:\[[^\]\n]+\])+\??/,
-			/[A-Za-z_$][A-Za-z0-9_.$-]*(?:<[^\n]+>)?(?:\[\])?\??/,
+			/[A-Za-z_$\u0192][A-Za-z0-9_.$|\-\u0192]*(?:\[[^\]\n]+\])+\??/,
+			/[A-Za-z_$\u0192][A-Za-z0-9_.$|\-\u0192]*(?:<[^\n]+>)?(?:\[\])?\??/,
 			/<[^>\n]+>\??/,
 			/\[[^\]\n]+\]\??/,
 			/\([^()\n]*(?:\([^)\n]*\)[^()\n]*)*\)\??/,

@@ -15,9 +15,9 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `679/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `65.73%` file coverage.
-- `../scrimba-next`: byte coverage is `1675290/4582799`, or `36.56%`.
+- `../scrimba-next`: `685/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `66.31%` file coverage.
+- `../scrimba-next`: byte coverage is `1707221/4582799`, or `37.25%`.
 - `../op`: `168/239` files parse without `ERROR` or `MISSING` nodes, or
   `70.29%` file coverage.
 - `../op`: byte coverage is `314559/648947`, or `48.47%`.
@@ -145,8 +145,8 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `20032173`
-- `stateCount`: `10119`
+- `parserBytes`: `20037842`
+- `stateCount`: `10122`
 - `largeStateCount`: `3776`
 - `symbolCount`: `395`
 - `tokenCount`: `195`
@@ -208,6 +208,12 @@ Recent broad-rule experiments were intentionally backed out:
   decorators remain a high-value blocker, but need a design that reuses or
   replaces existing class/decorator ambiguity rather than adding another
   program-level alternative.
+- Adding `declare global class` and `global mixin` as normal modifier-bearing
+  declaration variants triggered declaration/modifier conflicts and exceeded
+  the parser guard in the measured shape (`parserBytes` over `20.25 MB` in the
+  reduced variant; the broader `declare` variant also pushed `largeStateCount`
+  over budget). These remain valid class-shape blockers, but should be handled
+  by a cheaper factoring or scanner-bounded island.
 - Allowing full `parenless_call_statement` nodes as inline `do(...)` bodies
   parsed callback bodies such as `do(entry) console.log ...`, but exploded the
   grammar (`parserBytes` `22980057`, `stateCount` `11125`,
@@ -262,6 +268,13 @@ Recent deliberate budget spend:
   e.g. `[w:{Math.max(data.width or 430, 430)}px]`. This clears
   `app/ide/models/ai/panel-view.imba`, moves Scrimba coverage to `679/1033`,
   and moves OP coverage to `168/239`.
+- Type islands now accept compact union references such as `string|URL`, the
+  OP `ƒ` type symbol in `type_reference`, and decorated generic method names
+  such as `def @ref<T extends ƒc = typeof OPObject>\OPRefField<...>`. This
+  clears narrow one-file class-shape blockers including
+  `app/models/cached-resource.imba`, `op/src/fields/ref.imba`,
+  `op/src/fields/refs.imba`, and `op/src/core/tuple.imba`, moving Scrimba
+  coverage to `685/1033` while OP remains at `168/239`.
 
 ### Scanner-Backed CSS And Indentation
 
