@@ -45,15 +45,16 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `css-island`: CSS selectors, style shorthand, and tag-local CSS/value lines.
-2. `other`: unclassified slices that need better categorization before design.
-3. `object-array-config`: implicit objects, config literals, arrays, comments.
-4. `string-or-interpolation`: string/template/interpolation recovery.
+1. `class-shape`: class, tag, and member declaration shapes.
+2. `other`: still-unclassified slices that need more categorization.
+3. `string-or-interpolation`: string/template/interpolation recovery.
+4. `object-array-config`: implicit objects, config literals, arrays, comments.
 5. `postfix-loop-statement`: same-line postfix loops and loop-like bodies.
-6. `do-parameterized-function`: `do(...)` callback/function bodies.
-7. `class-shape`: class constructors, decorators, computed/generic members.
-8. `tag-island`: tag expression and body recovery.
-9. `loop-control`: advanced loop/control heads.
+6. `css-island`: CSS selectors, style shorthand, and tag-local CSS/value lines.
+7. `tag-island`: tag expression and body recovery.
+8. `member-chain`: optional/private member-chain recovery.
+9. `do-parameterized-function`: `do(...)` callback/function bodies.
+10. `loop-control`: advanced loop/control heads.
 
 The first design task is not "fix everything in rank order". The first design
 task is to reduce parser ambiguity where these categories overlap. Today, a
@@ -99,6 +100,14 @@ Recommended answer: Do not add a structured postfix-loop statement directly as
 a broad statement alternative. The experiment pushed parser size past the
 budget. Postfix loops need a compact same-line island or scanner-recognized
 tail, ideally attached only after expressions that already parsed cleanly.
+
+Question: Should indented `if`/`unless` initializer values be modeled
+structurally now?
+
+Recommended answer: Not yet. A scoped experiment for `let value =\n\tif ...`
+parsed the reduced corpus case, but pushed generated parser metrics past the
+current guard (`stateCount` above `10281`, `largeStateCount` above `3780`).
+Keep it as an isolated blocker and revisit with a cheaper scanner/island shape.
 
 Question: How should `other` be treated?
 

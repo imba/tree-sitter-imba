@@ -165,14 +165,19 @@ function unitDiagnostics(output, limit = 8) {
 
 function contextFor(file, diagnostic) {
 	const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
-	if (!diagnostic) return {line: 1, rawSnippet: lines.slice(0, 5), snippet: lines.slice(0, 5)};
+	if (!diagnostic) {
+		const rawSnippet = lines.slice(0, 5);
+		return {line: 1, rawSnippet, focusLine: rawSnippet[0] || "", snippet: rawSnippet};
+	}
 
 	const start = Math.max(0, diagnostic.startLine - 2);
 	const end = Math.min(lines.length, diagnostic.startLine + 5);
 	const rawSnippet = lines.slice(start, end);
+	const focusIndex = diagnostic.startLine - start;
 	return {
 		line: diagnostic.startLine + 1,
 		rawSnippet,
+		focusLine: rawSnippet[focusIndex] || "",
 		snippet: rawSnippet.map((line, index) => `${String(start + index + 1).padStart(5)} ${line}`),
 	};
 }
@@ -186,8 +191,9 @@ function hasCodeDo(text) {
 		});
 }
 
-function classify(file, diagnostic, snippet) {
+function classify(file, diagnostic, snippet, focusLine = "") {
   const text = snippet.join("\n");
+	const focus = focusLine || "";
 
   if (/\btry\s+[^\n]*(?:\|=|&=|\+=|-=|\*=|\/=|%=|\?\?=|&&=|\|\|=)/.test(text)) {
     return ["try-augmented-assignment", "Prefix `try` before augmented assignment"];
@@ -201,13 +207,28 @@ function classify(file, diagnostic, snippet) {
   if (/\b[A-Za-z_$][\w$.-]*\s+[^\n]*,\s*\[\s*$/.test(text) || /\]\s*,\s*\{/.test(text)) {
     return ["multiline-parenless-call", "Multiline parenless call arguments"];
   }
-	if (/^\s*(global\s+)?css\b|^\s*(?:>|&|@@?[\w-]*|[%.*#][\w-])/m.test(text)) {
+	if (/=\s*\n[ \t]+(?:if|unless)\b/.test(text)) {
+		return ["if-initializer", "Indented `if`/`unless` used as an initializer value"];
+	}
+	if (/^\s*(?:global\s+|local\s+|export\s+|extend\s+)?(?:tag|class|mixin)\b|^\s*(?:static\s+)?(?:get|set|def|prop|declare)\b/.test(focus)) {
+		return ["class-shape", "Class, tag, or member declaration shape"];
+	}
+	if (/^\s*(?:throw|return)\b/.test(focus)) {
+		return ["return-throw-expression", "`return`/`throw` expression recovery"];
+	}
+	if (/\?\?/.test(focus)) {
+		return ["nullish-expression", "Nullish coalescing or nullish assignment expression"];
+	}
+	if (/\.\.|##|#[A-Za-z_$]/.test(focus)) {
+		return ["member-chain", "Optional/private member chain recovery"];
+	}
+	if (/^\s*(global\s+)?css\b|^\s*(?:>|&|@@?[\w-]*|[%.*#][\w-])/.test(focus)) {
 		return ["css-island", "CSS selector/value island"];
 	}
-	if (/\b(?:as|bg|bdr|c|d|ff|fl|fs|fw|g|gtc|h|lh|mah|maw|max-height|miw|ml|mt|of|ofy|pos|px|py|rd|rdt|ta|w|ws|zi):[^\n]*/.test(text)) {
+	if (/\b(?:as|bg|bdr|c|d|ff|fl|fs|fw|g|gtc|h|lh|mah|maw|max-height|miw|ml|mt|of|ofy|pos|px|py|rd|rdt|ta|w|ws|zi):[^\n]*/.test(focus)) {
 		return ["css-island", "CSS selector/value island"];
 	}
-  if (/^\s*<[$%]|^\s*<self|^\s*<\w|<>\s+\S/m.test(text)) {
+  if (/^\s*<[$%]|^\s*<self|^\s*<\w|<>\s+\S/.test(focus)) {
     return ["tag-island", "Tag expression/body island"];
   }
 	if (/\bdo\b|=>/.test(text)) {
@@ -241,7 +262,7 @@ function classify(file, diagnostic, snippet) {
 		return ["arrow-callback", "Arrow callback expression"];
   }
   if (/\b(class|constructor)\b|\bnew class\b|def\s+\[/.test(text)) {
-    return ["class-shape", "Class shape, constructor, or computed member"];
+    return ["class-shape", "Class, tag, or member declaration shape"];
   }
   if (/\bimport type\b|\bdeclare global\b|^\s*type\s|\bextends\s+\{|\bdef\s+@\w+<|\bclass\s+\w+<[^>\n]+>/.test(text)) {
     return ["ts-type-island", "TypeScript-like type island"];
@@ -292,7 +313,7 @@ function main() {
 		for (let index = 0; index < diagnostics.length; index++) {
 			const diagnostic = diagnostics[index];
 			const context = contextFor(file, diagnostic);
-			const [shortcoming, description] = classify(file, diagnostic, context.rawSnippet);
+			const [shortcoming, description] = classify(file, diagnostic, context.rawSnippet, context.focusLine);
 			units.push({
 				target,
 				targetName: targetName(target),

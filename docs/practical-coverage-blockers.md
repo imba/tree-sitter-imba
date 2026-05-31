@@ -48,78 +48,43 @@ Current measured size after the latest CSS/tag recovery pass and wasm rebuild:
 
 ## Main Blockers
 
-1. Typed identifiers in remaining positions.
-   Common field, assignment, loop, and `new <tag ...>` constructor cases are
-   now covered. Remaining examples include `def onmessage raw\ArrayBuffer, ws`,
-   `def @zset\OPZSetField<K,V> key\K,score\V = 1`, complex decorated generic
-   methods, and some typed getter/method variants. Typed function-parameter
-   arrow types such as `setup\((walker:...,item:...)=>any)` are now covered as
-   a scoped type-cast island without broadening standalone type references.
+The generated unitary report is the source of truth:
+`docs/practical-shortcomings.md`.
 
-2. Tags as expressions and tag bodies.
-   `new <op-tip data=val anchor=node>` and
-   `imba.mount(new <op-picker ...>)` are now covered. Dynamic call heads,
-   comments inside tag heads, dynamic modifiers, and `<> display(item, index)`
-   are covered. Remaining examples include tag-body expression recovery,
-   `<$progress.op-toast-progress ...>`, inline text/expression children after
-   nested tags, and richer nested tag-local CSS.
+Current usage-scored blockers:
 
-3. Parenless calls, multiline parenless args, and implicit object/array args.
-   Examples: `cp.spawnSync cmd, [ ... ], {env: ...}`,
-   `ctx.getImageData 0, 0, 4, 4`, `await Promise.all [items]`, and
-   constructor calls followed by indented object args.
-   A structured parenless argument rule was tested for multiline array
-   arguments, but it stole too many one-line raw tails and dropped coverage
-   sharply. Keep the raw-tail fallback until a narrower same-line/continuation
-   design exists.
+1. `class-shape`: class, tag, typed member, `declare`, and top-level function
+   shapes. This is now the largest bucket after the focused-line classifier
+   split previously broad `other` diagnostics.
+2. `other`: still-unclassified slices. This remains instrumentation debt and
+   should be reduced before making broad grammar choices.
+3. `string-or-interpolation`: string/template/interpolation recovery.
+4. `object-array-config`: implicit objects, config literals, arrays, comments,
+   and object/array arguments.
+5. `postfix-loop-statement`: same-line postfix loops.
+6. `css-island`: CSS selectors, style shorthand, and tag-local CSS/value lines.
+7. `tag-island`: tag expression and body recovery.
+8. `member-chain`: optional/private member-chain recovery.
+9. `do-parameterized-function`: `do(...)` callback/function bodies.
+10. `loop-control`: advanced loop/control heads.
 
-4. Loop expressions and advanced loop heads.
-   Examples: `let params = for part,i in path.split('/')`,
-   `for await item of cursor`, `for own k,v of process.env when ...`, and
-   postfix loop assignment. `for` expressions and `for await` are now covered;
-   postfix `for` was tested and backed out because it competed with normal
-   assignments across line breaks.
-
-5. Inline `do` callback forms.
-   Important forms are `do $1.url`, `do(obj) !!obj.id`, `resolver: do(ctx)`,
-   and `.map do parseInt($1,32)`. `do |arg|` remains out of scope because it is
-   rare in the target codebases.
-
-6. CSS mode recovery.
-   Remaining failures include line-start `>` selectors, mixed selector/property
-   forms like `hue:indigo .local:purple`, nested tag-local CSS, and complex
-   values such as `var(--font-sans, -apple-system, system-ui, sans-serif)`.
-
-7. Object and config literal recovery.
-   Examples include comments inside bare objects, large option/config arrays,
-   and object literal arguments after parenless calls or constructors.
-   Trailing comments after commas in multiline object entries are now covered;
-   the remaining gap is broader object-as-argument and config-literal recovery.
-
-8. Export, modifier, and decorator variants.
-   Examples: `export global class ...`, `global def ...`,
-   `static Ready @enum do rank:1`, computed methods like
-   `def [Symbol.iterator]`, and inline method bodies like `get first do self[0]`.
-
-9. Bare class methods and class expressions.
-   Examples: `constructor(target)` in JS-style classes and
-   `new class OPFields < Array`. A generic bare-method rule was tested and
-   backed out because it stole typed getters and fields. This needs a narrower
-   design than "any name followed by formal parameters".
+`if-initializer` is now isolated separately. A structured grammar experiment for
+`let value =\n\tif ...` parsed the reduced case but exceeded the parser metric
+guard, so it should be revisited only with a cheaper island/scanner design.
 
 ## Recommended Order
 
 Use this order unless new coverage measurements contradict it:
 
-1. Typed identifiers everywhere practical.
-2. Tag expressions and tag-as-constructor support.
-3. Parenless and multiline call islands.
-4. Inline `do(...)` and `do $1` callback forms.
-5. CSS scanner and grammar recovery.
-6. Object/config literal islands.
-7. Loop-head and postfix-loop variants.
-8. Export/static/decorator edge forms.
-9. Bare class methods and class expressions.
+1. Split `class-shape` into member declarations, typed declarations, tag
+   declarations, and top-level function shapes.
+2. Reduce `other` with focused-line classification until it is no longer a top
+   blocker.
+3. Fix high-byte string/interpolation and object/config islands.
+4. Revisit postfix loops with a bounded same-line tail or scanner token.
+5. Continue CSS/tag recovery in small scanner-backed increments.
+6. Add member-chain and callback islands only when measurements show a clear
+   coverage gain.
 
 Each item should start from a real failing file, get reduced into a corpus
 case, and keep parser-size movement proportional to practical coverage gains.
