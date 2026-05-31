@@ -1322,49 +1322,6 @@
     }
   },
   {
-    "type": "css_group",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "css_function",
-          "named": true
-        },
-        {
-          "type": "css_group",
-          "named": true
-        },
-        {
-          "type": "css_interpolation",
-          "named": true
-        },
-        {
-          "type": "css_number",
-          "named": true
-        },
-        {
-          "type": "css_operator",
-          "named": true
-        },
-        {
-          "type": "css_selector",
-          "named": true
-        },
-        {
-          "type": "css_string",
-          "named": true
-        },
-        {
-          "type": "css_value",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "css_number",
     "named": true,
     "fields": {
@@ -5770,6 +5727,10 @@
   {
     "type": "css",
     "named": false
+  },
+  {
+    "type": "css_group",
+    "named": true
   },
   {
     "type": "css_interpolation",

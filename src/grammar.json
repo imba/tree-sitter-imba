@@ -1028,57 +1028,11 @@
       ]
     },
     "css_group": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "("
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "css_function"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "css_group"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "css_number"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "css_string"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "css_interpolation"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "css_selector"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "css_value"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "css_operator"
-              }
-            ]
-          }
-        },
-        {
-          "type": "STRING",
-          "value": ")"
-        }
-      ]
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "\\([^)\\n]*\\)"
+      }
     },
     "css_interpolation": {
       "type": "TOKEN",

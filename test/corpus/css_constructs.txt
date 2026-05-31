@@ -182,10 +182,7 @@ css size:(1ics)px
   (css_statement
     (css_property
       (css_property_name))
-    (css_group
-      (css_number
-        (css_number_value)
-        (css_unit)))
+    (css_group)
     (css_value)
     (css_block
       (css_rule

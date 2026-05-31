@@ -140,12 +140,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `20037504`
-- `stateCount`: `10125`
+- `parserBytes`: `20029563`
+- `stateCount`: `10113`
 - `largeStateCount`: `3776`
 - `symbolCount`: `395`
-- `tokenCount`: `194`
-- `wasmBytes`: `4067371`
+- `tokenCount`: `195`
+- `wasmBytes`: `4067294`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
@@ -179,6 +179,15 @@ Recent broad-rule experiments were intentionally backed out:
   was also too expensive, pushing parser bytes above `20.27 MB` and
   `largeStateCount` to `3817`. Update-expression conditions should not be
   modeled by composing normal expression rules in the grammar.
+- Adding decorators directly to all class declarations parsed
+  `@action(...) global class`, but exceeded the current guard
+  (`parserBytes` `20097470`, `largeStateCount` `3792`). Decorated class
+  declarations need a cheaper factoring or scanner/island design.
+- A narrow constructor-like class member rule parsed bare
+  `constructor path, defaults`, but exceeded the current guard
+  (`parserBytes` `20140062`, `largeStateCount` `3797`). Constructor-like
+  members remain a high-value class-shape blocker, but broad member
+  alternatives are still too expensive.
 - Grouping word-like binary operators into one lexical token reduced token
   count but increased generated parser states substantially, so the explicit
   operator literals are kept.
@@ -216,6 +225,10 @@ Recent deliberate budget spend:
   `gtc:repeat(auto-fit,minmax(320px,1fr))`, and `%` tag units are covered.
   This made `app/models/course.imba` parse cleanly and moved practical coverage
   to `674/1033` for `../scrimba-next` and `167/239` for `../op`.
+- `css_group` is now a compact parenthesized token instead of a nested CSS
+  value tree. This keeps `css size:(1ics)px`, `course.imba`, and
+  `op/src/ui/styles.imba` parsing cleanly, keeps strict practical coverage
+  unchanged, and reclaims roughly `7.9 KB` of generated parser C size.
 
 ### Scanner-Backed CSS And Indentation
 

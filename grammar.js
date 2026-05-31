@@ -384,20 +384,7 @@ module.exports = grammar(
 			')'
 		); },
 
-		css_group: function(_0) { return seq(
-			'(',
-			repeat(choice(
-				_0.css_function,
-				_0.css_group,
-				_0.css_number,
-				_0.css_string,
-				_0.css_interpolation,
-				_0.css_selector,
-				_0.css_value,
-				_0.css_operator
-			)),
-			')'
-		); },
+		css_group: function() { return token(/\([^)\n]*\)/); },
 
 		css_interpolation: function() { return token(/\{[^}\n]*\}/); },
 

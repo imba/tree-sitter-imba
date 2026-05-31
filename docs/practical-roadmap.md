@@ -177,15 +177,22 @@ Move the grammar toward a "structural shell plus islands" design:
    `largeStateCount`. The wasm check has a small artifact slack, but the next
    production grammar change should still either replace an expensive ambiguous
    rule, tighten scanner/context boundaries, or add a very narrow island with
-   measured coverage impact.
+   measured coverage impact. The latest kept reclaim changed `css_group` from
+   a nested CSS value tree to a compact parenthesized token; practical coverage
+   stayed unchanged and generated parser C headroom increased to `17,246`
+   bytes, but `largeStateCount` remains at `3776/3780`.
 
 3. Expand class-shape support.
    Computed static methods with `instanceof` and `tag ... > Base` declarations
    are covered. Continue with decorated generic methods, constructor methods,
    top-level method-like functions with defaults, bodyless method declarations,
    typed `static def`/`def static`, class expressions, and the remaining OP
-   typed/decorated member forms. Keep each addition tied to a unitary slice
-   because this bucket overlaps with tags, CSS, and object/config recovery.
+   typed/decorated member forms. Direct decorator repetition on class
+   declarations and a narrow constructor-like member rule were both measured
+   over budget, so the next class-shape work should start by refactoring or
+   scanner-bounding, not by appending another broad member alternative. Keep
+   each addition tied to a unitary slice because this bucket overlaps with
+   tags, CSS, and object/config recovery.
 
 4. Build a CSS/tag recovery layer.
    Parenthesized CSS statement-header units, tag style functions such as

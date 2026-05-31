@@ -355,18 +355,7 @@ module.exports = grammar
 				$1.css_operator
 			')'
 
-		css_group: do seq
-			'('
-			repeat choice
-				$1.css_function
-				$1.css_group
-				$1.css_number
-				$1.css_string
-				$1.css_interpolation
-				$1.css_selector
-				$1.css_value
-				$1.css_operator
-			')'
+		css_group: do token(/\([^)\n]*\)/)
 
 		css_interpolation: do token(/\{[^}\n]*\}/)
 

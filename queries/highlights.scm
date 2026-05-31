@@ -136,7 +136,7 @@
 (css_operator) @operator
 (css_property ":" @operator)
 (css_arguments ["(" ")"] @punctuation.bracket)
-(css_group ["(" ")"] @punctuation.bracket)
+(css_group) @string.special
 
 ; ; Properties
 ; ;-----------
