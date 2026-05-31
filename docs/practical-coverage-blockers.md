@@ -13,10 +13,10 @@ node scripts/check-practical-coverage.js --details --min 0 ../scrimba-next ../op
 
 Current result:
 
-- `../scrimba-next`: `679/1033` clean files, or `65.73%`.
-- `../scrimba-next`: `1675290/4582799` clean bytes, or `36.56%`.
-- `../op`: `168/239` clean files, or `70.29%`.
-- `../op`: `314559/648947` clean bytes, or `48.47%`.
+- `../scrimba-next`: `700/1033` clean files, or `67.76%`.
+- `../scrimba-next`: `1756583/4582799` clean bytes, or `38.33%`.
+- `../op`: `171/239` clean files, or `71.55%`.
+- `../op`: `323005/648947` clean bytes, or `49.77%`.
 
 This is not 80%+ yet. The low byte coverage means the remaining failures are
 concentrated in large, important files, not only small edge cases.
@@ -41,17 +41,14 @@ This budget should be spent on constructs that move real-code coverage. It is
 not enough to justify a compiler-equivalent grammar; previous broad expression
 experiments produced a wasm near `4.9 MB` and more than `11000` states.
 
-Current measured size after the latest static-method, interpolation,
-private-typed-field, `instanceof`, `tag ... > Base`, optional-marker type,
-CSS header-unit, tag style-function recovery, tag interpolation-unit recovery,
-CSS group compaction, at-property class-name support, parenless-tail wrapper
-inlining, narrowing expression-level parenless raw tails, and wasm rebuild:
+Current measured size after the latest guarded tag-return and compact
+update-condition work:
 
-- `parserBytes`: `20032173`
-- `stateCount`: `10119`
-- `largeStateCount`: `3776`
-- `symbolCount`: `395`
-- `tokenCount`: `195`
+- `parserBytes`: `20002800`
+- `stateCount`: `10116`
+- `largeStateCount`: `3766`
+- `symbolCount`: `396`
+- `tokenCount`: `196`
 - `wasmBytes`: `4067009`
 
 This is close to the current guard, especially `parserBytes` and
@@ -65,26 +62,26 @@ The generated unitary report is the source of truth:
 
 Current usage-scored blockers:
 
-1. `class-shape` (`21.93%`): class, tag, typed member, `declare`, and
+1. `class-shape` (`19.73%`): class, tag, typed member, `declare`, and
    top-level function shapes.
-2. `css-island` (`15.22%`): CSS selectors, style shorthand, and tag-local
+2. `css-island` (`15.37%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-3. `call-expression-statement` (`14.14%`): call and parenless-call statement
+3. `call-expression-statement` (`14.78%`): call and parenless-call statement
    recovery.
-4. `string-or-interpolation` (`13.92%`): string/template/interpolation,
+4. `string-or-interpolation` (`14.06%`): string/template/interpolation,
    triple-string, regex-adjacent, and SQL/template-like recovery.
-5. `postfix-loop-statement` (`13.27%`): same-line postfix loops.
-6. `control-flow-condition` (`9.60%`): control heads and suite recovery.
-7. `assignment-expression-recovery` (`6.43%`): assignment expression recovery.
-8. `tag-island` (`6.13%`): tag expression and body recovery.
-9. `lexical-declaration-recovery` (`5.90%`): `let`/`const` declarations and
+5. `postfix-loop-statement` (`13.50%`): same-line postfix loops.
+6. `control-flow-condition` (`9.21%`): control heads and suite recovery.
+7. `assignment-expression-recovery` (`6.76%`): assignment expression recovery.
+8. `lexical-declaration-recovery` (`6.31%`): `let`/`const` declarations and
    initializer variants.
-10. `object-array-config` (`5.18%`): object, array, and config literal
+9. `tag-island` (`6.06%`): tag expression and body recovery.
+10. `object-array-config` (`5.42%`): object, array, and config literal
     recovery.
 
-`expression-statement-recovery` is now `3.63%` after focused-line
+`expression-statement-recovery` is now `3.82%` after focused-line
 classification split most of its real cases into concrete buckets. `other` is
-now `0.56%`. Neither should drive the next grammar redesign unless a large
+now `0.59%`. Neither should drive the next grammar redesign unless a large
 slice repeats and can be reclassified.
 
 `if-initializer` is now isolated separately. A structured grammar experiment for
@@ -99,8 +96,12 @@ Use this order unless new coverage measurements contradict it:
    islands before adding more grammar alternatives.
 2. Split `class-shape` into member declarations, typed declarations, tag
    declarations, top-level function shapes, and class-expression leftovers.
+   Constructor-like members, `declare global class`, and broad decorated class
+   forms have already measured over budget in direct grammar-rule form.
 3. Continue CSS/tag recovery in small scanner-backed increments. Treat
-   tag-head style syntax and indented CSS value lines as one design area.
+   tag-head style syntax, indented CSS value lines, and `new <tag>` bodies as
+   one design area. A structural `new <tag>` body rule exceeded the guard, so
+   the next attempt should be scanner-bounded or token-island based.
 4. Fix remaining `string-or-interpolation` with explicit Imba string-mode
    boundaries: double/backtick strings interpolate `{...}`, single and
    triple-single forms do not.

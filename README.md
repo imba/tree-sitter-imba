@@ -15,6 +15,14 @@
 
 ### Coverage and CI
 
+Current local practical coverage is below the 80% target:
+
+- `../scrimba-next`: `700/1033` clean files, `67.76%`.
+- `../op`: `171/239` clean files, `71.55%`.
+
+The current blocker list and next work are tracked in
+`docs/practical-roadmap.md` and `docs/practical-shortcomings.md`.
+
 Run the normal local gate:
 
 ```
@@ -50,6 +58,9 @@ npm run check:generated
 
 Current design decisions, coverage status, and tradeoffs are documented in
 `docs/grammar-design-status.md`.
+
+The current 80% blocker audit is documented in
+`docs/practical-coverage-blockers.md`.
 
 The parser architecture decision is documented in
 `docs/tree-sitter-design-evaluation.md`.
