@@ -45,22 +45,26 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `expression-statement-recovery`: expression statements, often after parser
-   sync has already been lost.
-2. `class-shape`: class, tag, and member declaration shapes.
-3. `css-island`: CSS selectors, style shorthand, and tag-local CSS/value lines.
-4. `postfix-loop-statement`: same-line postfix loops and loop-like bodies.
-5. `control-flow-condition`: control heads and suite recovery.
-6. `lexical-declaration-recovery`: `let`/`const` declarations and initializer
-   variants.
-7. `tag-island`: tag expression and body recovery.
-8. `member-chain`: optional/private member-chain recovery.
-9. `return-throw-expression`: return/throw expression recovery.
-10. `string-or-interpolation`: string/template/interpolation recovery.
+1. `class-shape` (`20.55%`): class, tag, and member declaration shapes.
+2. `string-or-interpolation` (`16.14%`): strings, regex-like syntax, template
+   literals, and interpolation recovery.
+3. `css-island` (`15.63%`): CSS selectors, style shorthand, and tag-local
+   CSS/value lines.
+4. `call-expression-statement` (`13.67%`): call and parenless-call statements.
+5. `postfix-loop-statement` (`13.02%`): same-line postfix loops and loop-like
+   bodies.
+6. `control-flow-condition` (`9.37%`): control heads and suite recovery.
+7. `assignment-expression-recovery` (`6.71%`): assignment expression recovery.
+8. `tag-island` (`6.22%`): tag expression and body recovery.
+9. `lexical-declaration-recovery` (`6.07%`): `let`/`const` declarations and
+   initializer variants.
+10. `object-array-config` (`5.24%`): object, array, and config literal
+    recovery.
 
-The first design task is not "fix everything in rank order". The first design
-task is to reduce parser ambiguity where these categories overlap. Today, a
-single broad expression addition often improves one slice and regresses another.
+The earlier `expression-statement-recovery` bucket has been split enough to
+fall to `3.15%`. It is now instrumentation and sync-loss debt, not the primary
+design driver. The first design task is to avoid reintroducing broad expression
+ambiguity while fixing the concrete buckets now exposed.
 
 ## Self-Grill Decisions
 
@@ -90,11 +94,13 @@ under control.
 
 Question: Which blocker should drive the next grammar redesign?
 
-Recommended answer: first split `expression-statement-recovery`. It is now the
-largest measured bucket, but it mostly signals parser sync loss around ordinary
-statements. The next design work should identify which subset is real grammar
-surface and which subset is fallout from an earlier failure. After that split,
-`class-shape` and `css-island` are the clearest concrete grammar buckets.
+Recommended answer: the blocker split is complete enough for design purposes.
+The next grammar work should target `class-shape`, `string-or-interpolation`,
+and `css-island`, but only after reclaiming parser-size headroom or moving the
+ambiguous parts behind scanner-backed islands. `call-expression-statement`,
+`assignment-expression-recovery`, and `control-flow-condition` are related
+statement-sync buckets and should be designed together instead of fixed with a
+single broad expression fallback.
 
 Question: How should postfix loops be handled after the parser-size spike?
 
@@ -158,12 +164,11 @@ Move the grammar toward a "structural shell plus islands" design:
    grammar experiments. Use the generated `.tmp` slices to create reduced
    corpus cases.
 
-2. Split expression-statement recovery before implementing it.
-   This is now the largest usage-scored bucket, but it is not a single grammar
-   construct. Treat it as a sync-loss category until it is split into concrete
-   cases such as callbacks, member-call statements, postfix conditions,
-   lexicals, and scanner/token leakage. Do not add a broad expression fallback;
-   previous broad rules regressed large files and exceeded parser metrics.
+2. Reclaim parser-size headroom before broad syntax work.
+   The current parser is close to the guard, especially `largeStateCount` and
+   `wasmBytes`. The next production grammar change should either replace an
+   expensive ambiguous rule, tighten scanner/context boundaries, or add a very
+   narrow island with measured coverage impact.
 
 3. Expand class-shape support.
    Cover decorated generic methods, computed methods such as
@@ -173,31 +178,45 @@ Move the grammar toward a "structural shell plus islands" design:
    to a unitary slice because this bucket overlaps with tags, CSS, and
    object/config recovery.
 
-4. Continue callback recovery with bounded `do` islands.
+4. Improve string/interpolation recovery.
+   Keep Imba's distinction between interpolating and non-interpolating strings:
+   double/backtick forms interpolate `{...}`, single/triple-single forms do not.
+   Prioritize triple strings, SQL/template-like literals, regex-adjacent
+   constructs, and string-shaped tag/comment cascades found in large files.
+
+5. Build a CSS/tag recovery layer.
+   Prioritize CSS value lines with functions such as `var(...)`, tag style
+   blocks like `[d:hcc g:1ffg]`, dynamic tag heads, text/expression children,
+   and nested tag-local CSS. CSS and tags should be designed together because
+   many failed slices alternate between tag heads and style islands.
+
+6. Design bounded statement-expression recovery.
+   `call-expression-statement`, `assignment-expression-recovery`, and
+   `control-flow-condition` are separate buckets but share the same risk: broad
+   expression alternatives steal valid statement boundaries. Prefer narrow
+   same-line tails, member-call statement islands, and scanner-recognized
+   continuations over general expression fallbacks.
+
+7. Revisit postfix loops with a bounded design.
+   The previous structured rule was too expensive. The next attempt should use
+   a same-line raw tail or scanner-token approach and must prove that normal
+   block `for` loops are not stolen.
+
+8. Stabilize object/config islands.
+   Cover implicit config objects, comments in object entries, spread-heavy
+   objects, array/object arguments to parenless calls, and computed keys.
+
+9. Continue callback recovery with bounded `do` islands.
    `do()` with trailing block/comment recovery is covered. Remaining callback
    forms include `return do(req,res)`, `map(do $1.serialize!)`, property values
    such as `debug: do(...)`, and parameterized parenless callback tails.
    `do |arg|` is low usage and should not drive the design.
 
-5. Stabilize object/config islands.
-   Cover implicit config objects, comments in object entries, spread-heavy
-   objects, array/object arguments to parenless calls, and computed keys.
+10. Keep splitting residual expression-statement recovery.
+    The residual bucket is now low enough that it should not drive major
+    design. Keep classifying it when a slice is large or repeats across files.
 
-6. Revisit postfix loops with a bounded design.
-   The previous structured rule was too expensive. The next attempt should use
-   a same-line raw tail or scanner-token approach and must prove that normal
-   block `for` loops are not stolen.
-
-7. Build a CSS/tag recovery layer.
-   Prioritize CSS value lines with functions such as `var(...)`, tag style
-   blocks like `[d:hcc g:1ffg]`, dynamic tag heads, text/expression children,
-   and nested tag-local CSS.
-
-8. Improve string/interpolation recovery.
-   Keep Imba's distinction between interpolating and non-interpolating strings:
-   double/backtick forms interpolate `{...}`, single/triple-single forms do not.
-
-9. Tighten CI gates once coverage improves.
+11. Tighten CI gates once coverage improves.
    When practical coverage crosses stable thresholds, add non-optional CI gates
    such as `--min 70`, then `--min 75`, then `--min 80`.
 

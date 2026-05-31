@@ -58,22 +58,27 @@ The generated unitary report is the source of truth:
 
 Current usage-scored blockers:
 
-1. `expression-statement-recovery`: broad sync-loss around expression
-   statements. This must be split further before grammar work.
-2. `class-shape`: class, tag, typed member, `declare`, and top-level function
-   shapes.
-3. `css-island`: CSS selectors, style shorthand, and tag-local CSS/value lines.
-4. `postfix-loop-statement`: same-line postfix loops.
-5. `control-flow-condition`: control heads and suite recovery.
-6. `lexical-declaration-recovery`: `let`/`const` declarations and initializer
-   variants.
-7. `tag-island`: tag expression and body recovery.
-8. `member-chain`: optional/private member-chain recovery.
-9. `return-throw-expression`: `return`/`throw` expression recovery.
-10. `string-or-interpolation`: string/template/interpolation recovery.
+1. `class-shape` (`20.55%`): class, tag, typed member, `declare`, and
+   top-level function shapes.
+2. `string-or-interpolation` (`16.14%`): string/template/interpolation,
+   triple-string, regex-adjacent, and SQL/template-like recovery.
+3. `css-island` (`15.63%`): CSS selectors, style shorthand, and tag-local
+   CSS/value lines.
+4. `call-expression-statement` (`13.67%`): call and parenless-call statement
+   recovery.
+5. `postfix-loop-statement` (`13.02%`): same-line postfix loops.
+6. `control-flow-condition` (`9.37%`): control heads and suite recovery.
+7. `assignment-expression-recovery` (`6.71%`): assignment expression recovery.
+8. `tag-island` (`6.22%`): tag expression and body recovery.
+9. `lexical-declaration-recovery` (`6.07%`): `let`/`const` declarations and
+   initializer variants.
+10. `object-array-config` (`5.24%`): object, array, and config literal
+    recovery.
 
-`other` is now below 1% after focused-line classification. It is no longer a
-top design driver.
+`expression-statement-recovery` is now `3.15%` after focused-line
+classification split most of its real cases into concrete buckets. `other` is
+now `0.69%`. Neither should drive the next grammar redesign unless a large
+slice repeats and can be reclassified.
 
 `if-initializer` is now isolated separately. A structured grammar experiment for
 `let value =\n\tif ...` parsed the reduced case but exceeded the parser metric
@@ -83,16 +88,21 @@ guard, so it should be revisited only with a cheaper island/scanner design.
 
 Use this order unless new coverage measurements contradict it:
 
-1. Split `expression-statement-recovery` into concrete syntax cases. Treat it
-   as sync-loss evidence, not as permission to add a broad expression fallback.
-2. Reclaim parser-size headroom or move ambiguous tails into scanner-backed
+1. Reclaim parser-size headroom or move ambiguous tails into scanner-backed
    islands before adding more grammar alternatives.
-3. Split `class-shape` into member declarations, typed declarations, tag
-   declarations, and top-level function shapes.
-4. Continue CSS/tag recovery in small scanner-backed increments.
-5. Revisit postfix loops with a bounded same-line tail or scanner token.
-6. Add member-chain and callback islands only when measurements show a clear
-   coverage gain.
+2. Split `class-shape` into member declarations, typed declarations, tag
+   declarations, top-level function shapes, and class-expression leftovers.
+3. Fix `string-or-interpolation` with explicit Imba string-mode boundaries:
+   double/backtick strings interpolate `{...}`, single and triple-single forms
+   do not.
+4. Continue CSS/tag recovery in small scanner-backed increments. Treat
+   tag-head style syntax and indented CSS value lines as one design area.
+5. Design `call-expression-statement`, `assignment-expression-recovery`, and
+   `control-flow-condition` together as bounded statement recovery instead of
+   adding a broad expression fallback.
+6. Revisit postfix loops with a bounded same-line tail or scanner token.
+7. Add member-chain, callback, and object/config islands only when
+   measurements show a clear coverage gain.
 
 Each item should start from a real failing file, get reduced into a corpus
 case, and keep parser-size movement proportional to practical coverage gains.

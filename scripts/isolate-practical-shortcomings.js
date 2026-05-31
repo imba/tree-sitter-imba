@@ -219,11 +219,29 @@ function classify(file, diagnostic, snippet, focusLine = "") {
 	if (/^\s*(?:if|elif|unless|while)\b/.test(focus)) {
 		return ["control-flow-condition", "Control-flow condition or suite recovery"];
 	}
-	if (/^\s*try\s+[A-Za-z_$#][\w$#.-]*\s*=/.test(focus)) {
+	if (/^\s*for\b/.test(focus)) {
+		return ["loop-control", "Loop/control-flow variant"];
+	}
+	if (/^\s*try\s+.+\s=/.test(focus)) {
 		return ["try-assignment", "Prefix `try` before assignment"];
+	}
+	if (/^\s*\$\w+\$\s+(?:def|static|class|tag|let|const)\b/.test(focus)) {
+		return ["environment-gated-declaration", "Environment-gated declaration"];
+	}
+	if (/^\s*[A-Za-z_$#][\w$#-]*\\/.test(focus)) {
+		return ["class-shape", "Class, tag, or member declaration shape"];
 	}
 	if (/^\s*[A-Za-z_$#][\w$#.-]*(?:!|\+\+|--)?\s+if\b/.test(focus)) {
 		return ["postfix-condition-statement", "Expression with postfix `if`/`unless`"];
+	}
+	if (/^\s*#/.test(focus)) {
+		return ["comment-recovery", "Comment or comment-like line recovery"];
+	}
+	if (/`|"""|'''|\\0|\\u|["'`][^"'`\n]*\{[^}\n]*\}[^"'`\n]*["'`]/.test(text)) {
+		return ["string-or-interpolation", "String, regex, or interpolation recovery"];
+	}
+	if (/^\s*(?:try\s+)?(?:[A-Za-z_$#][\w$#.'"\[\]-]*|\([^)\n]+\)|\[[^\]\n]+\])\s*(?:\|\|=|&&=|\?\?=|[+\-*/%&|]?=)\s*/.test(focus)) {
+		return ["assignment-expression-recovery", "Assignment expression recovery"];
 	}
 	if (/\?\?/.test(focus)) {
 		return ["nullish-expression", "Nullish coalescing or nullish assignment expression"];
@@ -240,14 +258,17 @@ function classify(file, diagnostic, snippet, focusLine = "") {
   if (/^\s*(?:const|let)\s+\w+\s*=\s*new\s+<|^\s*<[$%]|^\s*<self|^\s*<\w|<>\s+\S/.test(focus)) {
     return ["tag-island", "Tag expression/body island"];
   }
-	if (/^\s*#/.test(focus)) {
-		return ["comment-recovery", "Comment or comment-like line recovery"];
-	}
 	if (/^\s*(?:let|const)\s+\w+\s*=\s*(?:await\s+)?[A-Za-z_$][\w$.-]*\s+(?=[^\n:]+:)(?![^\n?]*\?)/.test(focus)) {
 		return ["parenless-call-initializer", "Parenless call used as initializer value"];
 	}
 	if (/^\s*(?:let|const)\b/.test(focus) && !/\bdo\b|=>/.test(focus)) {
 		return ["lexical-declaration-recovery", "Lexical declaration recovery"];
+	}
+	if (/^\s*(?:await\s+)?[A-Za-z_$#][\w$#.-]*(?:!|\([^)\n]*\))?\s+(?:if|unless)\b/.test(focus)) {
+		return ["postfix-condition-statement", "Expression with postfix `if`/`unless`"];
+	}
+	if (/^\s*(?:await\s+)?[A-Za-z_$#][\w$#.-]*(?:!|\([^)\n]*\)|\s+(?:new\s+)?[^\s:=][^\n]*)/.test(focus) && !/\bdo\b|=>/.test(focus)) {
+		return ["call-expression-statement", "Call or parenless-call statement recovery"];
 	}
 	if (/^\s*(?:await\s+)?[A-Za-z_$#][\w$#.-]*(?:!|\([^)\n]*\))?/.test(focus) && !/\bdo\b|=>/.test(focus)) {
 		return ["expression-statement-recovery", "Expression statement recovery"];
@@ -290,9 +311,6 @@ function classify(file, diagnostic, snippet, focusLine = "") {
   }
   if (/\bimport type\b|\bdeclare global\b|^\s*type\s|\bextends\s+\{|\bdef\s+@\w+<|\bclass\s+\w+<[^>\n]+>/.test(text)) {
     return ["ts-type-island", "TypeScript-like type island"];
-  }
-  if (/`|"""|'''|\\0|\\u|\{[^}\n]*\}/.test(text) && /["'`]/.test(text)) {
-    return ["string-or-interpolation", "String, regex, or interpolation recovery"];
   }
   if (/\bfor\b|\bcontinue\s+if\b|\bwhen\b|\bwhile\b|\buntil\b/.test(text)) {
     return ["loop-control", "Loop/control-flow variant"];

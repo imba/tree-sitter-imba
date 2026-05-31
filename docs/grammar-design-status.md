@@ -209,57 +209,67 @@ construct can mark a large otherwise-useful file as failing.
 Use the following priority order. Each item should start from a failing real
 file, get reduced into a corpus test, then be implemented narrowly.
 
-1. Split expression-statement recovery.
-   This is now the top usage-scored blocker, but it is a sync-loss category,
-   not a single construct. Split it into concrete cases before implementation:
-   callbacks, member-call statements, lexicals, postfix conditions, scanner
-   leakage, and parser recovery after earlier failures. Do not add a broad
-   expression fallback; previous broad expression work regressed large files
-   and exceeded parser metrics.
+1. Reclaim parser-size headroom before broad syntax work.
+   The parser is close to the current guard. `class-shape`,
+   `string-or-interpolation`, and `css-island` are now the top concrete
+   blockers, but new production rules should first remove ambiguity, tighten
+   scanner contexts, or add compact islands with measured coverage impact.
 
 2. Fix class/tag/member declaration shapes.
-   `class-shape` remains a high usage-scored blocker. The grammar now covers a
-   narrow OP case for parenthesized function-union field types, empty `#` class
-   comments, and `new class` expressions, but still needs computed methods,
-   `def static`/`static def` variants, constructor-like methods, and top-level
-   method-like functions with defaults.
+   `class-shape` is the top usage-scored blocker at `20.55%`. The grammar now
+   covers a narrow OP case for parenthesized function-union field types, empty
+   `#` class comments, and `new class` expressions, but still needs computed
+   methods, `def static`/`static def` variants, constructor-like methods,
+   top-level method-like functions with defaults, and remaining typed/decorated
+   member forms.
 
-3. Fix object/array/comment recovery without broad ambiguity.
+3. Fix string and interpolation recovery.
+   `string-or-interpolation` is now the second usage-scored blocker at
+   `16.14%`. Preserve Imba's string-mode distinction: double/backtick strings
+   interpolate `{...}`, while single and triple-single strings do not.
+   Prioritize triple strings, SQL/template-like literals, regex-adjacent
+   syntax, and large-file cascades where a bad string token destroys the rest
+   of the file.
+
+4. Build the CSS/tag recovery layer.
+   `css-island` and `tag-island` together cover high-frequency UI syntax in
+   Scrimba and OP. Dynamic tag modifiers, the common `<> for ...` fragment
+   form, `new <tag ...>` expressions, dynamic tag heads, tag-head comments, and
+   inline fragment expression bodies are covered with compact rules. Remaining
+   work includes tag body recovery, additional attribute/value forms, nested
+   tag-local CSS, and CSS value lines with functions or interpolation.
+
+5. Design bounded statement-expression recovery.
+   `call-expression-statement`, `assignment-expression-recovery`, and
+   `control-flow-condition` should be handled as one design area. Real code
+   frequently uses member-call statements, parenless raw tails, chained calls,
+   and postfix conditions. Broad parenless-call expression support was tested
+   and rejected because it pushed the generated parser over budget and stole
+   statement boundaries.
+
+6. Revisit postfix loops with a scanner or same-line island.
+   Postfix loops remain high usage at `13.02%`, but the earlier structured
+   grammar rule competed with normal assignments and block loops. The next
+   attempt should prove it only captures same-line postfix tails.
+
+7. Fix object/array/config recovery without broad ambiguity.
    Braced object comments, indented array comments, and initializer objects with
-   comments are supported. Bare indentation objects with comments still need a
-   careful rule because a broad version regressed whole-corpus coverage.
+   comments are supported. Bare indentation objects, spread-heavy objects,
+   computed keys, and array/object arguments to parenless calls still need
+   careful bounded rules.
 
-4. Fix parenless call and `do` block combinations.
-   Real code frequently uses `setTimeout(&,10) do`, `.then do`, chained calls,
-   postfix conditions, and parenless raw tails. These are high leverage for
-   Scrimba and OP. Broad parenless-call expression support in control-flow
-   conditions was tested and rejected because it pushed the generated parser
-   over the current state budget while only moving a few failures forward.
-   `do |arg|` remains explicitly out of scope because it is rare in the target
-   codebases.
-
-5. Fix high-frequency UI/tag constructs.
-   `scrimba-next/app/client/views/**` and OP UI files dominate failed Scrimba
-   bytes. Dynamic tag modifiers, the common `<> for ...` fragment form, and
-   `new <tag ...>` expressions are now covered with compact rules. Dynamic tag
-   heads, tag-head comments, and inline fragment expression bodies are also
-   covered. View files still need tag body recovery, chained `do` blocks,
-   additional attribute/value forms, and nested CSS coverage.
-
-6. Improve typed syntax only where it appears in real failures.
-   Keep type support compact. Add structure only when it improves queries or
-   unblocks many files. Top-level typed function names and common typed
-   field/assignment/loop positions are supported as compact islands. Remaining
-   typed blockers include decorated generic helper methods, typed default
-   parameters, and some function-signature variants.
-
-6. Keep low-frequency constructs out of the hot path until evidence changes.
+8. Keep low-frequency constructs out of the hot path until evidence changes.
    Current examples: `do |arg|` block parameters and OP type casts such as
    `self\(typeof OPObject)`. Standalone update statements and indented member
    continuation now appear in high-byte failures, but they should still be
    added only through narrow rules, not broad expression rewrites. The latest
    attempts at multiline parenless args and generic bare methods demonstrate
    that broad grammar alternatives reduce practical coverage.
+
+9. Keep classifying residual sync-loss buckets.
+   `expression-statement-recovery` is down to `3.15%` and `other` is `0.69%`.
+   They should remain instrumentation targets unless a repeated concrete
+   construct emerges.
 
 ## Definition Of Done For 80% Practical Coverage
 
