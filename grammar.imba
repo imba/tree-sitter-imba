@@ -1219,6 +1219,7 @@ module.exports = grammar
 				seq(field('member', $1.mixin_application))
 				seq(field('member', $1.css_statement))
 				seq(field('member', $1.tag_statement))
+				seq(field('member', alias($1.empty_comment, $1.comment)))
 				seq(field('member', $1.comment))
 				# field('member', $1.class_static_block)
 				# field('template', $1.glimmer_template)
@@ -1480,6 +1481,7 @@ module.exports = grammar
 			/[A-Za-z_$][A-Za-z0-9_.$-]*(?:<[^\n]+>)?(?:\[\])?\??/
 			/<[^>\n]+>\??/
 			/\[[^\]\n]+\]\??/
+			/\([^()\n]*(?:\([^)\n]*\)[^()\n]*)*\)\??/
 			/\([^)\n]+\)/
 			/\{[^}\n]+\}/
 		))
@@ -1763,3 +1765,5 @@ module.exports = grammar
 		comment: do choice
 			token(prec(10, /###([^#]|#[^#]|##[^#])*###/))
 			token(prec(1, /#[ \t][^\n]*/))
+
+		empty_comment: do seq('#', $1._newline)

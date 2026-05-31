@@ -15,12 +15,12 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `652/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `63.12%` file coverage.
-- `../scrimba-next`: byte coverage is `1475311/4582799`, or `32.19%`.
-- `../op`: `164/239` files parse without `ERROR` or `MISSING` nodes, or
-  `68.62%` file coverage.
-- `../op`: byte coverage is `312648/648947`, or `48.18%`.
+- `../scrimba-next`: `655/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `63.41%` file coverage.
+- `../scrimba-next`: byte coverage is `1487918/4582799`, or `32.47%`.
+- `../op`: `165/239` files parse without `ERROR` or `MISSING` nodes, or
+  `69.04%` file coverage.
+- `../op`: byte coverage is `312834/648947`, or `48.21%`.
 
 This means the grammar is useful for focused highlighting and many smaller
 files, but it is not yet at 80% practical syntax coverage by a strict
@@ -39,7 +39,8 @@ large Scrimba IDE/model files. Current top examples:
 - `scrimba-next/op/src/adapter.node.imba`
 - `scrimba-next/app/ide/monaco/languages/imba/grammar.imba`
 - `scrimba-next/op/test/examples/opai/playground.example.imba`
-- `scrimba-next/app/models/app.imba`
+- `scrimba-next/app/models/stripe-service.imba`
+- `scrimba-next/app/ide/views/markers.imba`
 - `op/src/server.imba`
 - `op/src/adapter.node.imba`
 - `op/test/setup.imba`
@@ -140,12 +141,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `19253400`
-- `stateCount`: `9955`
-- `largeStateCount`: `3690`
-- `symbolCount`: `390`
+- `parserBytes`: `19304530`
+- `stateCount`: `9957`
+- `largeStateCount`: `3703`
+- `symbolCount`: `391`
 - `tokenCount`: `192`
-- `wasmBytes`: `3852152`
+- `wasmBytes`: `3870325`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
@@ -200,13 +201,12 @@ construct can mark a large otherwise-useful file as failing.
 Use the following priority order. Each item should start from a failing real
 file, get reduced into a corpus test, then be implemented narrowly.
 
-1. Fix high-frequency UI/tag constructs.
-   `scrimba-next/app/client/views/**` and OP UI files dominate failed Scrimba
-   bytes. Dynamic tag modifiers, the common `<> for ...` fragment form, and
-   `new <tag ...>` expressions are now covered with compact rules. Dynamic tag
-   heads, tag-head comments, and inline fragment expression bodies are also
-   covered. View files still need tag body recovery, chained `do` blocks,
-   additional attribute/value forms, and nested CSS coverage.
+1. Fix class/tag/member declaration shapes.
+   `class-shape` remains the top usage-scored blocker. The grammar now covers
+   a narrow OP case for parenthesized function-union field types and empty `#`
+   class comments, but still needs computed methods, `def static`/`static def`
+   variants, constructor-like methods, top-level method-like functions with
+   defaults, and class expressions.
 
 2. Fix object/array/comment recovery without broad ambiguity.
    Braced object comments, indented array comments, and initializer objects with
@@ -222,10 +222,13 @@ file, get reduced into a corpus test, then be implemented narrowly.
    `do |arg|` remains explicitly out of scope because it is rare in the target
    codebases.
 
-4. Fix OP field/decorator variants.
-   OP code uses decorated fields and decorated method names heavily:
-   `@key`, `@ref`, `@action`, `def @action\OPActionField ...params`, chained
-   decorators, field modifiers, and permission expressions.
+4. Fix high-frequency UI/tag constructs.
+   `scrimba-next/app/client/views/**` and OP UI files dominate failed Scrimba
+   bytes. Dynamic tag modifiers, the common `<> for ...` fragment form, and
+   `new <tag ...>` expressions are now covered with compact rules. Dynamic tag
+   heads, tag-head comments, and inline fragment expression bodies are also
+   covered. View files still need tag body recovery, chained `do` blocks,
+   additional attribute/value forms, and nested CSS coverage.
 
 5. Improve typed syntax only where it appears in real failures.
    Keep type support compact. Add structure only when it improves queries or

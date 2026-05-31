@@ -1377,6 +1377,7 @@ module.exports = grammar(
 				seq(field('member',_0.mixin_application)),
 				seq(field('member',_0.css_statement)),
 				seq(field('member',_0.tag_statement)),
+				seq(field('member',alias(_0.empty_comment,_0.comment))),
 				seq(field('member',_0.comment))
 			))
 		); },
@@ -1653,6 +1654,7 @@ module.exports = grammar(
 			/[A-Za-z_$][A-Za-z0-9_.$-]*(?:<[^\n]+>)?(?:\[\])?\??/,
 			/<[^>\n]+>\??/,
 			/\[[^\]\n]+\]\??/,
+			/\([^()\n]*(?:\([^)\n]*\)[^()\n]*)*\)\??/,
 			/\([^)\n]+\)/,
 			/\{[^}\n]+\}/
 		)); },
@@ -1959,6 +1961,8 @@ module.exports = grammar(
 		comment: function() { return choice(
 			token(prec(10,/###([^#]|#[^#]|##[^#])*###/)),
 			token(prec(1,/#[ \t][^\n]*/))
-		); }
+		); },
+
+		empty_comment: function(_0) { return seq('#',_0._newline); }
 	}}
 );

@@ -1386,6 +1386,30 @@ def pub cond\T,setup\((walker:OPPubResults,item:(InstanceType<T>))=>any),options
           (identifier))))))
 
 ================================================================================
+Declare field with parenthesized function union type
+================================================================================
+
+global class OPIterable<T> < Array<T>
+	#
+	declare $sorter\(OPSortFunction | (a:T,b:T)=>number)
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier)
+      (type_parameters))
+    (class_heritage
+      (type_reference))
+    (class_body
+      (comment)
+      (field_definition
+        (property_identifier)
+        (type_reference)))))
+
+================================================================================
 Try augmented assignment expression
 ================================================================================
 

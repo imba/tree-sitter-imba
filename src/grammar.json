@@ -6811,6 +6811,24 @@
                     "type": "FIELD",
                     "name": "member",
                     "content": {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "empty_comment"
+                      },
+                      "named": true,
+                      "value": "comment"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "FIELD",
+                    "name": "member",
+                    "content": {
                       "type": "SYMBOL",
                       "name": "comment"
                     }
@@ -8645,6 +8663,10 @@
           {
             "type": "PATTERN",
             "value": "\\[[^\\]\\n]+\\]\\??"
+          },
+          {
+            "type": "PATTERN",
+            "value": "\\([^()\\n]*(?:\\([^)\\n]*\\)[^()\\n]*)*\\)\\??"
           },
           {
             "type": "PATTERN",
@@ -10559,6 +10581,19 @@
               "value": "#[ \\t][^\\n]*"
             }
           }
+        }
+      ]
+    },
+    "empty_comment": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "#"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_newline"
         }
       ]
     }

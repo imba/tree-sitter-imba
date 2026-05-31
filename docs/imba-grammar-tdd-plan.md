@@ -43,12 +43,12 @@ node scripts/check-parser-metrics.js
 
 Current local metrics after the Scrimba/OP highlighting work:
 
-- `parserBytes`: `19253400`
-- `stateCount`: `9955`
-- `largeStateCount`: `3690`
-- `symbolCount`: `390`
+- `parserBytes`: `19304530`
+- `stateCount`: `9957`
+- `largeStateCount`: `3703`
+- `symbolCount`: `391`
 - `tokenCount`: `192`
-- `wasmBytes`: `3852152`
+- `wasmBytes`: `3870325`
 
 The parser metrics guard allows 40% headroom over the pre-headroom baseline
 from the design pause. The previous broad full-type/full-binary experiment

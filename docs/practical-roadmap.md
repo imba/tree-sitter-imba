@@ -16,10 +16,10 @@ We are not at 80%+ practical coverage.
 
 Current strict whole-file coverage over the local target repos:
 
-- `../scrimba-next`: `652/1033` clean files, or `63.12%`.
-- `../scrimba-next`: `32.19%` clean bytes.
-- `../op`: `164/239` clean files, or `68.62%`.
-- `../op`: `48.18%` clean bytes.
+- `../scrimba-next`: `655/1033` clean files, or `63.41%`.
+- `../scrimba-next`: `32.47%` clean bytes.
+- `../op`: `165/239` clean files, or `69.04%`.
+- `../op`: `48.21%` clean bytes.
 
 The tests are in a good baseline posture:
 
@@ -88,11 +88,11 @@ under control.
 
 Question: Which blocker should drive the next grammar redesign?
 
-Recommended answer: `css-island` should now drive the next redesign. Once the
-report classified raw source lines instead of line-numbered evidence, CSS/tag
-syntax became the top scored blocker by a wide margin. Parameterized `do(...)`
-callbacks remain worth incremental fixes, but broad callback work should not
-displace CSS/tag recovery unless it buys a clear byte-coverage leap.
+Recommended answer: `class-shape` should drive the next redesign. After
+isolating failures into unitary slices, class/tag/member declaration shapes are
+still the top measured blocker. CSS/tag recovery remains important for
+highlight fidelity and large UI files, but broad CSS work should not displace
+class-shape unless a measured slice shows a larger byte-coverage payoff.
 
 Question: How should postfix loops be handled after the parser-size spike?
 
@@ -152,10 +152,13 @@ Move the grammar toward a "structural shell plus islands" design:
    grammar experiments. Use the generated `.tmp` slices to create reduced
    corpus cases.
 
-2. Build a CSS/tag recovery layer.
-   Prioritize CSS value lines with functions such as `var(...)`, tag style
-   blocks like `[d:hcc g:1ffg]`, dynamic tag heads, text/expression children,
-   and nested tag-local CSS. This is the current largest measured blocker.
+2. Expand class-shape support.
+   Cover decorated generic methods, computed methods such as
+   `def [Symbol.iterator]`, constructor methods, top-level method-like
+   functions with defaults, typed `static def`/`def static`, class expressions,
+   and the remaining OP typed/decorated member forms. Keep each addition tied
+   to a unitary slice because this bucket overlaps with tags, CSS, and
+   object/config recovery.
 
 3. Reduce `other`.
    Inspect the largest `other` slices and update the classifier/report before
@@ -177,9 +180,10 @@ Move the grammar toward a "structural shell plus islands" design:
    a same-line raw tail or scanner-token approach and must prove that normal
    block `for` loops are not stolen.
 
-7. Expand class-shape support.
-   Cover decorated generic methods, computed methods such as
-   `def [Symbol.iterator]`, constructor methods, and class expressions.
+7. Build a CSS/tag recovery layer.
+   Prioritize CSS value lines with functions such as `var(...)`, tag style
+   blocks like `[d:hcc g:1ffg]`, dynamic tag heads, text/expression children,
+   and nested tag-local CSS.
 
 8. Improve string/interpolation recovery.
    Keep Imba's distinction between interpolating and non-interpolating strings:
