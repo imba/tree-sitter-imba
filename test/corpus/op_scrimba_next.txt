@@ -1297,3 +1297,30 @@ def pub cond\T,setup\((walker:OPPubResults,item:(InstanceType<T>))=>any),options
           (identifier)
           (identifier)
           (identifier))))))
+
+================================================================================
+Try augmented assignment expression
+================================================================================
+
+def run
+	try OP.context.roles |= OPSRV
+	try
+		yes
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    name: (identifier)
+    body: (statement_block
+      (unary_expression
+        argument: (augmented_assignment_expression
+          left: (member_expression
+            object: (member_expression
+              object: (identifier)
+              property: (property_identifier))
+            property: (property_identifier))
+          right: (identifier)))
+      (try_statement
+        body: (block
+          (yes))))))

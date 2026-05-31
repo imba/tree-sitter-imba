@@ -5094,6 +5094,10 @@
             "named": true
           },
           {
+            "type": "augmented_assignment_expression",
+            "named": true
+          },
+          {
             "type": "new_expression",
             "named": true
           },

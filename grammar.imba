@@ -823,7 +823,7 @@ module.exports = grammar
 
 		unary_expression: do prec.right 8, seq(
 			field('operator', choice('!', 'not', 'typeof', 'await', 'try', 'delete', '~', '-', '+')),
-			field('argument', choice($1.new_expression, $1.assignment_expression, $1.unary_expression, $1.primary_expression))
+			field('argument', choice($1.new_expression, $1.assignment_expression, $1.augmented_assignment_expression, $1.unary_expression, $1.primary_expression))
 		)
 
 		new_expression: do choice

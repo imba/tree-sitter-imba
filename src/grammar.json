@@ -4059,6 +4059,10 @@
                 },
                 {
                   "type": "SYMBOL",
+                  "name": "augmented_assignment_expression"
+                },
+                {
+                  "type": "SYMBOL",
                   "name": "unary_expression"
                 },
                 {

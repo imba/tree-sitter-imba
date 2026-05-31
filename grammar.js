@@ -932,7 +932,7 @@ module.exports = grammar(
 
 		unary_expression: function(_0) { return prec.right(8,seq(
 			field('operator',choice('!','not','typeof','await','try','delete','~','-','+')),
-			field('argument',choice(_0.new_expression,_0.assignment_expression,_0.unary_expression,_0.primary_expression))
+			field('argument',choice(_0.new_expression,_0.assignment_expression,_0.augmented_assignment_expression,_0.unary_expression,_0.primary_expression))
 		)); },
 
 		new_expression: function(_0) { return choice(
