@@ -45,7 +45,7 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `class-shape` (`20.30%`): class, tag, and member declaration shapes.
+1. `class-shape` (`20.19%`): class, tag, and member declaration shapes.
 2. `css-island` (`16.47%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
 3. `string-or-interpolation` (`14.12%`): strings, regex-like syntax, template
@@ -58,7 +58,7 @@ The current high-rate blockers are:
 8. `lexical-declaration-recovery` (`6.45%`): `let`/`const` declarations and
    initializer variants.
 9. `tag-island` (`6.41%`): tag expression and body recovery.
-10. `object-array-config` (`5.42%`): object, array, and config literal
+10. `object-array-config` (`5.52%`): object, array, and config literal
     recovery.
 
 The earlier `expression-statement-recovery` bucket has been split enough to

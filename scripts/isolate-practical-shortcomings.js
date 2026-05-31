@@ -210,7 +210,7 @@ function classify(file, diagnostic, snippet, focusLine = "") {
 	if (/=\s*\n[ \t]+(?:if|unless)\b/.test(text)) {
 		return ["if-initializer", "Indented `if`/`unless` used as an initializer value"];
 	}
-	if (/^\s*(?:global\s+|local\s+|export\s+|extend\s+)?(?:tag|class|mixin)\b|^\s*(?:static\s+)?(?:get|set|def|prop|declare)\b/.test(focus)) {
+	if (/^\s*(?:global\s+|local\s+|export\s+|extend\s+)?(?:tag|class|mixin)(?=\s|$)|^\s*(?:static\s+)?(?:get|set|def|prop|declare)\b/.test(focus)) {
 		return ["class-shape", "Class, tag, or member declaration shape"];
 	}
 	if (/^\s*(?:throw|return)\b/.test(focus)) {
@@ -248,6 +248,9 @@ function classify(file, diagnostic, snippet, focusLine = "") {
 	}
 	if (/\.\.|##|#[A-Za-z_$]/.test(focus)) {
 		return ["member-chain", "Optional/private member chain recovery"];
+	}
+	if (/^\s*tag:\s*/.test(focus)) {
+		return ["object-array-config", "Object/array/config literal recovery"];
 	}
 	if (/^\s*(global\s+)?css\b|^\s*(?:>|&|@@?[\w-]*|[%.*#][\w-])/.test(focus)) {
 		return ["css-island", "CSS selector/value island"];

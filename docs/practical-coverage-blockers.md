@@ -63,7 +63,7 @@ The generated unitary report is the source of truth:
 
 Current usage-scored blockers:
 
-1. `class-shape` (`20.30%`): class, tag, typed member, `declare`, and
+1. `class-shape` (`20.19%`): class, tag, typed member, `declare`, and
    top-level function shapes.
 2. `css-island` (`16.47%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
@@ -77,7 +77,7 @@ Current usage-scored blockers:
 8. `lexical-declaration-recovery` (`6.45%`): `let`/`const` declarations and
    initializer variants.
 9. `tag-island` (`6.41%`): tag expression and body recovery.
-10. `object-array-config` (`5.42%`): object, array, and config literal
+10. `object-array-config` (`5.52%`): object, array, and config literal
     recovery.
 
 `expression-statement-recovery` is now `3.20%` after focused-line

@@ -232,7 +232,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    scanner contexts, or add compact islands with measured coverage impact.
 
 2. Fix class/tag/member declaration shapes.
-   `class-shape` is the top usage-scored blocker at `20.30%`. The grammar now
+   `class-shape` is the top usage-scored blocker at `20.19%`. The grammar now
    covers a narrow OP case for parenthesized function-union field types, empty
    `#` class comments, `new class` expressions, and computed static
    `Symbol.hasInstance` methods, but still needs decorated generic methods,
