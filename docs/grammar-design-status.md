@@ -194,6 +194,11 @@ Recent broad-rule experiments were intentionally backed out:
   a `Math.max(maxTop - ...)` cascade and reclaimed more parser headroom, but it
   regressed practical coverage. The kept design is narrower: retain parenless
   calls in arguments, but prevent raw expression tails from starting at `-`.
+- Letting `parenless_call_statement_raw_tail` be followed by a structured
+  object parsed `ok editor.serialize!, { ... }`, but exceeded the guard
+  (`parserBytes` `20119979`, `largeStateCount` `3798`). Object/config
+  arguments after parenless call statements need a scanner-bounded or cheaper
+  island design.
 - Grouping word-like binary operators into one lexical token reduced token
   count but increased generated parser states substantially, so the explicit
   operator literals are kept.
