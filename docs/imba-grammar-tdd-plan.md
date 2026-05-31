@@ -43,18 +43,19 @@ node scripts/check-parser-metrics.js
 
 Current local metrics after the Scrimba/OP highlighting work:
 
-- `parserBytes`: `19304530`
-- `stateCount`: `9957`
-- `largeStateCount`: `3703`
-- `symbolCount`: `391`
+- `parserBytes`: `19842747`
+- `stateCount`: `10122`
+- `largeStateCount`: `3765`
+- `symbolCount`: `395`
 - `tokenCount`: `192`
-- `wasmBytes`: `3870325`
+- `wasmBytes`: `4025315`
 
 The parser metrics guard allows 40% headroom over the pre-headroom baseline
 from the design pause. The previous broad full-type/full-binary experiment
 produced a wasm near `4.9 MB` and over `11000` states; avoid returning to that
-shape. New syntax coverage should still normally come from replacing broad
-rules with narrower island/recovery rules rather than adding tokens.
+shape. The current grammar is close to the guard, so new syntax coverage should
+normally come from replacing broad rules with narrower island/recovery rules
+rather than adding tokens.
 
 Recent TDD refinements:
 

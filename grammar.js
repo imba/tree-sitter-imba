@@ -945,6 +945,7 @@ module.exports = grammar(
 		)); },
 
 		new_expression: function(_0) { return choice(
+			_0.new_class_expression,
 			prec.right('new',seq(
 				'new',
 				field('arguments',_0.arguments)
@@ -960,6 +961,14 @@ module.exports = grammar(
 				optional(field('arguments',choice(_0.arguments,_0.arrow_function)))
 			))
 		); },
+
+		new_class_expression: function(_0) { return prec.right('new',seq(
+			'new',
+			'class',
+			optional(field('name',_0.class_name)),
+			optional(_0.class_heritage),
+			field('body',_0.new_class_body)
+		)); },
 
 		update_expression: function(_0) { return prec.left('member',seq(
 			field('argument',_0._update_argument),
@@ -1248,6 +1257,7 @@ module.exports = grammar(
 			field('value',choice(
 				alias(_0.initializer_object,_0.object),
 				_0.parenless_named_call_expression,
+				_0.parenless_member_call_expression,
 				_0.expression_statement
 			))
 		); },
@@ -1256,6 +1266,7 @@ module.exports = grammar(
 			'=',
 			field('value',choice(
 				_0.parenless_named_call_expression,
+				_0.parenless_member_call_expression,
 				_0.new_expression,
 				_0.assignment_expression,
 				_0.ternary_expression,
@@ -1267,6 +1278,11 @@ module.exports = grammar(
 		parenless_named_call_expression: function(_0) { return prec.right('call',seq(
 			field('function',choice(_0.member_expression,_0.identifier)),
 			field('arguments',_0.parenless_args)
+		)); },
+
+		parenless_member_call_expression: function(_0) { return prec.right('call',seq(
+			field('function',_0.member_expression),
+			field('arguments',_0.parenless_call_tail)
 		)); },
 
 		array: function(_0) { return choice(
@@ -1367,19 +1383,27 @@ module.exports = grammar(
 
 		class_body: function(_0) { return seq(
 			_0._indent,
-			repeat(choice(
-				seq(field('member',_0.method_definition)),
-				// seq(field('member', $1.m_d))
-				seq(field('member',_0.setter)),
-				seq(field('member',_0.getter)),
-				seq(field('member',_0.leading_decorated_field_definition)),
-				seq(field('member',_0.field_definition)),
-				seq(field('member',_0.mixin_application)),
-				seq(field('member',_0.css_statement)),
-				seq(field('member',_0.tag_statement)),
-				seq(field('member',alias(_0.empty_comment,_0.comment))),
-				seq(field('member',_0.comment))
-			))
+			repeat(_0._class_body_member)
+		); },
+
+		new_class_body: function(_0) { return seq(
+			_0._indent,
+			repeat1(_0._class_body_member),
+			_0._dedent
+		); },
+
+		_class_body_member: function(_0) { return choice(
+			seq(field('member',_0.method_definition)),
+			// seq(field('member', $1.m_d))
+			seq(field('member',_0.setter)),
+			seq(field('member',_0.getter)),
+			seq(field('member',_0.leading_decorated_field_definition)),
+			seq(field('member',_0.field_definition)),
+			seq(field('member',_0.mixin_application)),
+			seq(field('member',_0.css_statement)),
+			seq(field('member',_0.tag_statement)),
+			seq(field('member',alias(_0.empty_comment,_0.comment))),
+			seq(field('member',_0.comment))
 		); },
 
 		mixin_application: function(_0) { return prec(2,seq(

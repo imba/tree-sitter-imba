@@ -15,9 +15,9 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `655/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `63.41%` file coverage.
-- `../scrimba-next`: byte coverage is `1487918/4582799`, or `32.47%`.
+- `../scrimba-next`: `665/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `64.38%` file coverage.
+- `../scrimba-next`: byte coverage is `1525198/4582799`, or `33.28%`.
 - `../op`: `165/239` files parse without `ERROR` or `MISSING` nodes, or
   `69.04%` file coverage.
 - `../op`: byte coverage is `312834/648947`, or `48.21%`.
@@ -141,12 +141,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `19304530`
-- `stateCount`: `9957`
-- `largeStateCount`: `3703`
-- `symbolCount`: `391`
+- `parserBytes`: `19842747`
+- `stateCount`: `10122`
+- `largeStateCount`: `3765`
+- `symbolCount`: `395`
 - `tokenCount`: `192`
-- `wasmBytes`: `3870325`
+- `wasmBytes`: `4025315`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
@@ -157,7 +157,9 @@ The parser metric guard now allows 40% headroom over the pre-headroom baseline
 from the design pause. That budget is intended for high-value real-code
 blockers, not for a compiler-equivalent grammar. Future additions should still
 usually replace or narrow existing rules instead of adding tokens or broad
-expression alternatives.
+expression alternatives. The current wasm and large-state counts are close to
+the guard, so additional production changes should either be very narrow or
+remove/replace existing ambiguity.
 
 Recent broad-rule experiments were intentionally backed out:
 
@@ -167,6 +169,8 @@ Recent broad-rule experiments were intentionally backed out:
   assignments across line breaks.
 - Generic bare class methods parsed `constructor(target)`, but stole typed
   getters and class fields.
+- Broad parenless-call initializers parsed `let x = member arg`, but regressed
+  large OP files. The kept form is limited to member calls only.
 
 Those constructs remain important blockers, but they need narrower designs.
 
@@ -180,6 +184,10 @@ Recent deliberate budget spend:
 - Multiline object separators now allow `, # comment`, and `break`/`continue`
   can carry values. This cost roughly `342` parser states but moved Scrimba
   whole-file coverage by ten files and byte coverage by about `1.76` points.
+- `new class Name < Base` expressions and member-call initializers such as
+  `let ctx = canvas.getContext '2d'` are now parsed. This moved
+  `../scrimba-next` to `665/1033` clean files without reducing `../op`
+  coverage, but it leaves little parser-size headroom.
 
 ### Scanner-Backed CSS And Indentation
 
@@ -203,10 +211,10 @@ file, get reduced into a corpus test, then be implemented narrowly.
 
 1. Fix class/tag/member declaration shapes.
    `class-shape` remains the top usage-scored blocker. The grammar now covers
-   a narrow OP case for parenthesized function-union field types and empty `#`
-   class comments, but still needs computed methods, `def static`/`static def`
-   variants, constructor-like methods, top-level method-like functions with
-   defaults, and class expressions.
+   a narrow OP case for parenthesized function-union field types, empty `#`
+   class comments, and `new class` expressions, but still needs computed
+   methods, `def static`/`static def` variants, constructor-like methods, and
+   top-level method-like functions with defaults.
 
 2. Fix object/array/comment recovery without broad ambiguity.
    Braced object comments, indented array comments, and initializer objects with

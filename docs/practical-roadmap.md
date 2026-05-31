@@ -16,8 +16,8 @@ We are not at 80%+ practical coverage.
 
 Current strict whole-file coverage over the local target repos:
 
-- `../scrimba-next`: `655/1033` clean files, or `63.41%`.
-- `../scrimba-next`: `32.47%` clean bytes.
+- `../scrimba-next`: `665/1033` clean files, or `64.38%`.
+- `../scrimba-next`: `33.28%` clean bytes.
 - `../op`: `165/239` clean files, or `69.04%`.
 - `../op`: `48.21%` clean bytes.
 
@@ -118,10 +118,12 @@ being a top-two bucket.
 
 Question: Is the current parser-size budget still valid?
 
-Recommended answer: Yes as a default guard. The user allowed 40% headroom, and
-the current guard reflects that. Temporary experiment commits may exceed it, but
-production commits should either stay within it or include an explicit ADR-style
-note explaining the cost and the coverage leap it buys.
+Recommended answer: Yes, but treat it as nearly exhausted. The user allowed 40%
+headroom, and the current guard reflects that. Temporary experiment commits may
+exceed it, but production commits should either stay within it or include an
+explicit ADR-style note explaining the cost and the coverage leap it buys. The
+next production changes should prefer replacing broad rules with cheaper
+islands over adding new alternatives.
 
 Question: Should highlights use tree-sitter alone?
 

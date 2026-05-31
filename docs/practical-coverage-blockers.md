@@ -13,8 +13,8 @@ node scripts/check-practical-coverage.js --details --min 0 ../scrimba-next ../op
 
 Current result:
 
-- `../scrimba-next`: `655/1033` clean files, or `63.41%`.
-- `../scrimba-next`: `1487918/4582799` clean bytes, or `32.47%`.
+- `../scrimba-next`: `665/1033` clean files, or `64.38%`.
+- `../scrimba-next`: `1525198/4582799` clean bytes, or `33.28%`.
 - `../op`: `165/239` clean files, or `69.04%`.
 - `../op`: `312834/648947` clean bytes, or `48.21%`.
 
@@ -37,15 +37,19 @@ This budget should be spent on constructs that move real-code coverage. It is
 not enough to justify a compiler-equivalent grammar; previous broad expression
 experiments produced a wasm near `4.9 MB` and more than `11000` states.
 
-Current measured size after the latest typed class-member recovery pass and
-wasm rebuild:
+Current measured size after the latest class-expression and member-call
+initializer recovery pass and wasm rebuild:
 
-- `parserBytes`: `19304530`
-- `stateCount`: `9957`
-- `largeStateCount`: `3703`
-- `symbolCount`: `391`
+- `parserBytes`: `19842747`
+- `stateCount`: `10122`
+- `largeStateCount`: `3765`
+- `symbolCount`: `395`
 - `tokenCount`: `192`
-- `wasmBytes`: `3870325`
+- `wasmBytes`: `4025315`
+
+This is close to the current guard, especially `largeStateCount` and
+`wasmBytes`. The next production grammar work should either be very narrow or
+replace existing ambiguity with cheaper structure.
 
 ## Main Blockers
 

@@ -488,6 +488,66 @@ def build
       (identifier))))
 
 ================================================================================
+Initializer parenless member call
+================================================================================
+
+def load
+	let ctx = canvas.getContext '2d'
+	let mini = ctx.getImageData 0, 0, 4, 4
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (lexical_declaration
+        (variable_declarator
+          (identifier)
+          (parenless_member_call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (parenless_call_tail
+              (parenless_call_raw_tail)))))
+      (lexical_declaration
+        (variable_declarator
+          (identifier)
+          (parenless_member_call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (parenless_call_tail
+              (parenless_call_raw_tail))))))))
+
+================================================================================
+New class expression
+================================================================================
+
+global.OPFieldRegistry = new class OPFields < Array
+	get $memo
+		length
+
+--------------------------------------------------------------------------------
+
+(program
+  (assignment_expression
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (new_expression
+      (new_class_expression
+        (class_name
+          (identifier))
+        (class_heritage
+          (type_reference))
+        (new_class_body
+          (getter
+            (property_identifier)
+            (statement_block
+              (identifier))))))))
+
+================================================================================
 Postfix control with lexical condition
 ================================================================================
 

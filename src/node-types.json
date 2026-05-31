@@ -1650,6 +1650,10 @@
             "named": true
           },
           {
+            "type": "parenless_member_call_expression",
+            "named": true
+          },
+          {
             "type": "parenless_named_call_expression",
             "named": true
           },
@@ -2029,6 +2033,10 @@
           },
           {
             "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "parenless_member_call_expression",
             "named": true
           },
           {
@@ -2616,6 +2624,10 @@
             "named": true
           },
           {
+            "type": "parenless_member_call_expression",
+            "named": true
+          },
+          {
             "type": "parenless_named_call_expression",
             "named": true
           },
@@ -2949,6 +2961,90 @@
     }
   },
   {
+    "type": "new_class_body",
+    "named": true,
+    "fields": {
+      "member": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          },
+          {
+            "type": "css_statement",
+            "named": true
+          },
+          {
+            "type": "field_definition",
+            "named": true
+          },
+          {
+            "type": "getter",
+            "named": true
+          },
+          {
+            "type": "leading_decorated_field_definition",
+            "named": true
+          },
+          {
+            "type": "method_definition",
+            "named": true
+          },
+          {
+            "type": "mixin_application",
+            "named": true
+          },
+          {
+            "type": "setter",
+            "named": true
+          },
+          {
+            "type": "tag_statement",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "new_class_expression",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "new_class_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "class_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "class_heritage",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "new_expression",
     "named": true,
     "fields": {
@@ -2988,6 +3084,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "new_class_expression",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -3491,6 +3597,32 @@
           {
             "type": "try",
             "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "parenless_member_call_expression",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parenless_call_tail",
+            "named": true
+          }
+        ]
+      },
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "member_expression",
+            "named": true
           }
         ]
       }
@@ -5287,6 +5419,10 @@
           },
           {
             "type": "object",
+            "named": true
+          },
+          {
+            "type": "parenless_member_call_expression",
             "named": true
           },
           {

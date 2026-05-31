@@ -835,6 +835,7 @@ module.exports = grammar
 		)
 
 		new_expression: do choice
+			$1.new_class_expression
 			prec.right 'new', seq(
 				'new'
 				field('arguments', $1.arguments)
@@ -849,6 +850,14 @@ module.exports = grammar
 				field('constructor', choice($1.identifier, $1.member_expression, $1._tag_element))
 				optional field('arguments', choice($1.arguments, $1.arrow_function))
 			)
+
+		new_class_expression: do prec.right 'new', seq(
+			'new'
+			'class'
+			optional field('name', $1.class_name)
+			optional($1.class_heritage)
+			field('body', $1.new_class_body)
+		)
 
 		update_expression: do prec.left 'member', seq(
 			field('argument', $1._update_argument)
@@ -1108,6 +1117,7 @@ module.exports = grammar
 			field 'value', choice(
 				alias($1.initializer_object, $1.object)
 				$1.parenless_named_call_expression
+				$1.parenless_member_call_expression
 				$1.expression_statement
 			)
 
@@ -1115,6 +1125,7 @@ module.exports = grammar
 			'='
 			field 'value', choice(
 				$1.parenless_named_call_expression
+				$1.parenless_member_call_expression
 				$1.new_expression
 				$1.assignment_expression
 				$1.ternary_expression
@@ -1125,6 +1136,11 @@ module.exports = grammar
 		parenless_named_call_expression: do prec.right 'call', seq(
 			field 'function', choice($1.member_expression, $1.identifier)
 			field 'arguments', $1.parenless_args
+		)
+
+		parenless_member_call_expression: do prec.right 'call', seq(
+			field 'function', $1.member_expression
+			field 'arguments', $1.parenless_call_tail
 		)
 
 		array: do choice
@@ -1209,21 +1225,29 @@ module.exports = grammar
 
 		class_body: do seq(
 			$1._indent
-			repeat choice(
-					seq(field('member', $1.method_definition))
-				# seq(field('member', $1.m_d))
-				seq(field('member', $1.setter))
-				seq(field('member', $1.getter))
-				seq(field('member', $1.leading_decorated_field_definition))
-				seq(field('member', $1.field_definition))
-				seq(field('member', $1.mixin_application))
-				seq(field('member', $1.css_statement))
-				seq(field('member', $1.tag_statement))
-				seq(field('member', alias($1.empty_comment, $1.comment)))
-				seq(field('member', $1.comment))
-				# field('member', $1.class_static_block)
-				# field('template', $1.glimmer_template)
-			)
+			repeat $1._class_body_member
+		)
+
+		new_class_body: do seq(
+			$1._indent
+			repeat1 $1._class_body_member
+			$1._dedent
+		)
+
+		_class_body_member: do choice(
+				seq(field('member', $1.method_definition))
+			# seq(field('member', $1.m_d))
+			seq(field('member', $1.setter))
+			seq(field('member', $1.getter))
+			seq(field('member', $1.leading_decorated_field_definition))
+			seq(field('member', $1.field_definition))
+			seq(field('member', $1.mixin_application))
+			seq(field('member', $1.css_statement))
+			seq(field('member', $1.tag_statement))
+			seq(field('member', alias($1.empty_comment, $1.comment)))
+			seq(field('member', $1.comment))
+			# field('member', $1.class_static_block)
+			# field('template', $1.glimmer_template)
 		)
 
 		mixin_application: do prec 2, seq(
