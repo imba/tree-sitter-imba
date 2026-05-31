@@ -43,12 +43,12 @@ node scripts/check-parser-metrics.js
 
 Current local metrics after the Scrimba/OP highlighting work:
 
-- `parserBytes`: `18690353`
-- `stateCount`: `9918`
-- `largeStateCount`: `3482`
+- `parserBytes`: `18320747`
+- `stateCount`: `9660`
+- `largeStateCount`: `3435`
 - `symbolCount`: `389`
 - `tokenCount`: `191`
-- `wasmBytes`: `3699952`
+- `wasmBytes`: `3638087`
 
 The parser metrics guard allows 40% headroom over the pre-headroom baseline
 from the design pause. The previous broad full-type/full-binary experiment
@@ -69,7 +69,16 @@ The current practical coverage status and design tradeoffs are tracked in
 `docs/grammar-design-status.md`.
 
 The current blocker inventory for reaching 80%+ practical coverage is tracked
-in `docs/practical-coverage-blockers.md`.
+in `docs/practical-coverage-blockers.md`. The generated unitary shortcoming
+inventory is tracked in `docs/practical-shortcomings.md`; regenerate it with:
+
+```sh
+npm run report:practical-shortcomings
+```
+
+Use the generated `.tmp/practical-shortcomings-slices` files as reduced
+starting points. Promote only the slices that represent a chosen design into
+tracked corpus tests.
 
 The current architecture decision is captured in
 `docs/tree-sitter-design-evaluation.md`: treat this as a structural editor

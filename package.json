@@ -13,6 +13,7 @@
     "test:parser-metrics": "node scripts/check-parser-metrics.js",
     "test:practical-coverage": "node scripts/check-practical-coverage.js",
     "test:practical-coverage:details": "node scripts/check-practical-coverage.js --details",
+    "report:practical-shortcomings": "node scripts/isolate-practical-shortcomings.js",
     "only": "npm run test --watch -- -f only -d"
   },
   "wireit": {

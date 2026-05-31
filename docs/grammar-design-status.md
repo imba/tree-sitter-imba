@@ -15,9 +15,9 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `639/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `61.86%` file coverage.
-- `../scrimba-next`: byte coverage is `1447088/4584364`, or `31.57%`.
+- `../scrimba-next`: `640/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `61.96%` file coverage.
+- `../scrimba-next`: byte coverage is `1455711/4582799`, or `31.76%`.
 - `../op`: `161/239` files parse without `ERROR` or `MISSING` nodes, or
   `67.36%` file coverage.
 - `../op`: byte coverage is `306896/648947`, or `47.29%`.
@@ -60,6 +60,9 @@ The baseline test suite has three layers:
   local sibling `../scrimba-next` and `../op` directories.
 - `npm run test:practical-coverage:details`: slower diagnostic mode that also
   isolates failed files and byte coverage.
+- `npm run report:practical-shortcomings`: splits failed real-code files into
+  unitary diagnostic slices, writes `docs/practical-shortcomings.md`, and writes
+  gitignored cutouts under `./.tmp/practical-shortcomings-slices`.
 
 Tree-sitter test and coverage commands use `./.tmp/tree-sitter-home` as `HOME`.
 That keeps the CLI's compiled parser cache at
@@ -137,12 +140,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `18690353`
-- `stateCount`: `9918`
-- `largeStateCount`: `3482`
+- `parserBytes`: `18320747`
+- `stateCount`: `9660`
+- `largeStateCount`: `3435`
 - `symbolCount`: `389`
 - `tokenCount`: `191`
-- `wasmBytes`: `3699952`
+- `wasmBytes`: `3638087`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
