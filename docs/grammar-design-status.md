@@ -199,6 +199,12 @@ Recent broad-rule experiments were intentionally backed out:
   (`parserBytes` `20119979`, `largeStateCount` `3798`). Object/config
   arguments after parenless call statements need a scanner-bounded or cheaper
   island design.
+- Parsing top-level decorators as standalone program items avoided the more
+  expensive decorated-class attachment model, but still exceeded the guard
+  (`parserBytes` `20073785`, `largeStateCount` `3788`). Top-level OP action
+  decorators remain a high-value blocker, but need a design that reuses or
+  replaces existing class/decorator ambiguity rather than adding another
+  program-level alternative.
 - Grouping word-like binary operators into one lexical token reduced token
   count but increased generated parser states substantially, so the explicit
   operator literals are kept.
