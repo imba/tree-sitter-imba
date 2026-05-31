@@ -175,6 +175,10 @@ Recent broad-rule experiments were intentionally backed out:
 - Adding update expressions as general binary terms parsed `current++ < limit`,
   but pushed parser bytes and `largeStateCount` over budget. This still needs a
   scanner-backed or same-line island design.
+- A narrower `while`-only update-condition rule for `while current++ < limit`
+  was also too expensive, pushing parser bytes above `20.27 MB` and
+  `largeStateCount` to `3817`. Update-expression conditions should not be
+  modeled by composing normal expression rules in the grammar.
 - Grouping word-like binary operators into one lexical token reduced token
   count but increased generated parser states substantially, so the explicit
   operator literals are kept.

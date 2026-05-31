@@ -209,9 +209,11 @@ Move the grammar toward a "structural shell plus islands" design:
    continuations over general expression fallbacks.
 
 7. Revisit postfix loops with a bounded design.
-   The previous structured rule was too expensive. The next attempt should use
-   a same-line raw tail or scanner-token approach and must prove that normal
-   block `for` loops are not stolen.
+   The previous structured rule was too expensive. A `while`-only
+   update-condition experiment for `while current++ < limit` was also too
+   expensive, so update-expression conditions and postfix loops should use a
+   same-line raw tail or scanner-token approach. The next attempt must prove
+   that normal block `for` loops are not stolen.
 
 8. Stabilize object/config islands.
    Cover implicit config objects, comments in object entries, spread-heavy
