@@ -13,8 +13,8 @@ node scripts/check-practical-coverage.js --details --min 0 ../scrimba-next ../op
 
 Current result:
 
-- `../scrimba-next`: `668/1033` clean files, or `64.67%`.
-- `../scrimba-next`: `1575944/4582799` clean bytes, or `34.39%`.
+- `../scrimba-next`: `669/1033` clean files, or `64.76%`.
+- `../scrimba-next`: `1585472/4582799` clean bytes, or `34.60%`.
 - `../op`: `165/239` clean files, or `69.04%`.
 - `../op`: `312834/648947` clean bytes, or `48.21%`.
 
@@ -40,12 +40,12 @@ experiments produced a wasm near `4.9 MB` and more than `11000` states.
 Current measured size after the latest static-method and interpolation recovery
 pass, parenless-tail wrapper inlining, and wasm rebuild:
 
-- `parserBytes`: `19850005`
+- `parserBytes`: `19860091`
 - `stateCount`: `10120`
 - `largeStateCount`: `3763`
 - `symbolCount`: `395`
 - `tokenCount`: `192`
-- `wasmBytes`: `4014048`
+- `wasmBytes`: `4017978`
 
 This is close to the current guard, especially `largeStateCount` and
 `wasmBytes`. The next production grammar work should either be very narrow or
@@ -58,21 +58,21 @@ The generated unitary report is the source of truth:
 
 Current usage-scored blockers:
 
-1. `class-shape` (`20.56%`): class, tag, typed member, `declare`, and
+1. `class-shape` (`20.28%`): class, tag, typed member, `declare`, and
    top-level function shapes.
-2. `css-island` (`16.32%`): CSS selectors, style shorthand, and tag-local
+2. `css-island` (`16.42%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-3. `string-or-interpolation` (`14.05%`): string/template/interpolation,
+3. `string-or-interpolation` (`14.08%`): string/template/interpolation,
    triple-string, regex-adjacent, and SQL/template-like recovery.
-4. `call-expression-statement` (`13.65%`): call and parenless-call statement
+4. `call-expression-statement` (`13.68%`): call and parenless-call statement
    recovery.
-5. `postfix-loop-statement` (`13.20%`): same-line postfix loops.
-6. `control-flow-condition` (`10.17%`): control heads and suite recovery.
-7. `assignment-expression-recovery` (`6.68%`): assignment expression recovery.
-8. `lexical-declaration-recovery` (`6.30%`): `let`/`const` declarations and
+5. `postfix-loop-statement` (`13.23%`): same-line postfix loops.
+6. `control-flow-condition` (`10.19%`): control heads and suite recovery.
+7. `assignment-expression-recovery` (`6.51%`): assignment expression recovery.
+8. `lexical-declaration-recovery` (`6.43%`): `let`/`const` declarations and
    initializer variants.
-9. `tag-island` (`6.25%`): tag expression and body recovery.
-10. `object-array-config` (`5.39%`): object, array, and config literal
+9. `tag-island` (`6.39%`): tag expression and body recovery.
+10. `object-array-config` (`5.40%`): object, array, and config literal
     recovery.
 
 `expression-statement-recovery` is now `3.15%` after focused-line

@@ -15,9 +15,9 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `668/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `64.67%` file coverage.
-- `../scrimba-next`: byte coverage is `1575944/4582799`, or `34.39%`.
+- `../scrimba-next`: `669/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `64.76%` file coverage.
+- `../scrimba-next`: byte coverage is `1585472/4582799`, or `34.60%`.
 - `../op`: `165/239` files parse without `ERROR` or `MISSING` nodes, or
   `69.04%` file coverage.
 - `../op`: byte coverage is `312834/648947`, or `48.21%`.
@@ -141,12 +141,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `19850005`
+- `parserBytes`: `19860091`
 - `stateCount`: `10120`
 - `largeStateCount`: `3763`
 - `symbolCount`: `395`
 - `tokenCount`: `192`
-- `wasmBytes`: `4014048`
+- `wasmBytes`: `4017978`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
@@ -187,9 +187,12 @@ Recent deliberate budget spend:
 - `new class Name < Base` expressions, member-call initializers such as
   `let ctx = canvas.getContext '2d'`, methods named `static`, and bounded
   parenless calls inside string interpolation are now parsed. This moved
-  `../scrimba-next` to `668/1033` clean files without reducing `../op`
+  `../scrimba-next` to `669/1033` clean files without reducing `../op`
   coverage. The parenless tail wrapper nodes were later inlined to reclaim
   parser-size headroom without changing practical coverage.
+- Private typed field-like statements such as `#stream\IDEStream` are captured
+  by the compact `type_cast_expression` island. This avoids a costly structured
+  statement rule while preserving parser sync in constructor bodies.
 
 ### Scanner-Backed CSS And Indentation
 
@@ -218,7 +221,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    scanner contexts, or add compact islands with measured coverage impact.
 
 2. Fix class/tag/member declaration shapes.
-   `class-shape` is the top usage-scored blocker at `20.56%`. The grammar now
+   `class-shape` is the top usage-scored blocker at `20.28%`. The grammar now
    covers a narrow OP case for parenthesized function-union field types, empty
    `#` class comments, and `new class` expressions, but still needs computed
    methods, `def static`/`static def` variants, constructor-like methods,
@@ -235,7 +238,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
 
 4. Fix remaining string and interpolation recovery.
    `string-or-interpolation` is now the third usage-scored blocker at
-   `14.05%`. Preserve Imba's string-mode distinction: double/backtick strings
+   `14.08%`. Preserve Imba's string-mode distinction: double/backtick strings
    interpolate `{...}`, while single and triple-single strings do not.
    Prioritize triple strings, SQL/template-like literals, regex-adjacent
    syntax, and large-file cascades where a bad string token destroys the rest
@@ -250,7 +253,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    statement boundaries.
 
 6. Revisit postfix loops with a scanner or same-line island.
-   Postfix loops remain high usage at `13.20%`, but the earlier structured
+   Postfix loops remain high usage at `13.23%`, but the earlier structured
    grammar rule competed with normal assignments and block loops. The next
    attempt should prove it only captures same-line postfix tails.
 

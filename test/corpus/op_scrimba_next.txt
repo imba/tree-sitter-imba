@@ -1534,6 +1534,30 @@ def headers age
                 (string_fragment)))))))))
 
 ================================================================================
+Private typed declarations inside method body
+================================================================================
+
+def constructor params, branch\IDEStream?
+	#actionCode\number
+	#stream\IDEStream
+	params = params
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    name: (identifier)
+    parameters: (formal_parameters
+      (identifier)
+      (typed_parameter))
+    body: (statement_block
+      (type_cast_expression)
+      (type_cast_expression)
+      (assignment_expression
+        left: (identifier)
+        right: (identifier)))))
+
+================================================================================
 Declare field with parenthesized function union type
 ================================================================================
 

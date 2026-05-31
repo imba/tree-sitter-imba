@@ -16,8 +16,8 @@ We are not at 80%+ practical coverage.
 
 Current strict whole-file coverage over the local target repos:
 
-- `../scrimba-next`: `668/1033` clean files, or `64.67%`.
-- `../scrimba-next`: `34.39%` clean bytes.
+- `../scrimba-next`: `669/1033` clean files, or `64.76%`.
+- `../scrimba-next`: `34.60%` clean bytes.
 - `../op`: `165/239` clean files, or `69.04%`.
 - `../op`: `48.21%` clean bytes.
 
@@ -45,20 +45,20 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `class-shape` (`20.56%`): class, tag, and member declaration shapes.
-2. `css-island` (`16.32%`): CSS selectors, style shorthand, and tag-local
+1. `class-shape` (`20.28%`): class, tag, and member declaration shapes.
+2. `css-island` (`16.42%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-3. `string-or-interpolation` (`14.05%`): strings, regex-like syntax, template
+3. `string-or-interpolation` (`14.08%`): strings, regex-like syntax, template
    literals, and interpolation recovery.
-4. `call-expression-statement` (`13.65%`): call and parenless-call statements.
-5. `postfix-loop-statement` (`13.20%`): same-line postfix loops and loop-like
+4. `call-expression-statement` (`13.68%`): call and parenless-call statements.
+5. `postfix-loop-statement` (`13.23%`): same-line postfix loops and loop-like
    bodies.
-6. `control-flow-condition` (`10.17%`): control heads and suite recovery.
-7. `assignment-expression-recovery` (`6.68%`): assignment expression recovery.
-8. `lexical-declaration-recovery` (`6.30%`): `let`/`const` declarations and
+6. `control-flow-condition` (`10.19%`): control heads and suite recovery.
+7. `assignment-expression-recovery` (`6.51%`): assignment expression recovery.
+8. `lexical-declaration-recovery` (`6.43%`): `let`/`const` declarations and
    initializer variants.
-9. `tag-island` (`6.25%`): tag expression and body recovery.
-10. `object-array-config` (`5.39%`): object, array, and config literal
+9. `tag-island` (`6.39%`): tag expression and body recovery.
+10. `object-array-config` (`5.40%`): object, array, and config literal
     recovery.
 
 The earlier `expression-statement-recovery` bucket has been split enough to
