@@ -45,20 +45,20 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `class-shape` (`20.55%`): class, tag, and member declaration shapes.
-2. `string-or-interpolation` (`16.14%`): strings, regex-like syntax, template
+1. `class-shape` (`20.17%`): class, tag, and member declaration shapes.
+2. `string-or-interpolation` (`16.35%`): strings, regex-like syntax, template
    literals, and interpolation recovery.
-3. `css-island` (`15.63%`): CSS selectors, style shorthand, and tag-local
+3. `css-island` (`15.64%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-4. `call-expression-statement` (`13.67%`): call and parenless-call statements.
-5. `postfix-loop-statement` (`13.02%`): same-line postfix loops and loop-like
+4. `call-expression-statement` (`13.55%`): call and parenless-call statements.
+5. `postfix-loop-statement` (`12.93%`): same-line postfix loops and loop-like
    bodies.
-6. `control-flow-condition` (`9.37%`): control heads and suite recovery.
+6. `control-flow-condition` (`9.60%`): control heads and suite recovery.
 7. `assignment-expression-recovery` (`6.71%`): assignment expression recovery.
-8. `tag-island` (`6.22%`): tag expression and body recovery.
+8. `tag-island` (`6.20%`): tag expression and body recovery.
 9. `lexical-declaration-recovery` (`6.07%`): `let`/`const` declarations and
    initializer variants.
-10. `object-array-config` (`5.24%`): object, array, and config literal
+10. `object-array-config` (`5.26%`): object, array, and config literal
     recovery.
 
 The earlier `expression-statement-recovery` bucket has been split enough to

@@ -1517,6 +1517,7 @@ module.exports = grammar
 				$1.identifier,
 				$1._reserved_identifier
 				), $1.property_identifier),
+			alias('static', $1.property_identifier),
 			$1.private_property_identifier,
 			$1.at_property_identifier,
 			$1.string,

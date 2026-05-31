@@ -141,12 +141,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `19842747`
+- `parserBytes`: `19853386`
 - `stateCount`: `10122`
 - `largeStateCount`: `3765`
 - `symbolCount`: `395`
 - `tokenCount`: `192`
-- `wasmBytes`: `4025315`
+- `wasmBytes`: `4027876`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
@@ -216,7 +216,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    scanner contexts, or add compact islands with measured coverage impact.
 
 2. Fix class/tag/member declaration shapes.
-   `class-shape` is the top usage-scored blocker at `20.55%`. The grammar now
+   `class-shape` is the top usage-scored blocker at `20.17%`. The grammar now
    covers a narrow OP case for parenthesized function-union field types, empty
    `#` class comments, and `new class` expressions, but still needs computed
    methods, `def static`/`static def` variants, constructor-like methods,
@@ -225,7 +225,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
 
 3. Fix string and interpolation recovery.
    `string-or-interpolation` is now the second usage-scored blocker at
-   `16.14%`. Preserve Imba's string-mode distinction: double/backtick strings
+   `16.35%`. Preserve Imba's string-mode distinction: double/backtick strings
    interpolate `{...}`, while single and triple-single strings do not.
    Prioritize triple strings, SQL/template-like literals, regex-adjacent
    syntax, and large-file cascades where a bad string token destroys the rest
@@ -248,7 +248,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    statement boundaries.
 
 6. Revisit postfix loops with a scanner or same-line island.
-   Postfix loops remain high usage at `13.02%`, but the earlier structured
+   Postfix loops remain high usage at `12.93%`, but the earlier structured
    grammar rule competed with normal assignments and block loops. The next
    attempt should prove it only captures same-line postfix tails.
 

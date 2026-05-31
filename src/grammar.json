@@ -8822,6 +8822,15 @@
           "value": "property_identifier"
         },
         {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "static"
+          },
+          "named": true,
+          "value": "property_identifier"
+        },
+        {
           "type": "SYMBOL",
           "name": "private_property_identifier"
         },

@@ -1446,6 +1446,43 @@ def pub cond\T,setup\((walker:OPPubResults,item:(InstanceType<T>))=>any),options
           (identifier))))))
 
 ================================================================================
+Method named static with typed parameters
+================================================================================
+
+class Server
+	def static path\string, dir\string, options = {}
+		dir = np.resolve(process.cwd!,dir)
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    name: (class_name
+      (identifier))
+    body: (class_body
+      member: (method_definition
+        name: (property_identifier)
+        parameters: (formal_parameters
+          (typed_parameter)
+          (typed_parameter)
+          (assignment_expression
+            left: (identifier)
+            right: (object)))
+        body: (statement_block
+          (assignment_expression
+            left: (identifier)
+            right: (call_expression
+              function: (member_expression
+                object: (identifier)
+                property: (property_identifier))
+              arguments: (arguments
+                (bang_expression
+                  function: (member_expression
+                    object: (identifier)
+                    property: (property_identifier)))
+                (identifier)))))))))
+
+================================================================================
 Declare field with parenthesized function union type
 ================================================================================
 

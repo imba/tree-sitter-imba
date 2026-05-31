@@ -1690,6 +1690,7 @@ module.exports = grammar(
 				_0.identifier,
 				_0._reserved_identifier
 			),_0.property_identifier),
+			alias('static',_0.property_identifier),
 			_0.private_property_identifier,
 			_0.at_property_identifier,
 			_0.string,

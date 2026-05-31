@@ -40,12 +40,12 @@ experiments produced a wasm near `4.9 MB` and more than `11000` states.
 Current measured size after the latest class-expression and member-call
 initializer recovery pass and wasm rebuild:
 
-- `parserBytes`: `19842747`
+- `parserBytes`: `19853386`
 - `stateCount`: `10122`
 - `largeStateCount`: `3765`
 - `symbolCount`: `395`
 - `tokenCount`: `192`
-- `wasmBytes`: `4025315`
+- `wasmBytes`: `4027876`
 
 This is close to the current guard, especially `largeStateCount` and
 `wasmBytes`. The next production grammar work should either be very narrow or
@@ -58,21 +58,21 @@ The generated unitary report is the source of truth:
 
 Current usage-scored blockers:
 
-1. `class-shape` (`20.55%`): class, tag, typed member, `declare`, and
+1. `class-shape` (`20.17%`): class, tag, typed member, `declare`, and
    top-level function shapes.
-2. `string-or-interpolation` (`16.14%`): string/template/interpolation,
+2. `string-or-interpolation` (`16.35%`): string/template/interpolation,
    triple-string, regex-adjacent, and SQL/template-like recovery.
-3. `css-island` (`15.63%`): CSS selectors, style shorthand, and tag-local
+3. `css-island` (`15.64%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-4. `call-expression-statement` (`13.67%`): call and parenless-call statement
+4. `call-expression-statement` (`13.55%`): call and parenless-call statement
    recovery.
-5. `postfix-loop-statement` (`13.02%`): same-line postfix loops.
-6. `control-flow-condition` (`9.37%`): control heads and suite recovery.
+5. `postfix-loop-statement` (`12.93%`): same-line postfix loops.
+6. `control-flow-condition` (`9.60%`): control heads and suite recovery.
 7. `assignment-expression-recovery` (`6.71%`): assignment expression recovery.
-8. `tag-island` (`6.22%`): tag expression and body recovery.
+8. `tag-island` (`6.20%`): tag expression and body recovery.
 9. `lexical-declaration-recovery` (`6.07%`): `let`/`const` declarations and
    initializer variants.
-10. `object-array-config` (`5.24%`): object, array, and config literal
+10. `object-array-config` (`5.26%`): object, array, and config literal
     recovery.
 
 `expression-statement-recovery` is now `3.15%` after focused-line
