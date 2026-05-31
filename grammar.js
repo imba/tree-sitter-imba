@@ -563,11 +563,11 @@ module.exports = grammar(
 
 		parenless_call_raw_tail: function() { return token.immediate(choice(
 			/[ \t]+["'`][^\n]*/,
-			/[ \t]+[A-Zb-ce-np-z_$0-9-][^@#\n)]*/,
-			/[ \t]+a(?:[^n@#\n)][^@#\n)]*|n(?:[^d@#\n)][^@#\n)]*)|d[A-Za-z0-9_$?-]+[^@#\n)]*)/,
-			/[ \t]+d(?:[^o@#\n)][^@#\n)]*)?/,
-			/[ \t]+do[A-Za-z0-9_$?-]+[^@#\n)]*/,
-			/[ \t]+o(?:[^rf@#\n)][^@#\n)]*|r[A-Za-z0-9_$?-]+[^@#\n)]*|f[A-Za-z0-9_$?-]+[^@#\n)]*)/
+			/[ \t]+[A-Zb-ce-np-z_$0-9-][^@#}\n)]*/,
+			/[ \t]+a(?:[^n@#}\n)][^@#}\n)]*|n(?:[^d@#}\n)][^@#}\n)]*)|d[A-Za-z0-9_$?-]+[^@#}\n)]*)/,
+			/[ \t]+d(?:[^o@#}\n)][^@#}\n)]*)?/,
+			/[ \t]+do[A-Za-z0-9_$?-]+[^@#}\n)]*/,
+			/[ \t]+o(?:[^rf@#}\n)][^@#}\n)]*|r[A-Za-z0-9_$?-]+[^@#}\n)]*|f[A-Za-z0-9_$?-]+[^@#}\n)]*)/
 		)); },
 
 		parenless_call_statement_raw_tail: function() { return token.immediate(choice(
@@ -1846,7 +1846,7 @@ module.exports = grammar(
 
 		string_interpolation: function(_0) { return prec(1,seq(
 			'{',
-			optional(field('expression',choice(_0.interpolation_object,_0.expression_statement))),
+			optional(field('expression',choice(_0.interpolation_object,_0.update_expression,_0.parenless_call_expression,_0.expression_statement))),
 			'}'
 		)); },
 

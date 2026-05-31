@@ -13,8 +13,8 @@ node scripts/check-practical-coverage.js --details --min 0 ../scrimba-next ../op
 
 Current result:
 
-- `../scrimba-next`: `665/1033` clean files, or `64.38%`.
-- `../scrimba-next`: `1525198/4582799` clean bytes, or `33.28%`.
+- `../scrimba-next`: `668/1033` clean files, or `64.67%`.
+- `../scrimba-next`: `1575944/4582799` clean bytes, or `34.39%`.
 - `../op`: `165/239` clean files, or `69.04%`.
 - `../op`: `312834/648947` clean bytes, or `48.21%`.
 
@@ -37,15 +37,15 @@ This budget should be spent on constructs that move real-code coverage. It is
 not enough to justify a compiler-equivalent grammar; previous broad expression
 experiments produced a wasm near `4.9 MB` and more than `11000` states.
 
-Current measured size after the latest class-expression and member-call
-initializer recovery pass and wasm rebuild:
+Current measured size after the latest static-method and interpolation recovery
+pass and wasm rebuild:
 
-- `parserBytes`: `19853386`
-- `stateCount`: `10122`
-- `largeStateCount`: `3765`
+- `parserBytes`: `19881306`
+- `stateCount`: `10130`
+- `largeStateCount`: `3771`
 - `symbolCount`: `395`
 - `tokenCount`: `192`
-- `wasmBytes`: `4027876`
+- `wasmBytes`: `4037073`
 
 This is close to the current guard, especially `largeStateCount` and
 `wasmBytes`. The next production grammar work should either be very narrow or
@@ -58,21 +58,21 @@ The generated unitary report is the source of truth:
 
 Current usage-scored blockers:
 
-1. `class-shape` (`20.17%`): class, tag, typed member, `declare`, and
+1. `class-shape` (`20.56%`): class, tag, typed member, `declare`, and
    top-level function shapes.
-2. `string-or-interpolation` (`16.35%`): string/template/interpolation,
-   triple-string, regex-adjacent, and SQL/template-like recovery.
-3. `css-island` (`15.64%`): CSS selectors, style shorthand, and tag-local
+2. `css-island` (`16.32%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-4. `call-expression-statement` (`13.55%`): call and parenless-call statement
+3. `string-or-interpolation` (`14.05%`): string/template/interpolation,
+   triple-string, regex-adjacent, and SQL/template-like recovery.
+4. `call-expression-statement` (`13.65%`): call and parenless-call statement
    recovery.
-5. `postfix-loop-statement` (`12.93%`): same-line postfix loops.
-6. `control-flow-condition` (`9.60%`): control heads and suite recovery.
-7. `assignment-expression-recovery` (`6.71%`): assignment expression recovery.
-8. `tag-island` (`6.20%`): tag expression and body recovery.
-9. `lexical-declaration-recovery` (`6.07%`): `let`/`const` declarations and
+5. `postfix-loop-statement` (`13.20%`): same-line postfix loops.
+6. `control-flow-condition` (`10.17%`): control heads and suite recovery.
+7. `assignment-expression-recovery` (`6.68%`): assignment expression recovery.
+8. `lexical-declaration-recovery` (`6.30%`): `let`/`const` declarations and
    initializer variants.
-10. `object-array-config` (`5.26%`): object, array, and config literal
+9. `tag-island` (`6.25%`): tag expression and body recovery.
+10. `object-array-config` (`5.39%`): object, array, and config literal
     recovery.
 
 `expression-statement-recovery` is now `3.15%` after focused-line
@@ -92,11 +92,11 @@ Use this order unless new coverage measurements contradict it:
    islands before adding more grammar alternatives.
 2. Split `class-shape` into member declarations, typed declarations, tag
    declarations, top-level function shapes, and class-expression leftovers.
-3. Fix `string-or-interpolation` with explicit Imba string-mode boundaries:
-   double/backtick strings interpolate `{...}`, single and triple-single forms
-   do not.
-4. Continue CSS/tag recovery in small scanner-backed increments. Treat
+3. Continue CSS/tag recovery in small scanner-backed increments. Treat
    tag-head style syntax and indented CSS value lines as one design area.
+4. Fix remaining `string-or-interpolation` with explicit Imba string-mode
+   boundaries: double/backtick strings interpolate `{...}`, single and
+   triple-single forms do not.
 5. Design `call-expression-statement`, `assignment-expression-recovery`, and
    `control-flow-condition` together as bounded statement recovery instead of
    adding a broad expression fallback.

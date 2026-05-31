@@ -503,11 +503,11 @@ module.exports = grammar
 
 		parenless_call_raw_tail: do token.immediate(choice(
 			/[ \t]+["'`][^\n]*/
-			/[ \t]+[A-Zb-ce-np-z_$0-9-][^@#\n)]*/
-			/[ \t]+a(?:[^n@#\n)][^@#\n)]*|n(?:[^d@#\n)][^@#\n)]*)|d[A-Za-z0-9_$?-]+[^@#\n)]*)/
-			/[ \t]+d(?:[^o@#\n)][^@#\n)]*)?/
-			/[ \t]+do[A-Za-z0-9_$?-]+[^@#\n)]*/
-			/[ \t]+o(?:[^rf@#\n)][^@#\n)]*|r[A-Za-z0-9_$?-]+[^@#\n)]*|f[A-Za-z0-9_$?-]+[^@#\n)]*)/
+			/[ \t]+[A-Zb-ce-np-z_$0-9-][^@#}\n)]*/
+			/[ \t]+a(?:[^n@#}\n)][^@#}\n)]*|n(?:[^d@#}\n)][^@#}\n)]*)|d[A-Za-z0-9_$?-]+[^@#}\n)]*)/
+			/[ \t]+d(?:[^o@#}\n)][^@#}\n)]*)?/
+			/[ \t]+do[A-Za-z0-9_$?-]+[^@#}\n)]*/
+			/[ \t]+o(?:[^rf@#}\n)][^@#}\n)]*|r[A-Za-z0-9_$?-]+[^@#}\n)]*|f[A-Za-z0-9_$?-]+[^@#}\n)]*)/
 		))
 
 		parenless_call_statement_raw_tail: do token.immediate(choice(
@@ -1662,7 +1662,7 @@ module.exports = grammar
 
 		string_interpolation: do prec 1, seq
 			'{'
-			optional field('expression', choice($1.interpolation_object, $1.expression_statement))
+			optional field('expression', choice($1.interpolation_object, $1.update_expression, $1.parenless_call_expression, $1.expression_statement))
 			'}'
 
 		interpolation_object: do choice

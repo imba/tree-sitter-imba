@@ -16,8 +16,8 @@ We are not at 80%+ practical coverage.
 
 Current strict whole-file coverage over the local target repos:
 
-- `../scrimba-next`: `665/1033` clean files, or `64.38%`.
-- `../scrimba-next`: `33.28%` clean bytes.
+- `../scrimba-next`: `668/1033` clean files, or `64.67%`.
+- `../scrimba-next`: `34.39%` clean bytes.
 - `../op`: `165/239` clean files, or `69.04%`.
 - `../op`: `48.21%` clean bytes.
 
@@ -45,20 +45,20 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `class-shape` (`20.17%`): class, tag, and member declaration shapes.
-2. `string-or-interpolation` (`16.35%`): strings, regex-like syntax, template
-   literals, and interpolation recovery.
-3. `css-island` (`15.64%`): CSS selectors, style shorthand, and tag-local
+1. `class-shape` (`20.56%`): class, tag, and member declaration shapes.
+2. `css-island` (`16.32%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-4. `call-expression-statement` (`13.55%`): call and parenless-call statements.
-5. `postfix-loop-statement` (`12.93%`): same-line postfix loops and loop-like
+3. `string-or-interpolation` (`14.05%`): strings, regex-like syntax, template
+   literals, and interpolation recovery.
+4. `call-expression-statement` (`13.65%`): call and parenless-call statements.
+5. `postfix-loop-statement` (`13.20%`): same-line postfix loops and loop-like
    bodies.
-6. `control-flow-condition` (`9.60%`): control heads and suite recovery.
-7. `assignment-expression-recovery` (`6.71%`): assignment expression recovery.
-8. `tag-island` (`6.20%`): tag expression and body recovery.
-9. `lexical-declaration-recovery` (`6.07%`): `let`/`const` declarations and
+6. `control-flow-condition` (`10.17%`): control heads and suite recovery.
+7. `assignment-expression-recovery` (`6.68%`): assignment expression recovery.
+8. `lexical-declaration-recovery` (`6.30%`): `let`/`const` declarations and
    initializer variants.
-10. `object-array-config` (`5.26%`): object, array, and config literal
+9. `tag-island` (`6.25%`): tag expression and body recovery.
+10. `object-array-config` (`5.39%`): object, array, and config literal
     recovery.
 
 The earlier `expression-statement-recovery` bucket has been split enough to
@@ -95,9 +95,9 @@ under control.
 Question: Which blocker should drive the next grammar redesign?
 
 Recommended answer: the blocker split is complete enough for design purposes.
-The next grammar work should target `class-shape`, `string-or-interpolation`,
-and `css-island`, but only after reclaiming parser-size headroom or moving the
-ambiguous parts behind scanner-backed islands. `call-expression-statement`,
+The next grammar work should target `class-shape`, `css-island`, and remaining
+`string-or-interpolation`, but only after reclaiming parser-size headroom or
+moving the ambiguous parts behind scanner-backed islands. `call-expression-statement`,
 `assignment-expression-recovery`, and `control-flow-condition` are related
 statement-sync buckets and should be designed together instead of fixed with a
 single broad expression fallback.
@@ -178,17 +178,17 @@ Move the grammar toward a "structural shell plus islands" design:
    to a unitary slice because this bucket overlaps with tags, CSS, and
    object/config recovery.
 
-4. Improve string/interpolation recovery.
-   Keep Imba's distinction between interpolating and non-interpolating strings:
-   double/backtick forms interpolate `{...}`, single/triple-single forms do not.
-   Prioritize triple strings, SQL/template-like literals, regex-adjacent
-   constructs, and string-shaped tag/comment cascades found in large files.
-
-5. Build a CSS/tag recovery layer.
+4. Build a CSS/tag recovery layer.
    Prioritize CSS value lines with functions such as `var(...)`, tag style
    blocks like `[d:hcc g:1ffg]`, dynamic tag heads, text/expression children,
    and nested tag-local CSS. CSS and tags should be designed together because
    many failed slices alternate between tag heads and style islands.
+
+5. Improve remaining string/interpolation recovery.
+   Keep Imba's distinction between interpolating and non-interpolating strings:
+   double/backtick forms interpolate `{...}`, single/triple-single forms do not.
+   Prioritize triple strings, SQL/template-like literals, regex-adjacent
+   constructs, and string-shaped tag/comment cascades found in large files.
 
 6. Design bounded statement-expression recovery.
    `call-expression-statement`, `assignment-expression-recovery`, and

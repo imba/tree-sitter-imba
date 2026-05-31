@@ -4354,6 +4354,14 @@
           {
             "type": "interpolation_object",
             "named": true
+          },
+          {
+            "type": "parenless_call_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
+            "named": true
           }
         ]
       }

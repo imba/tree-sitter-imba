@@ -2053,23 +2053,23 @@
           },
           {
             "type": "PATTERN",
-            "value": "[ \\t]+[A-Zb-ce-np-z_$0-9-][^@#\\n)]*"
+            "value": "[ \\t]+[A-Zb-ce-np-z_$0-9-][^@#}\\n)]*"
           },
           {
             "type": "PATTERN",
-            "value": "[ \\t]+a(?:[^n@#\\n)][^@#\\n)]*|n(?:[^d@#\\n)][^@#\\n)]*)|d[A-Za-z0-9_$?-]+[^@#\\n)]*)"
+            "value": "[ \\t]+a(?:[^n@#}\\n)][^@#}\\n)]*|n(?:[^d@#}\\n)][^@#}\\n)]*)|d[A-Za-z0-9_$?-]+[^@#}\\n)]*)"
           },
           {
             "type": "PATTERN",
-            "value": "[ \\t]+d(?:[^o@#\\n)][^@#\\n)]*)?"
+            "value": "[ \\t]+d(?:[^o@#}\\n)][^@#}\\n)]*)?"
           },
           {
             "type": "PATTERN",
-            "value": "[ \\t]+do[A-Za-z0-9_$?-]+[^@#\\n)]*"
+            "value": "[ \\t]+do[A-Za-z0-9_$?-]+[^@#}\\n)]*"
           },
           {
             "type": "PATTERN",
-            "value": "[ \\t]+o(?:[^rf@#\\n)][^@#\\n)]*|r[A-Za-z0-9_$?-]+[^@#\\n)]*|f[A-Za-z0-9_$?-]+[^@#\\n)]*)"
+            "value": "[ \\t]+o(?:[^rf@#}\\n)][^@#}\\n)]*|r[A-Za-z0-9_$?-]+[^@#}\\n)]*|f[A-Za-z0-9_$?-]+[^@#}\\n)]*)"
           }
         ]
       }
@@ -9454,6 +9454,14 @@
                     {
                       "type": "SYMBOL",
                       "name": "interpolation_object"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "update_expression"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "parenless_call_expression"
                     },
                     {
                       "type": "SYMBOL",

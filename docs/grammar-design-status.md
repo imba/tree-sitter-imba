@@ -15,9 +15,9 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `665/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `64.38%` file coverage.
-- `../scrimba-next`: byte coverage is `1525198/4582799`, or `33.28%`.
+- `../scrimba-next`: `668/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `64.67%` file coverage.
+- `../scrimba-next`: byte coverage is `1575944/4582799`, or `34.39%`.
 - `../op`: `165/239` files parse without `ERROR` or `MISSING` nodes, or
   `69.04%` file coverage.
 - `../op`: byte coverage is `312834/648947`, or `48.21%`.
@@ -141,12 +141,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `19853386`
-- `stateCount`: `10122`
-- `largeStateCount`: `3765`
+- `parserBytes`: `19881306`
+- `stateCount`: `10130`
+- `largeStateCount`: `3771`
 - `symbolCount`: `395`
 - `tokenCount`: `192`
-- `wasmBytes`: `4027876`
+- `wasmBytes`: `4037073`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
@@ -184,10 +184,11 @@ Recent deliberate budget spend:
 - Multiline object separators now allow `, # comment`, and `break`/`continue`
   can carry values. This cost roughly `342` parser states but moved Scrimba
   whole-file coverage by ten files and byte coverage by about `1.76` points.
-- `new class Name < Base` expressions and member-call initializers such as
-  `let ctx = canvas.getContext '2d'` are now parsed. This moved
-  `../scrimba-next` to `665/1033` clean files without reducing `../op`
-  coverage, but it leaves little parser-size headroom.
+- `new class Name < Base` expressions, member-call initializers such as
+  `let ctx = canvas.getContext '2d'`, methods named `static`, and bounded
+  parenless calls inside string interpolation are now parsed. This moved
+  `../scrimba-next` to `668/1033` clean files without reducing `../op`
+  coverage, but it leaves very little parser-size headroom.
 
 ### Scanner-Backed CSS And Indentation
 
@@ -216,28 +217,28 @@ file, get reduced into a corpus test, then be implemented narrowly.
    scanner contexts, or add compact islands with measured coverage impact.
 
 2. Fix class/tag/member declaration shapes.
-   `class-shape` is the top usage-scored blocker at `20.17%`. The grammar now
+   `class-shape` is the top usage-scored blocker at `20.56%`. The grammar now
    covers a narrow OP case for parenthesized function-union field types, empty
    `#` class comments, and `new class` expressions, but still needs computed
    methods, `def static`/`static def` variants, constructor-like methods,
    top-level method-like functions with defaults, and remaining typed/decorated
    member forms.
 
-3. Fix string and interpolation recovery.
-   `string-or-interpolation` is now the second usage-scored blocker at
-   `16.35%`. Preserve Imba's string-mode distinction: double/backtick strings
-   interpolate `{...}`, while single and triple-single strings do not.
-   Prioritize triple strings, SQL/template-like literals, regex-adjacent
-   syntax, and large-file cascades where a bad string token destroys the rest
-   of the file.
-
-4. Build the CSS/tag recovery layer.
+3. Build the CSS/tag recovery layer.
    `css-island` and `tag-island` together cover high-frequency UI syntax in
    Scrimba and OP. Dynamic tag modifiers, the common `<> for ...` fragment
    form, `new <tag ...>` expressions, dynamic tag heads, tag-head comments, and
    inline fragment expression bodies are covered with compact rules. Remaining
    work includes tag body recovery, additional attribute/value forms, nested
    tag-local CSS, and CSS value lines with functions or interpolation.
+
+4. Fix remaining string and interpolation recovery.
+   `string-or-interpolation` is now the third usage-scored blocker at
+   `14.05%`. Preserve Imba's string-mode distinction: double/backtick strings
+   interpolate `{...}`, while single and triple-single strings do not.
+   Prioritize triple strings, SQL/template-like literals, regex-adjacent
+   syntax, and large-file cascades where a bad string token destroys the rest
+   of the file.
 
 5. Design bounded statement-expression recovery.
    `call-expression-statement`, `assignment-expression-recovery`, and
@@ -248,7 +249,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    statement boundaries.
 
 6. Revisit postfix loops with a scanner or same-line island.
-   Postfix loops remain high usage at `12.93%`, but the earlier structured
+   Postfix loops remain high usage at `13.20%`, but the earlier structured
    grammar rule competed with normal assignments and block loops. The next
    attempt should prove it only captures same-line postfix tails.
 

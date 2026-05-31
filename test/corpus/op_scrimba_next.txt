@@ -1483,6 +1483,64 @@ class Server
                 (identifier)))))))))
 
 ================================================================================
+String interpolation parenless calls and updates
+================================================================================
+
+def headers age
+	headers['cache-control'] ||= `private, max-age={Math.floor age / 1000}`
+	self.namespace = "sp{counter++}"
+	let res = await sql`select * from {sql tbl} where id = {v1id} limit 1`
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    name: (identifier)
+    parameters: (formal_parameters
+      (identifier))
+    body: (statement_block
+      (augmented_assignment_expression
+        left: (subscript_expression
+          object: (identifier)
+          index: (string
+            (string_fragment)))
+        right: (template_string
+          (string_fragment)
+          (string_interpolation
+            expression: (parenless_call_expression
+              function: (member_expression
+                object: (identifier)
+                property: (property_identifier))
+              arguments: (parenless_call_tail
+                (parenless_call_raw_tail))))))
+      (assignment_expression
+        left: (member_expression
+          object: (identifier)
+          property: (property_identifier))
+        right: (string
+          (string_fragment)
+          (string_interpolation
+            expression: (update_expression
+              argument: (identifier)))))
+      (lexical_declaration
+        (variable_declarator
+          name: (identifier)
+          value: (unary_expression
+            argument: (call_expression
+              function: (identifier)
+              arguments: (template_string
+                (string_fragment)
+                (string_interpolation
+                  expression: (parenless_call_expression
+                    function: (identifier)
+                    arguments: (parenless_call_tail
+                      (parenless_call_raw_tail))))
+                (string_fragment)
+                (string_interpolation
+                  expression: (identifier))
+                (string_fragment)))))))))
+
+================================================================================
 Declare field with parenthesized function union type
 ================================================================================
 
