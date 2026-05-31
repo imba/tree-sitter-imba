@@ -46,12 +46,12 @@ private-typed-field, `instanceof`, `tag ... > Base`, optional-marker type,
 CSS header-unit, and tag style-function recovery pass, parenless-tail wrapper
 inlining, and wasm rebuild:
 
-- `parserBytes`: `20038449`
+- `parserBytes`: `20037504`
 - `stateCount`: `10125`
 - `largeStateCount`: `3776`
 - `symbolCount`: `395`
 - `tokenCount`: `194`
-- `wasmBytes`: `4067686`
+- `wasmBytes`: `4067371`
 
 This is close to the current guard, especially `parserBytes` and
 `largeStateCount`. The next production grammar work should either be very

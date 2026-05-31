@@ -701,7 +701,6 @@ module.exports = grammar
 			repeat choice
 				$1.tag_style_property
 				$1.tag_style_modifier
-				$1.tag_style_function
 				$1.tag_interpolation
 				$1.tag_call
 				$1.tag_string

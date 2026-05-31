@@ -43,12 +43,12 @@ node scripts/check-parser-metrics.js
 
 Current local metrics after the Scrimba/OP highlighting work:
 
-- `parserBytes`: `20038449`
+- `parserBytes`: `20037504`
 - `stateCount`: `10125`
 - `largeStateCount`: `3776`
 - `symbolCount`: `395`
 - `tokenCount`: `194`
-- `wasmBytes`: `4067686`
+- `wasmBytes`: `4067371`
 
 The parser metrics guard allows 40% headroom over the pre-headroom baseline
 from the design pause, plus a `64 KiB` wasm-artifact slack. The previous broad

@@ -3295,10 +3295,6 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "tag_style_function"
-              },
-              {
-                "type": "SYMBOL",
                 "name": "tag_interpolation"
               },
               {

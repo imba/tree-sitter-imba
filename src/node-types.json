@@ -4938,10 +4938,6 @@
           "named": true
         },
         {
-          "type": "tag_style_function",
-          "named": true
-        },
-        {
           "type": "tag_style_modifier",
           "named": true
         },

@@ -140,12 +140,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `20038449`
+- `parserBytes`: `20037504`
 - `stateCount`: `10125`
 - `largeStateCount`: `3776`
 - `symbolCount`: `395`
 - `tokenCount`: `194`
-- `wasmBytes`: `4067686`
+- `wasmBytes`: `4067371`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so

@@ -792,7 +792,6 @@ module.exports = grammar(
 			repeat(choice(
 				_0.tag_style_property,
 				_0.tag_style_modifier,
-				_0.tag_style_function,
 				_0.tag_interpolation,
 				_0.tag_call,
 				_0.tag_string,
