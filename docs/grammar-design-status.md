@@ -205,6 +205,11 @@ Recent broad-rule experiments were intentionally backed out:
   decorators remain a high-value blocker, but need a design that reuses or
   replaces existing class/decorator ambiguity rather than adding another
   program-level alternative.
+- Allowing full `parenless_call_statement` nodes as inline `do(...)` bodies
+  parsed callback bodies such as `do(entry) console.log ...`, but exploded the
+  grammar (`parserBytes` `22980057`, `stateCount` `11125`,
+  `largeStateCount` `4439`). Inline callback recovery must be a narrow token
+  island, not another route to statement parsing inside expressions.
 - Grouping word-like binary operators into one lexical token reduced token
   count but increased generated parser states substantially, so the explicit
   operator literals are kept.
