@@ -222,6 +222,12 @@ Recent broad-rule experiments were intentionally backed out:
 - Grouping word-like binary operators into one lexical token reduced token
   count but increased generated parser states substantially, so the explicit
   operator literals are kept.
+- A structural `new_tag_expression` with optional tag/CSS body parsed
+  `new <div>` bodies and same-line child tags, but exceeded the guard
+  (`parserBytes` `21581635`, `stateCount` `10658`, `largeStateCount` `4065`).
+  `new <tag>` bodies remain important for CSS/tag recovery, but they need a
+  scanner-bounded or compact island design rather than a normal expression
+  body rule.
 
 Those constructs remain important blockers, but they need narrower designs.
 
@@ -337,7 +343,9 @@ file, get reduced into a corpus test, then be implemented narrowly.
    form, `new <tag ...>` expressions, dynamic tag heads, tag-head comments, and
    inline fragment expression bodies are covered with compact rules. Remaining
    work includes tag body recovery, additional attribute/value forms, nested
-   tag-local CSS, and CSS value lines with functions or interpolation.
+   tag-local CSS, CSS value lines with functions or interpolation, and
+   `new <tag>` bodies via a bounded island rather than a structural expression
+   body.
 
 4. Fix remaining string and interpolation recovery.
    `string-or-interpolation` is now the fourth usage-scored blocker at

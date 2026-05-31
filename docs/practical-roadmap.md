@@ -211,9 +211,11 @@ Move the grammar toward a "structural shell plus islands" design:
    `[w:{Math.max(...)}px]`, and final CSS blocks without trailing newlines are
    covered. Continue with CSS value lines with functions such as `var(...)`,
    tag style blocks like `[d:hcc g:1ffg]`, dynamic tag heads,
-   text/expression children, and nested tag-local CSS. CSS and tags should be
-   designed together because many failed slices alternate
-   between tag heads and style islands.
+   text/expression children, nested tag-local CSS, and `new <tag>` bodies. CSS
+   and tags should be designed together because many failed slices alternate
+   between tag heads and style islands. A structural `new <tag>` body rule was
+   measured over budget (`parserBytes` `21581635`, `largeStateCount` `4065`),
+   so the next attempt should be scanner-bounded or token-island based.
 
 5. Improve remaining string/interpolation recovery.
    Keep Imba's distinction between interpolating and non-interpolating strings:
