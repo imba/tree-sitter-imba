@@ -2861,8 +2861,17 @@
           "type": "FIELD",
           "name": "condition",
           "content": {
-            "type": "SYMBOL",
-            "name": "expression_statement"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "update_condition_expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression_statement"
+              }
+            ]
           }
         },
         {
@@ -2890,6 +2899,13 @@
           }
         }
       ]
+    },
+    "update_condition_expression": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "[$#@A-Za-z_][A-Za-z0-9_$?.-]*(?:\\+\\+|--)[ \\t]*(?:===|!==|==|!=|<=|>=|<|>)[ \\t]*[^#\\n]+"
+      }
     },
     "try_statement": {
       "type": "SEQ",

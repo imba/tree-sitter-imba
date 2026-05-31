@@ -16,10 +16,10 @@ We are not at 80%+ practical coverage.
 
 Current strict whole-file coverage over the local target repos:
 
-- `../scrimba-next`: `691/1033` clean files, or `66.89%`.
-- `../scrimba-next`: `37.68%` clean bytes.
-- `../op`: `170/239` clean files, or `71.13%`.
-- `../op`: `49.08%` clean bytes.
+- `../scrimba-next`: `700/1033` clean files, or `67.76%`.
+- `../scrimba-next`: `38.33%` clean bytes.
+- `../op`: `171/239` clean files, or `71.55%`.
+- `../op`: `49.77%` clean bytes.
 
 The tests are in a good baseline posture:
 
@@ -47,24 +47,24 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `class-shape` (`20.29%`): class, tag, and member declaration shapes.
-2. `css-island` (`15.05%`): CSS selectors, style shorthand, and tag-local
+1. `class-shape` (`19.73%`): class, tag, and member declaration shapes.
+2. `css-island` (`15.37%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-3. `call-expression-statement` (`14.55%`): call and parenless-call statements.
-4. `string-or-interpolation` (`14.12%`): strings, regex-like syntax, template
+3. `call-expression-statement` (`14.78%`): call and parenless-call statements.
+4. `string-or-interpolation` (`14.06%`): strings, regex-like syntax, template
    literals, and interpolation recovery.
-5. `postfix-loop-statement` (`13.64%`): same-line postfix loops and loop-like
+5. `postfix-loop-statement` (`13.50%`): same-line postfix loops and loop-like
    bodies.
-6. `control-flow-condition` (`9.87%`): control heads and suite recovery.
-7. `assignment-expression-recovery` (`6.61%`): assignment expression recovery.
-8. `lexical-declaration-recovery` (`6.28%`): `let`/`const` declarations and
+6. `control-flow-condition` (`9.21%`): control heads and suite recovery.
+7. `assignment-expression-recovery` (`6.76%`): assignment expression recovery.
+8. `lexical-declaration-recovery` (`6.31%`): `let`/`const` declarations and
    initializer variants.
-9. `tag-island` (`6.15%`): tag expression and body recovery.
-10. `object-array-config` (`5.31%`): object, array, and config literal
+9. `tag-island` (`6.06%`): tag expression and body recovery.
+10. `object-array-config` (`5.42%`): object, array, and config literal
     recovery.
 
 The earlier `expression-statement-recovery` bucket has been split enough to
-fall to `3.74%`. It is now instrumentation and sync-loss debt, not the primary
+fall to `3.82%`. It is now instrumentation and sync-loss debt, not the primary
 design driver. The first design task is to avoid reintroducing broad expression
 ambiguity while fixing the concrete buckets now exposed.
 
@@ -184,9 +184,11 @@ Move the grammar toward a "structural shell plus islands" design:
    newline. It moves practical coverage forward while staying within the
    metric guard. The latest kept guarded-tag-return change parses
    `return unless data` followed by a tag line and tokenizes dynamic modifier
-   suffixes such as `.fx-{effect}`. It keeps strict Scrimba coverage flat,
-   moves OP coverage to `170/239`, and leaves `83,191` parser-C bytes with
-   `largeStateCount` at `3766/3780`.
+   suffixes such as `.fx-{effect}`. A later compact update-condition token
+   covers `while current++ < limit` without making update expressions normal
+   binary terms. The current parser reaches `700/1033` Scrimba files and
+   `171/239` OP files, leaving `44,009` parser-C bytes with `largeStateCount`
+   at `3766/3780`.
 
 3. Expand class-shape support.
    Computed static methods with `instanceof`, `tag ... > Base` declarations,
@@ -227,11 +229,12 @@ Move the grammar toward a "structural shell plus islands" design:
    continuations over general expression fallbacks.
 
 7. Revisit postfix loops with a bounded design.
-   The previous structured rule was too expensive. A `while`-only
+   The previous structured rule was too expensive. A structured `while`-only
    update-condition experiment for `while current++ < limit` was also too
-   expensive, so update-expression conditions and postfix loops should use a
-   same-line raw tail or scanner-token approach. The next attempt must prove
-   that normal block `for` loops are not stolen.
+   expensive, but the kept compact token island proves this class of issue can
+   be handled cheaply when the boundary is exact. Postfix loops should use the
+   same style: same-line raw tail or scanner-token approach, with proof that
+   normal block `for` loops are not stolen.
 
 8. Stabilize object/config islands.
    Cover implicit config objects, comments in object entries, spread-heavy

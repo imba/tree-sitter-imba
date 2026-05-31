@@ -5415,6 +5415,10 @@
           {
             "type": "expression_statement",
             "named": true
+          },
+          {
+            "type": "update_condition_expression",
+            "named": true
           }
         ]
       },
@@ -6105,6 +6109,10 @@
   {
     "type": "until",
     "named": false
+  },
+  {
+    "type": "update_condition_expression",
+    "named": true
   },
   {
     "type": "var",

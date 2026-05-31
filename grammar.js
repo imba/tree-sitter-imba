@@ -688,10 +688,12 @@ module.exports = grammar(
 
 		while_statement: function(_0) { return seq(
 			'while',
-			field('condition',_0.expression_statement),
+			field('condition',choice(_0.update_condition_expression,_0.expression_statement)),
 			optional(field('trailing_comment',_0.comment)),
 			field('body',_0._suite)
 		); },
+
+		update_condition_expression: function() { return token(/[$#@A-Za-z_][A-Za-z0-9_$?.-]*(?:\+\+|--)[ \t]*(?:===|!==|==|!=|<=|>=|<|>)[ \t]*[^#\n]+/); },
 
 		try_statement: function(_0) { return seq(
 			'try',

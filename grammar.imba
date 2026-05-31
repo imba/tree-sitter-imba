@@ -611,9 +611,11 @@ module.exports = grammar
 
 		while_statement: do seq
 			'while'
-			field('condition', $1.expression_statement)
+			field('condition', choice($1.update_condition_expression, $1.expression_statement))
 			optional field('trailing_comment', $1.comment)
 			field('body', $1._suite)
+
+		update_condition_expression: do token(/[$#@A-Za-z_][A-Za-z0-9_$?.-]*(?:\+\+|--)[ \t]*(?:===|!==|==|!=|<=|>=|<|>)[ \t]*[^#\n]+/)
 
 		try_statement: do seq
 			'try'

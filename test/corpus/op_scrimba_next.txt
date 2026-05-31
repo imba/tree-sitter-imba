@@ -207,7 +207,7 @@ extend tag element
               (identifier)
               (property_identifier))
             (arguments
-                (identifier))))))))
+              (identifier))))))))
 
 ================================================================================
 tag declaration with greater-than heritage
@@ -1816,3 +1816,19 @@ def @ref<T extends ƒc = typeof OPObject>\OPRefField<OPInstanceType<T>> type\T?
             left: (identifier)
             operator: (binary_operator)
             right: (identifier)))))))
+
+================================================================================
+While update condition
+================================================================================
+
+while current++ < colsCount
+	insertCol!
+
+--------------------------------------------------------------------------------
+
+(program
+  (while_statement
+    (update_condition_expression)
+    (block
+      (bang_expression
+        (identifier)))))

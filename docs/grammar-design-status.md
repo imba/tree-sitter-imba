@@ -15,12 +15,12 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `691/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `66.89%` file coverage.
-- `../scrimba-next`: byte coverage is `1726710/4582799`, or `37.68%`.
-- `../op`: `170/239` files parse without `ERROR` or `MISSING` nodes, or
-  `71.13%` file coverage.
-- `../op`: byte coverage is `318506/648947`, or `49.08%`.
+- `../scrimba-next`: `700/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `67.76%` file coverage.
+- `../scrimba-next`: byte coverage is `1756583/4582799`, or `38.33%`.
+- `../op`: `171/239` files parse without `ERROR` or `MISSING` nodes, or
+  `71.55%` file coverage.
+- `../op`: byte coverage is `323005/648947`, or `49.77%`.
 
 This means the grammar is useful for focused highlighting and many smaller
 files, but it is not yet at 80% practical syntax coverage by a strict
@@ -145,11 +145,11 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `19963618`
-- `stateCount`: `10114`
+- `parserBytes`: `20002800`
+- `stateCount`: `10116`
 - `largeStateCount`: `3766`
-- `symbolCount`: `395`
-- `tokenCount`: `195`
+- `symbolCount`: `396`
+- `tokenCount`: `196`
 - `wasmBytes`: `4067009`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
@@ -180,10 +180,10 @@ Recent broad-rule experiments were intentionally backed out:
 - Adding update expressions as general binary terms parsed `current++ < limit`,
   but pushed parser bytes and `largeStateCount` over budget. This still needs a
   scanner-backed or same-line island design.
-- A narrower `while`-only update-condition rule for `while current++ < limit`
-  was also too expensive, pushing parser bytes above `20.27 MB` and
-  `largeStateCount` to `3817`. Update-expression conditions should not be
-  modeled by composing normal expression rules in the grammar.
+- A narrower structured `while`-only update-condition rule for
+  `while current++ < limit` was also too expensive, pushing parser bytes above
+  `20.27 MB` and `largeStateCount` to `3817`. Update-expression conditions
+  should not be modeled by composing normal expression rules in the grammar.
 - Adding decorators directly to all class declarations parsed
   `@action(...) global class`, but exceeded the current guard
   (`parserBytes` `20097470`, `largeStateCount` `3792`). Decorated class
@@ -290,6 +290,11 @@ Recent deliberate budget spend:
   tag structure and whole-file sync, but does not expose a nested interpolation
   node for that suffix yet. The change keeps Scrimba coverage at `691/1033`
   and moves OP coverage to `170/239`.
+- A compact `update_condition_expression` token handles same-line update
+  comparisons in `while` heads, such as `while current++ < colsCount`. This is
+  deliberately lossy but cheap compared with the rejected structured condition:
+  parser C size rises to `20002800`, `largeStateCount` stays at `3766/3780`,
+  Scrimba coverage moves to `700/1033`, and OP coverage moves to `171/239`.
 
 ### Scanner-Backed CSS And Indentation
 
@@ -318,7 +323,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    scanner contexts, or add compact islands with measured coverage impact.
 
 2. Fix class/tag/member declaration shapes.
-   `class-shape` is the top usage-scored blocker at `20.29%`. The grammar now
+   `class-shape` is the top usage-scored blocker at `19.73%`. The grammar now
    covers a narrow OP case for parenthesized function-union field types, empty
    `#` class comments, `new class` expressions, computed static
    `Symbol.hasInstance` methods, `tag ... > Base` heritage, and at-property
@@ -336,7 +341,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
 
 4. Fix remaining string and interpolation recovery.
    `string-or-interpolation` is now the fourth usage-scored blocker at
-   `14.12%`. Preserve Imba's string-mode distinction: double/backtick strings
+   `14.06%`. Preserve Imba's string-mode distinction: double/backtick strings
    interpolate `{...}`, while single and triple-single strings do not.
    Prioritize triple strings, SQL/template-like literals, regex-adjacent
    syntax, and large-file cascades where a bad string token destroys the rest
@@ -351,7 +356,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    statement boundaries.
 
 6. Revisit postfix loops with a scanner or same-line island.
-   Postfix loops remain high usage at `13.64%`, but the earlier structured
+   Postfix loops remain high usage at `13.50%`, but the earlier structured
    grammar rule competed with normal assignments and block loops. The next
    attempt should prove it only captures same-line postfix tails.
 
@@ -370,7 +375,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    that broad grammar alternatives reduce practical coverage.
 
 9. Keep classifying residual sync-loss buckets.
-   `expression-statement-recovery` is down to `3.74%` and `other` is `0.57%`.
+   `expression-statement-recovery` is down to `3.82%` and `other` is `0.59%`.
    They should remain instrumentation targets unless a repeated concrete
    construct emerges.
 
