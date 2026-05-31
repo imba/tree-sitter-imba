@@ -932,7 +932,7 @@ module.exports = grammar
 			$1.shorthand_function
 			$1.parenthesized_expression
 			$1._identifier
-			alias($1._reserved_identifier, $1.identifier)
+			prec(-1, alias($1._reserved_identifier, $1.identifier))
 			$1.private_property_identifier
 			$1.at_property_identifier
 			$1.placeholder

@@ -114,6 +114,7 @@ typedef struct {
   uint16_t indent_length_stack_size;
   uint16_t pending_dedents;
   bool after_css_number;
+  bool emitted_css_eof_newline;
 } Scanner;
 
 #ifdef __GNUC__
@@ -127,13 +128,15 @@ static void scanner_deserialize(Scanner *scanner, const char *buffer, unsigned l
   scanner->indent_length_stack[0] = 0;
   scanner->pending_dedents = 0;
   scanner->after_css_number = false;
+  scanner->emitted_css_eof_newline = false;
 
   if (!buffer || length == 0) return;
 
   scanner->pending_dedents = (uint8_t)buffer[0];
   if (length > 1) scanner->after_css_number = buffer[1] != 0;
+  if (length > 2) scanner->emitted_css_eof_newline = buffer[2] != 0;
 
-  for (unsigned i = 2; i < length && scanner->indent_length_stack_size < TREE_SITTER_SERIALIZATION_BUFFER_SIZE; i++) {
+  for (unsigned i = 3; i < length && scanner->indent_length_stack_size < TREE_SITTER_SERIALIZATION_BUFFER_SIZE; i++) {
     scanner->indent_length_stack[scanner->indent_length_stack_size++] = (uint8_t)buffer[i];
   }
 }
@@ -142,6 +145,7 @@ static unsigned scanner_serialize(Scanner *scanner, char *buffer) {
   unsigned size = 0;
   buffer[size++] = (char)scanner->pending_dedents;
   buffer[size++] = scanner->after_css_number ? 1 : 0;
+  buffer[size++] = scanner->emitted_css_eof_newline ? 1 : 0;
 
   for (uint16_t i = 1; i < scanner->indent_length_stack_size && size < TREE_SITTER_SERIALIZATION_BUFFER_SIZE; i++) {
     buffer[size++] = (char)scanner->indent_length_stack[i];
@@ -387,6 +391,14 @@ static bool scanner_scan(Scanner *scanner, TSLexer *lexer, const bool *valid_sym
 
   if (lexer->eof(lexer)) {
     if (scanner->indent_length_stack_size > 1) {
+      // CSS rules require a line terminator before an EOF dedent.
+      if (!scanner->emitted_css_eof_newline && valid_symbols[NEWLINE] && has_css_token(valid_symbols)) {
+        scanner->emitted_css_eof_newline = true;
+        scanner->after_css_number = false;
+        lexer->result_symbol = NEWLINE;
+        return true;
+      }
+
       scanner->indent_length_stack_size--;
       scanner->after_css_number = false;
       return emit_dedent(scanner, lexer, valid_symbols);
@@ -400,6 +412,8 @@ static bool scanner_scan(Scanner *scanner, TSLexer *lexer, const bool *valid_sym
 
     return false;
   }
+
+  scanner->emitted_css_eof_newline = false;
 
   bool skipped_space = false;
   while (lexer->lookahead == ' ') {

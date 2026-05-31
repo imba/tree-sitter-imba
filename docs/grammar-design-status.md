@@ -15,12 +15,12 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `685/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `66.31%` file coverage.
-- `../scrimba-next`: byte coverage is `1707221/4582799`, or `37.25%`.
-- `../op`: `168/239` files parse without `ERROR` or `MISSING` nodes, or
-  `70.29%` file coverage.
-- `../op`: byte coverage is `314559/648947`, or `48.47%`.
+- `../scrimba-next`: `691/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `66.89%` file coverage.
+- `../scrimba-next`: byte coverage is `1726710/4582799`, or `37.68%`.
+- `../op`: `169/239` files parse without `ERROR` or `MISSING` nodes, or
+  `70.71%` file coverage.
+- `../op`: byte coverage is `316405/648947`, or `48.76%`.
 
 This means the grammar is useful for focused highlighting and many smaller
 files, but it is not yet at 80% practical syntax coverage by a strict
@@ -275,6 +275,14 @@ Recent deliberate budget spend:
   `app/models/cached-resource.imba`, `op/src/fields/ref.imba`,
   `op/src/fields/refs.imba`, and `op/src/core/tuple.imba`, moving Scrimba
   coverage to `685/1033` while OP remains at `168/239`.
+- Reserved-word primary expressions now carry negative parse precedence, so
+  `global css ...` prefers the CSS statement path over a bare `global`
+  expression while `global.OPFieldRegistry` still parses as a member
+  expression. The scanner also emits one synthetic EOF newline only in CSS
+  token states before EOF dedent, covering final CSS blocks in files without a
+  trailing newline. This clears `op/src/ui/editable/theme.imba` and several
+  smaller CSS-ending files, moving Scrimba coverage to `691/1033` and OP
+  coverage to `169/239`.
 
 ### Scanner-Backed CSS And Indentation
 
@@ -303,7 +311,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    scanner contexts, or add compact islands with measured coverage impact.
 
 2. Fix class/tag/member declaration shapes.
-   `class-shape` is the top usage-scored blocker at `21.96%`. The grammar now
+   `class-shape` is the top usage-scored blocker at `20.34%`. The grammar now
    covers a narrow OP case for parenthesized function-union field types, empty
    `#` class comments, `new class` expressions, computed static
    `Symbol.hasInstance` methods, `tag ... > Base` heritage, and at-property
@@ -320,8 +328,8 @@ file, get reduced into a corpus test, then be implemented narrowly.
    tag-local CSS, and CSS value lines with functions or interpolation.
 
 4. Fix remaining string and interpolation recovery.
-   `string-or-interpolation` is now the fourth usage-scored blocker at
-   `13.88%`. Preserve Imba's string-mode distinction: double/backtick strings
+   `string-or-interpolation` is now the third usage-scored blocker at
+   `14.41%`. Preserve Imba's string-mode distinction: double/backtick strings
    interpolate `{...}`, while single and triple-single strings do not.
    Prioritize triple strings, SQL/template-like literals, regex-adjacent
    syntax, and large-file cascades where a bad string token destroys the rest
@@ -336,7 +344,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    statement boundaries.
 
 6. Revisit postfix loops with a scanner or same-line island.
-   Postfix loops remain high usage at `13.48%`, but the earlier structured
+   Postfix loops remain high usage at `13.59%`, but the earlier structured
    grammar rule competed with normal assignments and block loops. The next
    attempt should prove it only captures same-line postfix tails.
 
@@ -355,7 +363,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    that broad grammar alternatives reduce practical coverage.
 
 9. Keep classifying residual sync-loss buckets.
-   `expression-statement-recovery` is down to `3.63%` and `other` is `0.56%`.
+   `expression-statement-recovery` is down to `3.73%` and `other` is `0.56%`.
    They should remain instrumentation targets unless a repeated concrete
    construct emerges.
 

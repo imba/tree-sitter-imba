@@ -1044,7 +1044,7 @@ module.exports = grammar(
 			_0.shorthand_function,
 			_0.parenthesized_expression,
 			_0._identifier,
-			alias(_0._reserved_identifier,_0.identifier),
+			prec(-1,alias(_0._reserved_identifier,_0.identifier)),
 			_0.private_property_identifier,
 			_0.at_property_identifier,
 			_0.placeholder,
