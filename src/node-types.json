@@ -4943,6 +4943,16 @@
           }
         ]
       },
+      "unit": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "tag_unit",
+            "named": true
+          }
+        ]
+      },
       "value": {
         "multiple": false,
         "required": true,

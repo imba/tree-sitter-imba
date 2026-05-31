@@ -13,10 +13,10 @@ node scripts/check-practical-coverage.js --details --min 0 ../scrimba-next ../op
 
 Current result:
 
-- `../scrimba-next`: `675/1033` clean files, or `65.34%`.
-- `../scrimba-next`: `1622137/4582799` clean bytes, or `35.40%`.
-- `../op`: `167/239` clean files, or `69.87%`.
-- `../op`: `314202/648947` clean bytes, or `48.42%`.
+- `../scrimba-next`: `679/1033` clean files, or `65.73%`.
+- `../scrimba-next`: `1675290/4582799` clean bytes, or `36.56%`.
+- `../op`: `168/239` clean files, or `70.29%`.
+- `../op`: `314559/648947` clean bytes, or `48.47%`.
 
 This is not 80%+ yet. The low byte coverage means the remaining failures are
 concentrated in large, important files, not only small edge cases.
@@ -43,16 +43,16 @@ experiments produced a wasm near `4.9 MB` and more than `11000` states.
 
 Current measured size after the latest static-method, interpolation,
 private-typed-field, `instanceof`, `tag ... > Base`, optional-marker type,
-CSS header-unit, tag style-function recovery, CSS group compaction,
-at-property class-name support, parenless-tail wrapper inlining, narrowing
-expression-level parenless raw tails, and wasm rebuild:
+CSS header-unit, tag style-function recovery, tag interpolation-unit recovery,
+CSS group compaction, at-property class-name support, parenless-tail wrapper
+inlining, narrowing expression-level parenless raw tails, and wasm rebuild:
 
-- `parserBytes`: `20028341`
-- `stateCount`: `10113`
+- `parserBytes`: `20032173`
+- `stateCount`: `10119`
 - `largeStateCount`: `3776`
 - `symbolCount`: `395`
 - `tokenCount`: `195`
-- `wasmBytes`: `4066561`
+- `wasmBytes`: `4067009`
 
 This is close to the current guard, especially `parserBytes` and
 `largeStateCount`. The next production grammar work should either be very
@@ -65,26 +65,26 @@ The generated unitary report is the source of truth:
 
 Current usage-scored blockers:
 
-1. `class-shape` (`22.02%`): class, tag, typed member, `declare`, and
+1. `class-shape` (`21.93%`): class, tag, typed member, `declare`, and
    top-level function shapes.
-2. `css-island` (`15.64%`): CSS selectors, style shorthand, and tag-local
+2. `css-island` (`15.22%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-3. `call-expression-statement` (`13.97%`): call and parenless-call statement
+3. `call-expression-statement` (`14.14%`): call and parenless-call statement
    recovery.
-4. `string-or-interpolation` (`13.88%`): string/template/interpolation,
+4. `string-or-interpolation` (`13.92%`): string/template/interpolation,
    triple-string, regex-adjacent, and SQL/template-like recovery.
-5. `postfix-loop-statement` (`13.49%`): same-line postfix loops.
-6. `control-flow-condition` (`9.61%`): control heads and suite recovery.
-7. `assignment-expression-recovery` (`6.35%`): assignment expression recovery.
-8. `tag-island` (`6.05%`): tag expression and body recovery.
-9. `lexical-declaration-recovery` (`5.83%`): `let`/`const` declarations and
+5. `postfix-loop-statement` (`13.27%`): same-line postfix loops.
+6. `control-flow-condition` (`9.60%`): control heads and suite recovery.
+7. `assignment-expression-recovery` (`6.43%`): assignment expression recovery.
+8. `tag-island` (`6.13%`): tag expression and body recovery.
+9. `lexical-declaration-recovery` (`5.90%`): `let`/`const` declarations and
    initializer variants.
-10. `object-array-config` (`5.31%`): object, array, and config literal
+10. `object-array-config` (`5.18%`): object, array, and config literal
     recovery.
 
-`expression-statement-recovery` is now `3.59%` after focused-line
+`expression-statement-recovery` is now `3.63%` after focused-line
 classification split most of its real cases into concrete buckets. `other` is
-now `0.55%`. Neither should drive the next grammar redesign unless a large
+now `0.56%`. Neither should drive the next grammar redesign unless a large
 slice repeats and can be reclassified.
 
 `if-initializer` is now isolated separately. A structured grammar experiment for

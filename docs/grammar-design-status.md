@@ -15,12 +15,12 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `675/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `65.34%` file coverage.
-- `../scrimba-next`: byte coverage is `1622137/4582799`, or `35.40%`.
-- `../op`: `167/239` files parse without `ERROR` or `MISSING` nodes, or
-  `69.87%` file coverage.
-- `../op`: byte coverage is `314202/648947`, or `48.42%`.
+- `../scrimba-next`: `679/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `65.73%` file coverage.
+- `../scrimba-next`: byte coverage is `1675290/4582799`, or `36.56%`.
+- `../op`: `168/239` files parse without `ERROR` or `MISSING` nodes, or
+  `70.29%` file coverage.
+- `../op`: byte coverage is `314559/648947`, or `48.47%`.
 
 This means the grammar is useful for focused highlighting and many smaller
 files, but it is not yet at 80% practical syntax coverage by a strict
@@ -142,12 +142,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `20028341`
-- `stateCount`: `10113`
+- `parserBytes`: `20032173`
+- `stateCount`: `10119`
 - `largeStateCount`: `3776`
 - `symbolCount`: `395`
 - `tokenCount`: `195`
-- `wasmBytes`: `4066561`
+- `wasmBytes`: `4067009`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
@@ -239,6 +239,10 @@ Recent deliberate budget spend:
   `export class @prop` without adding a new lexical form. This fixes
   `app/ide/core/decorators.imba` and moves Scrimba coverage to `675/1033`
   files.
+- Tag style properties now accept interpolation followed by an immediate unit,
+  e.g. `[w:{Math.max(data.width or 430, 430)}px]`. This clears
+  `app/ide/models/ai/panel-view.imba`, moves Scrimba coverage to `679/1033`,
+  and moves OP coverage to `168/239`.
 
 ### Scanner-Backed CSS And Indentation
 
@@ -319,7 +323,7 @@ file, get reduced into a corpus test, then be implemented narrowly.
    that broad grammar alternatives reduce practical coverage.
 
 9. Keep classifying residual sync-loss buckets.
-   `expression-statement-recovery` is down to `3.72%` and `other` is `0.68%`.
+   `expression-statement-recovery` is down to `3.63%` and `other` is `0.56%`.
    They should remain instrumentation targets unless a repeated concrete
    construct emerges.
 

@@ -45,24 +45,24 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `class-shape` (`22.02%`): class, tag, and member declaration shapes.
-2. `css-island` (`15.64%`): CSS selectors, style shorthand, and tag-local
+1. `class-shape` (`21.93%`): class, tag, and member declaration shapes.
+2. `css-island` (`15.22%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-3. `call-expression-statement` (`13.97%`): call and parenless-call statements.
-4. `string-or-interpolation` (`13.88%`): strings, regex-like syntax, template
+3. `call-expression-statement` (`14.14%`): call and parenless-call statements.
+4. `string-or-interpolation` (`13.92%`): strings, regex-like syntax, template
    literals, and interpolation recovery.
-5. `postfix-loop-statement` (`13.49%`): same-line postfix loops and loop-like
+5. `postfix-loop-statement` (`13.27%`): same-line postfix loops and loop-like
    bodies.
-6. `control-flow-condition` (`9.61%`): control heads and suite recovery.
-7. `assignment-expression-recovery` (`6.35%`): assignment expression recovery.
-8. `tag-island` (`6.05%`): tag expression and body recovery.
-9. `lexical-declaration-recovery` (`5.83%`): `let`/`const` declarations and
+6. `control-flow-condition` (`9.60%`): control heads and suite recovery.
+7. `assignment-expression-recovery` (`6.43%`): assignment expression recovery.
+8. `tag-island` (`6.13%`): tag expression and body recovery.
+9. `lexical-declaration-recovery` (`5.90%`): `let`/`const` declarations and
    initializer variants.
-10. `object-array-config` (`5.31%`): object, array, and config literal
+10. `object-array-config` (`5.18%`): object, array, and config literal
     recovery.
 
 The earlier `expression-statement-recovery` bucket has been split enough to
-fall to `3.59%`. It is now instrumentation and sync-loss debt, not the primary
+fall to `3.63%`. It is now instrumentation and sync-loss debt, not the primary
 design driver. The first design task is to avoid reintroducing broad expression
 ambiguity while fixing the concrete buckets now exposed.
 
@@ -196,8 +196,9 @@ Move the grammar toward a "structural shell plus islands" design:
 
 4. Build a CSS/tag recovery layer.
    Parenthesized CSS statement-header units, tag style functions such as
-   `repeat(...)`, and percent units are covered. Continue with CSS value lines
-   with functions such as `var(...)`, tag style blocks like `[d:hcc g:1ffg]`,
+   `repeat(...)`, percent units, and tag interpolation-units like
+   `[w:{Math.max(...)}px]` are covered. Continue with CSS value lines with
+   functions such as `var(...)`, tag style blocks like `[d:hcc g:1ffg]`,
    dynamic tag heads, text/expression children, and nested tag-local CSS. CSS
    and tags should be designed together because many failed slices alternate
    between tag heads and style islands.

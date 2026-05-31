@@ -326,3 +326,37 @@ def render
                 (tag_style_property
                   (tag_style_property_name)
                   (tag_value_identifier))))))))))
+
+================================================================================
+tag style interpolated value with unit
+================================================================================
+def render
+	<self[w:{Math.max(data.width or 430, 430)}px]>
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (tag_statement
+        (tag_element
+          (tag_name)
+          (tag_style_block
+            (tag_style_property
+              (tag_style_property_name)
+              (tag_interpolation
+                (tag_value_identifier)
+                (tag_expr_operator)
+                (tag_value_identifier)
+                (tag_call
+                  (tag_value_identifier)
+                  (tag_expr_operator)
+                  (tag_value_identifier)
+                  (tag_value_identifier)
+                  (tag_number
+                    (tag_number_value))
+                  (tag_expr_operator)
+                  (tag_number
+                    (tag_number_value))))
+              (tag_unit))))))))

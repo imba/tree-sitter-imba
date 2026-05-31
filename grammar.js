@@ -794,7 +794,7 @@ module.exports = grammar(
 			field('name',_0.tag_style_property_name),
 			':',
 			field('value',choice(
-				_0.tag_interpolation,
+				seq(_0.tag_interpolation,optional(field('unit',_0.tag_unit))),
 				_0.tag_call,
 				_0.tag_string,
 				_0.tag_style_function,
