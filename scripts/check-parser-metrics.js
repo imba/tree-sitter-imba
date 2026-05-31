@@ -51,8 +51,17 @@ for (const [name, limit] of Object.entries(limits)) {
   }
 }
 
+function formatMetric(name, value) {
+  const limit = limits[name];
+  if (!limit) return `${name}: ${value}`;
+
+  const used = ((value / limit) * 100).toFixed(2);
+  const headroom = limit - value;
+  return `${name}: ${value} / ${limit} (${used}%, headroom ${headroom})`;
+}
+
 for (const [name, value] of Object.entries(metrics)) {
-  console.log(`${name}: ${value}`);
+  console.log(formatMetric(name, value));
 }
 
 if (failures.length > 0) {
