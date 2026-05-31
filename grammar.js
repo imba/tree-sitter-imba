@@ -551,7 +551,7 @@ module.exports = grammar(
 
 		parenless_call_raw_tail: function() { return token.immediate(choice(
 			/[ \t]+["'`][^\n]*/,
-			/[ \t]+[A-Zb-ce-np-z_$0-9-][^@#}\n)]*/,
+			/[ \t]+[A-Zb-ce-np-z_$0-9][^@#}\n)]*/,
 			/[ \t]+a(?:[^n@#}\n)][^@#}\n)]*|n(?:[^d@#}\n)][^@#}\n)]*)|d[A-Za-z0-9_$?-]+[^@#}\n)]*)/,
 			/[ \t]+d(?:[^o@#}\n)][^@#}\n)]*)?/,
 			/[ \t]+do[A-Za-z0-9_$?-]+[^@#}\n)]*/,

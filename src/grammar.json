@@ -2011,7 +2011,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "[ \\t]+[A-Zb-ce-np-z_$0-9-][^@#}\\n)]*"
+            "value": "[ \\t]+[A-Zb-ce-np-z_$0-9][^@#}\\n)]*"
           },
           {
             "type": "PATTERN",

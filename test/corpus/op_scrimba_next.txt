@@ -1562,6 +1562,72 @@ def headers age
                 (string_fragment)))))))))
 
 ================================================================================
+Call arguments with binary expressions
+================================================================================
+
+def restore-scroll-position
+	let maxTop = Math.max(el.scrollHeight - el.clientHeight, 0)
+	let target = data.local_scroll_top ?? Math.max(maxTop - (data.scroll_offset ?? 0), 0)
+	target = Math.min(target, maxTop)
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    name: (identifier)
+    body: (statement_block
+      (lexical_declaration
+        (variable_declarator
+          name: (identifier)
+          value: (call_expression
+            function: (member_expression
+              object: (identifier)
+              property: (property_identifier))
+            arguments: (arguments
+              (binary_expression
+                left: (member_expression
+                  object: (identifier)
+                  property: (property_identifier))
+                operator: (binary_operator)
+                right: (member_expression
+                  object: (identifier)
+                  property: (property_identifier)))
+              (number)))))
+      (lexical_declaration
+        (variable_declarator
+          name: (identifier)
+          value: (binary_expression
+            left: (member_expression
+              object: (identifier)
+              property: (property_identifier))
+            operator: (binary_operator)
+            right: (call_expression
+              function: (member_expression
+                object: (identifier)
+                property: (property_identifier))
+              arguments: (arguments
+                (binary_expression
+                  left: (identifier)
+                  operator: (binary_operator)
+                  right: (parenthesized_expression
+                    (binary_expression
+                      left: (member_expression
+                        object: (identifier)
+                        property: (property_identifier))
+                      operator: (binary_operator)
+                      right: (number))))
+                (number))))))
+      (assignment_expression
+        left: (identifier)
+        right: (call_expression
+          function: (member_expression
+            object: (identifier)
+            property: (property_identifier))
+          arguments: (arguments
+            (identifier)
+            (identifier)))))))
+
+================================================================================
 Private typed declarations inside method body
 ================================================================================
 

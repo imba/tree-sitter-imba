@@ -44,15 +44,15 @@ experiments produced a wasm near `4.9 MB` and more than `11000` states.
 Current measured size after the latest static-method, interpolation,
 private-typed-field, `instanceof`, `tag ... > Base`, optional-marker type,
 CSS header-unit, tag style-function recovery, CSS group compaction,
-at-property class-name support, parenless-tail wrapper inlining, and wasm
-rebuild:
+at-property class-name support, parenless-tail wrapper inlining, narrowing
+expression-level parenless raw tails, and wasm rebuild:
 
-- `parserBytes`: `20029900`
+- `parserBytes`: `20028341`
 - `stateCount`: `10113`
 - `largeStateCount`: `3776`
 - `symbolCount`: `395`
 - `tokenCount`: `195`
-- `wasmBytes`: `4067310`
+- `wasmBytes`: `4066561`
 
 This is close to the current guard, especially `parserBytes` and
 `largeStateCount`. The next production grammar work should either be very
@@ -65,19 +65,19 @@ The generated unitary report is the source of truth:
 
 Current usage-scored blockers:
 
-1. `class-shape` (`21.96%`): class, tag, typed member, `declare`, and
+1. `class-shape` (`22.02%`): class, tag, typed member, `declare`, and
    top-level function shapes.
-2. `css-island` (`15.42%`): CSS selectors, style shorthand, and tag-local
+2. `css-island` (`15.64%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-3. `call-expression-statement` (`13.96%`): call and parenless-call statement
+3. `call-expression-statement` (`13.97%`): call and parenless-call statement
    recovery.
 4. `string-or-interpolation` (`13.88%`): string/template/interpolation,
    triple-string, regex-adjacent, and SQL/template-like recovery.
-5. `postfix-loop-statement` (`13.48%`): same-line postfix loops.
+5. `postfix-loop-statement` (`13.49%`): same-line postfix loops.
 6. `control-flow-condition` (`9.61%`): control heads and suite recovery.
 7. `assignment-expression-recovery` (`6.35%`): assignment expression recovery.
 8. `tag-island` (`6.05%`): tag expression and body recovery.
-9. `lexical-declaration-recovery` (`6.04%`): `let`/`const` declarations and
+9. `lexical-declaration-recovery` (`5.83%`): `let`/`const` declarations and
    initializer variants.
 10. `object-array-config` (`5.31%`): object, array, and config literal
     recovery.

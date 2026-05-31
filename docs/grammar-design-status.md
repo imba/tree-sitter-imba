@@ -131,6 +131,8 @@ For difficult Imba-specific constructs, the grammar sometimes uses compact
 lossy tokens. Examples:
 
 - Parenless call tails are captured directly as `parenless_call_raw_tail`.
+  Expression-level raw tails are intentionally not allowed to start with `-`;
+  this preserves normal binary arguments such as `Math.max(maxTop - x, 0)`.
 - Types are captured as compact `type_reference` and `type_parameters` tokens
   rather than a full type AST.
 - Binary expressions are flattened instead of deeply precedence-structured.
@@ -140,12 +142,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `20029900`
+- `parserBytes`: `20028341`
 - `stateCount`: `10113`
 - `largeStateCount`: `3776`
 - `symbolCount`: `395`
 - `tokenCount`: `195`
-- `wasmBytes`: `4067310`
+- `wasmBytes`: `4066561`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
@@ -188,6 +190,10 @@ Recent broad-rule experiments were intentionally backed out:
   (`parserBytes` `20140062`, `largeStateCount` `3797`). Constructor-like
   members remain a high-value class-shape blocker, but broad member
   alternatives are still too expensive.
+- Removing expression-level parenless calls from normal `(...)` arguments fixed
+  a `Math.max(maxTop - ...)` cascade and reclaimed more parser headroom, but it
+  regressed practical coverage. The kept design is narrower: retain parenless
+  calls in arguments, but prevent raw expression tails from starting at `-`.
 - Grouping word-like binary operators into one lexical token reduced token
   count but increased generated parser states substantially, so the explicit
   operator literals are kept.
