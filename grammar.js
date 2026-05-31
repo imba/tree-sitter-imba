@@ -285,10 +285,6 @@ module.exports = grammar(
 
 		postfix_condition_statement: function(_0) { return prec.right(3,seq(
 			field('body',choice(
-				_0.return_statement,
-				_0.throw_statement,
-				_0.break_statement,
-				_0.continue_statement,
 				_0.assignment_expression,
 				_0.augmented_assignment_expression,
 				_0.call_expression,
@@ -296,7 +292,7 @@ module.exports = grammar(
 				_0.unary_expression,
 				_0.primary_expression
 			)),
-			field('operator',choice('if','unless','while','until')),
+			field('operator',choice('if','unless','while')),
 			field('condition',_0.expression_statement),
 			repeat(seq(
 				field('condition_operator',_0.binary_operator),
@@ -304,16 +300,24 @@ module.exports = grammar(
 			))
 		)); },
 
-		postfix_control_statement: function(_0) { return prec.right(4,seq(
-			field('keyword',choice('return','break','continue','throw')),
-			optional(field('value',_0.expression_statement)),
-			field('operator',choice('if','unless','while','until')),
-			field('condition',choice(_0.lexical_declaration,_0.expression_statement)),
-			repeat(seq(
-				field('condition_operator',_0.binary_operator),
-				field('condition',_0._binary_term)
+		postfix_control_statement: function(_0) { return choice(
+			prec.right(5,seq(
+				field('keyword','return'),
+				field('operator','unless'),
+				field('condition',_0.identifier),
+				field('body',_0.tag_statement)
+			)),
+			prec.right(4,seq(
+				field('keyword',choice('return','break','continue','throw')),
+				optional(field('value',_0.expression_statement)),
+				field('operator',choice('if','unless','while','until')),
+				field('condition',choice(_0.lexical_declaration,_0.expression_statement)),
+				repeat(seq(
+					field('condition_operator',_0.binary_operator),
+					field('condition',_0._binary_term)
+				))
 			))
-		)); },
+		); },
 
 		css_statement: function(_0) { return prec.right(4,seq(
 			optional('global'),
@@ -878,7 +882,7 @@ module.exports = grammar(
 		); },
 
 		tag_attribute_name: function() { return token(/[A-Za-z_:][A-Za-z0-9_:$.-]*/); },
-		tag_modifier_name: function() { return token(/[A-Za-z_][A-Za-z0-9_-]*/); },
+		tag_modifier_name: function() { return token(/[A-Za-z_][A-Za-z0-9_-]*(?:\{[^}\n]*\})?/); },
 		tag_style_property_name: function() { return token(/[$#@]?[A-Za-z_][A-Za-z0-9_$@!-]*|@@?[0-9]+[A-Za-z0-9_-]*/); },
 		tag_value_identifier: function() { return token(/\$|[A-Za-z_][A-Za-z0-9_$?-]*/); },
 		tag_style_function: function() { return token(/[A-Za-z_][A-Za-z0-9_-]*\([^)\]\n]*(?:\([^)\]\n]*\)[^)\]\n]*)*\)/); },

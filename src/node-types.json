@@ -3678,23 +3678,7 @@
             "named": true
           },
           {
-            "type": "break_statement",
-            "named": true
-          },
-          {
-            "type": "continue_statement",
-            "named": true
-          },
-          {
             "type": "primary_expression",
-            "named": true
-          },
-          {
-            "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "throw_statement",
             "named": true
           },
           {
@@ -3736,10 +3720,6 @@
             "named": false
           },
           {
-            "type": "until",
-            "named": false
-          },
-          {
             "type": "while",
             "named": false
           }
@@ -3751,6 +3731,16 @@
     "type": "postfix_control_statement",
     "named": true,
     "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "tag_statement",
+            "named": true
+          }
+        ]
+      },
       "condition": {
         "multiple": true,
         "required": true,

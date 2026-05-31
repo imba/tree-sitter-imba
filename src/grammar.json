@@ -474,22 +474,6 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "return_statement"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "throw_statement"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "break_statement"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "continue_statement"
-                },
-                {
-                  "type": "SYMBOL",
                   "name": "assignment_expression"
                 },
                 {
@@ -532,10 +516,6 @@
                 {
                   "type": "STRING",
                   "value": "while"
-                },
-                {
-                  "type": "STRING",
-                  "value": "until"
                 }
               ]
             }
@@ -576,120 +556,166 @@
       }
     },
     "postfix_control_statement": {
-      "type": "PREC_RIGHT",
-      "value": 4,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "keyword",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "return"
-                },
-                {
-                  "type": "STRING",
-                  "value": "break"
-                },
-                {
-                  "type": "STRING",
-                  "value": "continue"
-                },
-                {
-                  "type": "STRING",
-                  "value": "throw"
-                }
-              ]
-            }
-          },
-          {
-            "type": "CHOICE",
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PREC_RIGHT",
+          "value": 5,
+          "content": {
+            "type": "SEQ",
             "members": [
               {
                 "type": "FIELD",
-                "name": "value",
+                "name": "keyword",
                 "content": {
-                  "type": "SYMBOL",
-                  "name": "expression_statement"
+                  "type": "STRING",
+                  "value": "return"
                 }
               },
               {
-                "type": "BLANK"
-              }
-            ]
-          },
-          {
-            "type": "FIELD",
-            "name": "operator",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "if"
-                },
-                {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
                   "type": "STRING",
                   "value": "unless"
-                },
-                {
-                  "type": "STRING",
-                  "value": "while"
-                },
-                {
-                  "type": "STRING",
-                  "value": "until"
                 }
-              ]
-            }
-          },
-          {
-            "type": "FIELD",
-            "name": "condition",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
+              },
+              {
+                "type": "FIELD",
+                "name": "condition",
+                "content": {
                   "type": "SYMBOL",
-                  "name": "lexical_declaration"
-                },
-                {
+                  "name": "identifier"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "body",
+                "content": {
                   "type": "SYMBOL",
-                  "name": "expression_statement"
+                  "name": "tag_statement"
                 }
-              ]
-            }
-          },
-          {
-            "type": "REPEAT",
-            "content": {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "FIELD",
-                  "name": "condition_operator",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "binary_operator"
-                  }
-                },
-                {
-                  "type": "FIELD",
-                  "name": "condition",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_binary_term"
-                  }
-                }
-              ]
-            }
+              }
+            ]
           }
-        ]
-      }
+        },
+        {
+          "type": "PREC_RIGHT",
+          "value": 4,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "keyword",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "return"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "break"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "continue"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "throw"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "FIELD",
+                    "name": "value",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "expression_statement"
+                    }
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              },
+              {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "if"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "unless"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "while"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "until"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "condition",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "lexical_declaration"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "expression_statement"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "REPEAT",
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "condition_operator",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "binary_operator"
+                      }
+                    },
+                    {
+                      "type": "FIELD",
+                      "name": "condition",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_binary_term"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "css_statement": {
       "type": "PREC_RIGHT",
@@ -3745,7 +3771,7 @@
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "[A-Za-z_][A-Za-z0-9_-]*"
+        "value": "[A-Za-z_][A-Za-z0-9_-]*(?:\\{[^}\\n]*\\})?"
       }
     },
     "tag_style_property_name": {

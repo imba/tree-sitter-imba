@@ -268,10 +268,6 @@ module.exports = grammar
 
 		postfix_condition_statement: do prec.right 3, seq(
 			field 'body', choice(
-				$1.return_statement
-				$1.throw_statement
-				$1.break_statement
-				$1.continue_statement
 				$1.assignment_expression
 				$1.augmented_assignment_expression
 				$1.call_expression
@@ -279,7 +275,7 @@ module.exports = grammar
 				$1.unary_expression
 				$1.primary_expression
 			)
-			field 'operator', choice('if', 'unless', 'while', 'until')
+			field 'operator', choice('if', 'unless', 'while')
 			field 'condition', $1.expression_statement
 			repeat seq(
 				field 'condition_operator', $1.binary_operator
@@ -287,14 +283,22 @@ module.exports = grammar
 			)
 		)
 
-		postfix_control_statement: do prec.right 4, seq(
-			field 'keyword', choice('return', 'break', 'continue', 'throw')
-			optional field('value', $1.expression_statement)
-			field 'operator', choice('if', 'unless', 'while', 'until')
-			field 'condition', choice($1.lexical_declaration, $1.expression_statement)
-			repeat seq(
-				field 'condition_operator', $1.binary_operator
-				field 'condition', $1._binary_term
+		postfix_control_statement: do choice(
+			prec.right 5, seq(
+				field 'keyword', 'return'
+				field 'operator', 'unless'
+				field 'condition', $1.identifier
+				field 'body', $1.tag_statement
+			)
+			prec.right 4, seq(
+				field 'keyword', choice('return', 'break', 'continue', 'throw')
+				optional field('value', $1.expression_statement)
+				field 'operator', choice('if', 'unless', 'while', 'until')
+				field 'condition', choice($1.lexical_declaration, $1.expression_statement)
+				repeat seq(
+					field 'condition_operator', $1.binary_operator
+					field 'condition', $1._binary_term
+				)
 			)
 		)
 
@@ -772,7 +776,7 @@ module.exports = grammar
 			'}'
 
 		tag_attribute_name: do token(/[A-Za-z_:][A-Za-z0-9_:$.-]*/)
-		tag_modifier_name: do token(/[A-Za-z_][A-Za-z0-9_-]*/)
+		tag_modifier_name: do token(/[A-Za-z_][A-Za-z0-9_-]*(?:\{[^}\n]*\})?/)
 		tag_style_property_name: do token(/[$#@]?[A-Za-z_][A-Za-z0-9_$@!-]*|@@?[0-9]+[A-Za-z0-9_-]*/)
 		tag_value_identifier: do token(/\$|[A-Za-z_][A-Za-z0-9_$?-]*/)
 		tag_style_function: do token(/[A-Za-z_][A-Za-z0-9_-]*\([^)\]\n]*(?:\([^)\]\n]*\)[^)\]\n]*)*\)/)

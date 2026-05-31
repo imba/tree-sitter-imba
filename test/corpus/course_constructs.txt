@@ -104,8 +104,8 @@ global class CourseEntry < OPEmbed
                     (string_fragment))
                   (yes)))
               (property_identifier))
-                (arguments
-                  (number))))))))
+            (arguments
+              (number))))))))
 
 ================================================================================
 method parameter with optional marker type

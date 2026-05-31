@@ -18,8 +18,8 @@ Current strict whole-file coverage over the local target repos:
 
 - `../scrimba-next`: `691/1033` clean files, or `66.89%`.
 - `../scrimba-next`: `37.68%` clean bytes.
-- `../op`: `169/239` clean files, or `70.71%`.
-- `../op`: `48.76%` clean bytes.
+- `../op`: `170/239` clean files, or `71.13%`.
+- `../op`: `49.08%` clean bytes.
 
 The tests are in a good baseline posture:
 
@@ -47,24 +47,24 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `class-shape` (`20.34%`): class, tag, and member declaration shapes.
-2. `css-island` (`15.11%`): CSS selectors, style shorthand, and tag-local
+1. `class-shape` (`20.29%`): class, tag, and member declaration shapes.
+2. `css-island` (`15.05%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-3. `string-or-interpolation` (`14.41%`): strings, regex-like syntax, template
+3. `call-expression-statement` (`14.55%`): call and parenless-call statements.
+4. `string-or-interpolation` (`14.12%`): strings, regex-like syntax, template
    literals, and interpolation recovery.
-4. `call-expression-statement` (`14.37%`): call and parenless-call statements.
-5. `postfix-loop-statement` (`13.59%`): same-line postfix loops and loop-like
+5. `postfix-loop-statement` (`13.64%`): same-line postfix loops and loop-like
    bodies.
-6. `control-flow-condition` (`9.84%`): control heads and suite recovery.
-7. `assignment-expression-recovery` (`6.59%`): assignment expression recovery.
-8. `tag-island` (`6.29%`): tag expression and body recovery.
-9. `lexical-declaration-recovery` (`6.26%`): `let`/`const` declarations and
+6. `control-flow-condition` (`9.87%`): control heads and suite recovery.
+7. `assignment-expression-recovery` (`6.61%`): assignment expression recovery.
+8. `lexical-declaration-recovery` (`6.28%`): `let`/`const` declarations and
    initializer variants.
-10. `object-array-config` (`5.30%`): object, array, and config literal
+9. `tag-island` (`6.15%`): tag expression and body recovery.
+10. `object-array-config` (`5.31%`): object, array, and config literal
     recovery.
 
 The earlier `expression-statement-recovery` bucket has been split enough to
-fall to `3.73%`. It is now instrumentation and sync-loss debt, not the primary
+fall to `3.74%`. It is now instrumentation and sync-loss debt, not the primary
 design driver. The first design task is to avoid reintroducing broad expression
 ambiguity while fixing the concrete buckets now exposed.
 
@@ -182,8 +182,11 @@ Move the grammar toward a "structural shell plus islands" design:
    measured coverage impact. The latest kept CSS EOF fix uses negative parse
    precedence for reserved-word primary expressions plus a CSS-only scanner EOF
    newline. It moves practical coverage forward while staying within the
-   metric guard, leaving `16,831` parser-C bytes and `largeStateCount` at
-   `3774/3780`.
+   metric guard. The latest kept guarded-tag-return change parses
+   `return unless data` followed by a tag line and tokenizes dynamic modifier
+   suffixes such as `.fx-{effect}`. It keeps strict Scrimba coverage flat,
+   moves OP coverage to `170/239`, and leaves `83,191` parser-C bytes with
+   `largeStateCount` at `3766/3780`.
 
 3. Expand class-shape support.
    Computed static methods with `instanceof`, `tag ... > Base` declarations,
