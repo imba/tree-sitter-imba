@@ -1489,12 +1489,15 @@ module.exports = grammar(
 				'do(',
 				alias(
 					seq(
-						commaSep1(_0._formal_parameter),
-						optional(',')
+						optional(seq(
+							commaSep1(_0._formal_parameter),
+							optional(',')
+						))
 					),
 					_0.formal_parameters
 				),
 				')',
+				optional(_0.comment),
 				field('body',choice(_0._statement_block,_0._arrow_inline_body))
 			),
 			prec.right(6,seq(

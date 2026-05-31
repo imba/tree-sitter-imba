@@ -177,9 +177,17 @@ function contextFor(file, diagnostic) {
 	};
 }
 
+function hasCodeDo(text) {
+	return text
+		.split(/\r?\n/)
+		.some((line) => {
+			const code = line.split("#")[0];
+			return /\bdo\b|=>/.test(code);
+		});
+}
+
 function classify(file, diagnostic, snippet) {
   const text = snippet.join("\n");
-  const relative = file.replace(root, "");
 
   if (/\btry\s+[^\n]*(?:\|=|&=|\+=|-=|\*=|\/=|%=|\?\?=|&&=|\|\|=)/.test(text)) {
     return ["try-augmented-assignment", "Prefix `try` before augmented assignment"];
@@ -202,8 +210,35 @@ function classify(file, diagnostic, snippet) {
   if (/^\s*<[$%]|^\s*<self|^\s*<\w|<>\s+\S/m.test(text)) {
     return ["tag-island", "Tag expression/body island"];
   }
-  if (/\bdo\b|=>/.test(text)) {
-    return ["do-callback", "Inline `do`/callback expression"];
+	if (/\bdo\b|=>/.test(text)) {
+		if (!hasCodeDo(text)) {
+			return ["commented-do-noise", "`do` only appears in a comment near the diagnostic"];
+		}
+		if (/\\\([^)\n]*=>[^)\n]*\)/.test(text) || /\([^)\n]*=>[^)\n]*\)/.test(text) && !/\bdo\b/.test(text)) {
+			return ["typed-function-signature", "Function type signature or callback type"];
+		}
+		if (/\bdo\s+\|[^|\n]*\|/.test(text)) {
+			return ["do-pipe-callback", "Pipe-parameter `do |arg|` callback"];
+		}
+		if (/\bdo\s+\$\d?/.test(text)) {
+			return ["do-placeholder-callback", "Placeholder `do $1` callback"];
+		}
+		if (/\bdo\(\s*\)/.test(text)) {
+			return ["do-empty-parameters", "Zero-argument `do()` function"];
+		}
+		if (/\bdo\([^)\n]+\)/.test(text)) {
+			return ["do-parameterized-function", "Parameterized `do(...)` function"];
+		}
+		if (/\b(?:test|it|describe)(?:\.[A-Za-z_$][\w$-]*)?\s+["'`][^"'`\n]+["'`]\s+do\b/.test(text)) {
+			return ["do-test-block", "Test declaration with trailing `do` block"];
+		}
+		if (/\)\s+do\b/.test(text)) {
+			return ["do-call-block", "Call expression with trailing `do` block"];
+		}
+		if (/\bdo\b/.test(text)) {
+			return ["do-callback", "Other inline `do`/callback expression"];
+		}
+		return ["arrow-callback", "Arrow callback expression"];
   }
   if (/\b(class|constructor)\b|\bnew class\b|def\s+\[/.test(text)) {
     return ["class-shape", "Class shape, constructor, or computed member"];
@@ -257,7 +292,7 @@ function main() {
 		for (let index = 0; index < diagnostics.length; index++) {
 			const diagnostic = diagnostics[index];
 			const context = contextFor(file, diagnostic);
-			const [shortcoming, description] = classify(file, diagnostic, context.snippet);
+			const [shortcoming, description] = classify(file, diagnostic, context.rawSnippet);
 			units.push({
 				target,
 				targetName: targetName(target),

@@ -698,6 +698,61 @@ const p = await new Promise do $1()
               (arguments))))))))
 
 ================================================================================
+Empty do parameters with block
+================================================================================
+
+event.preventDefault = do()
+	event.prevented = yes
+
+--------------------------------------------------------------------------------
+
+(program
+  (assignment_expression
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (arrow_function
+      (assignment_expression
+        (member_expression
+          (identifier)
+          (property_identifier))
+        (yes)))))
+
+================================================================================
+Do parameters with trailing comment
+================================================================================
+
+let round = do(val, to = 0.5) # CHECK
+	Math.round(val / to) * to
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (arrow_function
+        (formal_parameters
+          (identifier))
+        (formal_parameters
+          (assignment_expression
+            (identifier)
+            (number)))
+        (comment)
+        (binary_expression
+          (call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (arguments
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (identifier))))
+          (binary_operator)
+          (identifier))))))
+
+================================================================================
 Parenless string do block
 ================================================================================
 

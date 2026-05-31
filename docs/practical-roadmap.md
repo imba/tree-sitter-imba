@@ -16,8 +16,8 @@ We are not at 80%+ practical coverage.
 
 Current strict whole-file coverage over the local target repos:
 
-- `../scrimba-next`: `640/1033` clean files, or `61.96%`.
-- `../scrimba-next`: `31.76%` clean bytes.
+- `../scrimba-next`: `645/1033` clean files, or `62.44%`.
+- `../scrimba-next`: `32.20%` clean bytes.
 - `../op`: `161/239` clean files, or `67.36%`.
 - `../op`: `47.29%` clean bytes.
 
@@ -45,14 +45,15 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `do-callback`: inline `do`, `do()`, `do |arg|`, `do $1`, callback bodies.
+1. `css-island`: CSS selectors, style shorthand, and tag-local CSS/value lines.
 2. `other`: unclassified slices that need better categorization before design.
 3. `object-array-config`: implicit objects, config literals, arrays, comments.
 4. `string-or-interpolation`: string/template/interpolation recovery.
-5. `css-island`: CSS selectors and shorthand value grammar.
-6. `postfix-loop-statement`: same-line postfix loops and loop-like bodies.
+5. `postfix-loop-statement`: same-line postfix loops and loop-like bodies.
+6. `do-parameterized-function`: `do(...)` callback/function bodies.
 7. `class-shape`: class constructors, decorators, computed/generic members.
-8. `loop-control`: advanced loop/control heads.
+8. `tag-island`: tag expression and body recovery.
+9. `loop-control`: advanced loop/control heads.
 
 The first design task is not "fix everything in rank order". The first design
 task is to reduce parser ambiguity where these categories overlap. Today, a
@@ -86,10 +87,11 @@ under control.
 
 Question: Which blocker should drive the next grammar redesign?
 
-Recommended answer: `do-callback` should drive the next redesign. It is the top
-scored specific blocker and appears inside large files. It also interacts with
-object literals, parenless calls, and tag bodies, so fixing it as an island
-should unblock multiple categories.
+Recommended answer: `css-island` should now drive the next redesign. Once the
+report classified raw source lines instead of line-numbered evidence, CSS/tag
+syntax became the top scored blocker by a wide margin. Parameterized `do(...)`
+callbacks remain worth incremental fixes, but broad callback work should not
+displace CSS/tag recovery unless it buys a clear byte-coverage leap.
 
 Question: How should postfix loops be handled after the parser-size spike?
 
@@ -141,19 +143,21 @@ Move the grammar toward a "structural shell plus islands" design:
    grammar experiments. Use the generated `.tmp` slices to create reduced
    corpus cases.
 
-2. Redesign `do-callback` as an island.
-   Cover `return do(req,res)`, `event.preventDefault = do()`, `map do |row|`,
-   `map(do $1.serialize!)`, and property values such as `debug: do(...)`.
-   Prefer compact callback-tail nodes over expanding the full expression grammar.
+2. Build a CSS/tag recovery layer.
+   Prioritize CSS value lines with functions such as `var(...)`, tag style
+   blocks like `[d:hcc g:1ffg]`, dynamic tag heads, text/expression children,
+   and nested tag-local CSS. This is the current largest measured blocker.
 
 3. Reduce `other`.
    Inspect the largest `other` slices and update the classifier/report before
    treating them as grammar work. Most are likely CSS/tag, parenless condition,
    or class-shape cases.
 
-4. Build a CSS/tag recovery layer.
-   Prioritize CSS value lines with functions such as `var(...)`, tag style
-   blocks like `[d:hcc g:1ffg]`, dynamic tag heads, and text/expression children.
+4. Continue callback recovery with bounded `do` islands.
+   `do()` with trailing block/comment recovery is covered. Remaining callback
+   forms include `return do(req,res)`, `map(do $1.serialize!)`, property values
+   such as `debug: do(...)`, and parameterized parenless callback tails.
+   `do |arg|` is low usage and should not drive the design.
 
 5. Stabilize object/config islands.
    Cover implicit config objects, comments in object entries, spread-heavy

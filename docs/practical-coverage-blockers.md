@@ -13,8 +13,8 @@ node scripts/check-practical-coverage.js --details --min 0 ../scrimba-next ../op
 
 Current result:
 
-- `../scrimba-next`: `640/1033` clean files, or `61.96%`.
-- `../scrimba-next`: `1455711/4582799` clean bytes, or `31.76%`.
+- `../scrimba-next`: `645/1033` clean files, or `62.44%`.
+- `../scrimba-next`: `1475653/4582799` clean bytes, or `32.20%`.
 - `../op`: `161/239` clean files, or `67.36%`.
 - `../op`: `306896/648947` clean bytes, or `47.29%`.
 
@@ -37,14 +37,14 @@ This budget should be spent on constructs that move real-code coverage. It is
 not enough to justify a compiler-equivalent grammar; previous broad expression
 experiments produced a wasm near `4.9 MB` and more than `11000` states.
 
-Current measured size after the latest try-augmented-assignment recovery pass and wasm rebuild:
+Current measured size after the latest `do()` recovery pass and wasm rebuild:
 
-- `parserBytes`: `18320747`
-- `stateCount`: `9660`
-- `largeStateCount`: `3435`
+- `parserBytes`: `19244790`
+- `stateCount`: `9951`
+- `largeStateCount`: `3690`
 - `symbolCount`: `389`
 - `tokenCount`: `191`
-- `wasmBytes`: `3638087`
+- `wasmBytes`: `3842599`
 
 ## Main Blockers
 

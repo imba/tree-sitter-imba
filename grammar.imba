@@ -1333,10 +1333,12 @@ module.exports = grammar
 				'do('
 				alias
 					seq
-						commaSep1 $1._formal_parameter
-						optional ','
+						optional seq
+							commaSep1 $1._formal_parameter
+							optional ','
 					$1.formal_parameters
 				')'
+				optional $1.comment
 				field 'body', choice($1._statement_block, $1._arrow_inline_body)
 			prec.right 6, seq
 				'do'

@@ -15,9 +15,9 @@ node scripts/check-practical-coverage.js --details
 
 Current result:
 
-- `../scrimba-next`: `640/1033` files parse without `ERROR` or `MISSING`
-  nodes, or `61.96%` file coverage.
-- `../scrimba-next`: byte coverage is `1455711/4582799`, or `31.76%`.
+- `../scrimba-next`: `645/1033` files parse without `ERROR` or `MISSING`
+  nodes, or `62.44%` file coverage.
+- `../scrimba-next`: byte coverage is `1475653/4582799`, or `32.20%`.
 - `../op`: `161/239` files parse without `ERROR` or `MISSING` nodes, or
   `67.36%` file coverage.
 - `../op`: byte coverage is `306896/648947`, or `47.29%`.
@@ -140,12 +140,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `18320747`
-- `stateCount`: `9660`
-- `largeStateCount`: `3435`
+- `parserBytes`: `19244790`
+- `stateCount`: `9951`
+- `largeStateCount`: `3690`
 - `symbolCount`: `389`
 - `tokenCount`: `191`
-- `wasmBytes`: `3638087`
+- `wasmBytes`: `3842599`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
