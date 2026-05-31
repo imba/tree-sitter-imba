@@ -38,14 +38,14 @@ not enough to justify a compiler-equivalent grammar; previous broad expression
 experiments produced a wasm near `4.9 MB` and more than `11000` states.
 
 Current measured size after the latest static-method and interpolation recovery
-pass and wasm rebuild:
+pass, parenless-tail wrapper inlining, and wasm rebuild:
 
-- `parserBytes`: `19881306`
-- `stateCount`: `10130`
-- `largeStateCount`: `3771`
+- `parserBytes`: `19850005`
+- `stateCount`: `10120`
+- `largeStateCount`: `3763`
 - `symbolCount`: `395`
 - `tokenCount`: `192`
-- `wasmBytes`: `4037073`
+- `wasmBytes`: `4014048`
 
 This is close to the current guard, especially `largeStateCount` and
 `wasmBytes`. The next production grammar work should either be very narrow or

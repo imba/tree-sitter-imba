@@ -182,8 +182,7 @@ def test
         (member_expression
           (identifier)
           (property_identifier))
-        (parenless_call_statement_tail
-          (parenless_call_statement_raw_tail))))))
+        (parenless_call_statement_raw_tail)))))
 
 ================================================================================
 rich tag highlighting parts

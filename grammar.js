@@ -120,6 +120,8 @@ module.exports = grammar(
 		_0.tag_fragment_for_statement,
 		_0._lhs_expression,
 		_0._update_argument,
+		_0.parenless_call_tail,
+		_0.parenless_call_statement_tail,
 		_0.bitwise_and_operator,
 		_0.update_operator
 	]; },

@@ -121,20 +121,17 @@ def calls
         (member_expression
           (identifier)
           (property_identifier))
-        (parenless_call_statement_tail
-          (parenless_call_statement_raw_tail)))
+        (parenless_call_statement_raw_tail))
       (parenless_call_statement
         (identifier)
-        (parenless_call_statement_tail
-          (parenless_call_statement_raw_tail)))
+        (parenless_call_statement_raw_tail))
       (parenless_call_statement
         (member_expression
           (member_expression
             (identifier)
             (property_identifier))
           (property_identifier))
-        (parenless_call_statement_tail
-          (parenless_call_statement_raw_tail)))
+        (parenless_call_statement_raw_tail))
       (if_statement
         (lexical_declaration
           (variable_declarator

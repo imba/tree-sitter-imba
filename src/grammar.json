@@ -11065,6 +11065,8 @@
     "tag_fragment_for_statement",
     "_lhs_expression",
     "_update_argument",
+    "parenless_call_tail",
+    "parenless_call_statement_tail",
     "bitwise_and_operator",
     "update_operator"
   ],

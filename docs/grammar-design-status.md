@@ -131,7 +131,7 @@ tooling: `call_expression`, `member_expression`, `binary_expression`,
 For difficult Imba-specific constructs, the grammar sometimes uses compact
 lossy tokens. Examples:
 
-- Parenless call tails are often captured as `parenless_call_raw_tail`.
+- Parenless call tails are captured directly as `parenless_call_raw_tail`.
 - Types are captured as compact `type_reference` and `type_parameters` tokens
   rather than a full type AST.
 - Binary expressions are flattened instead of deeply precedence-structured.
@@ -141,12 +141,12 @@ highlighting/recovery before full semantic precision.
 
 The current measured parser budget is:
 
-- `parserBytes`: `19881306`
-- `stateCount`: `10130`
-- `largeStateCount`: `3771`
+- `parserBytes`: `19850005`
+- `stateCount`: `10120`
+- `largeStateCount`: `3763`
 - `symbolCount`: `395`
 - `tokenCount`: `192`
-- `wasmBytes`: `4037073`
+- `wasmBytes`: `4014048`
 
 The previous full type/binary experiment produced a `4870171` byte wasm and
 more than `11000` states. That size is not acceptable for the Zed extension, so
@@ -188,7 +188,8 @@ Recent deliberate budget spend:
   `let ctx = canvas.getContext '2d'`, methods named `static`, and bounded
   parenless calls inside string interpolation are now parsed. This moved
   `../scrimba-next` to `668/1033` clean files without reducing `../op`
-  coverage, but it leaves very little parser-size headroom.
+  coverage. The parenless tail wrapper nodes were later inlined to reclaim
+  parser-size headroom without changing practical coverage.
 
 ### Scanner-Backed CSS And Indentation
 

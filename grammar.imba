@@ -110,6 +110,8 @@ module.exports = grammar
 		$1.tag_fragment_for_statement
 		$1._lhs_expression
 		$1._update_argument
+		$1.parenless_call_tail
+		$1.parenless_call_statement_tail
 		$1.bitwise_and_operator
 		$1.update_operator
 	],

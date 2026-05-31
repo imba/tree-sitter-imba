@@ -508,8 +508,7 @@ def load
             (member_expression
               (identifier)
               (property_identifier))
-            (parenless_call_tail
-              (parenless_call_raw_tail)))))
+            (parenless_call_raw_tail))))
       (lexical_declaration
         (variable_declarator
           (identifier)
@@ -517,8 +516,7 @@ def load
             (member_expression
               (identifier)
               (property_identifier))
-            (parenless_call_tail
-              (parenless_call_raw_tail))))))))
+            (parenless_call_raw_tail)))))))
 
 ================================================================================
 New class expression
@@ -675,16 +673,13 @@ ok editor.toMarkdown!, "# Title\n\nHello **world**"
 (program
   (parenless_call_statement
     (identifier)
-    (parenless_call_statement_tail
-      (parenless_call_statement_raw_tail)))
+    (parenless_call_statement_raw_tail))
   (parenless_call_statement
     (identifier)
-    (parenless_call_statement_tail
-      (parenless_call_statement_raw_tail)))
+    (parenless_call_statement_raw_tail))
   (parenless_call_statement
     (identifier)
-    (parenless_call_statement_tail
-      (parenless_call_statement_raw_tail))))
+    (parenless_call_statement_raw_tail)))
 
 ================================================================================
 Standalone update statements
@@ -1511,8 +1506,7 @@ def headers age
               function: (member_expression
                 object: (identifier)
                 property: (property_identifier))
-              arguments: (parenless_call_tail
-                (parenless_call_raw_tail))))))
+              arguments: (parenless_call_raw_tail)))))
       (assignment_expression
         left: (member_expression
           object: (identifier)
@@ -1533,8 +1527,7 @@ def headers age
                 (string_interpolation
                   expression: (parenless_call_expression
                     function: (identifier)
-                    arguments: (parenless_call_tail
-                      (parenless_call_raw_tail))))
+                    arguments: (parenless_call_raw_tail)))
                 (string_fragment)
                 (string_interpolation
                   expression: (identifier))
