@@ -739,6 +739,10 @@
                   },
                   {
                     "type": "SYMBOL",
+                    "name": "css_group"
+                  },
+                  {
+                    "type": "SYMBOL",
                     "name": "css_number"
                   },
                   {
@@ -3291,6 +3295,10 @@
               },
               {
                 "type": "SYMBOL",
+                "name": "tag_style_function"
+              },
+              {
+                "type": "SYMBOL",
                 "name": "tag_interpolation"
               },
               {
@@ -3361,6 +3369,10 @@
                 {
                   "type": "SYMBOL",
                   "name": "tag_string"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "tag_style_function"
                 },
                 {
                   "type": "SYMBOL",
@@ -3779,6 +3791,13 @@
         "value": "\\$|[A-Za-z_][A-Za-z0-9_$?-]*"
       }
     },
+    "tag_style_function": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "[A-Za-z_][A-Za-z0-9_-]*\\([^)\\]\\n]*(?:\\([^)\\]\\n]*\\)[^)\\]\\n]*)*\\)"
+      }
+    },
     "tag_string": {
       "type": "TOKEN",
       "content": {
@@ -3877,8 +3896,12 @@
     "tag_unit": {
       "type": "IMMEDIATE_TOKEN",
       "content": {
-        "type": "PATTERN",
-        "value": "[A-Za-z%]+"
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "[A-Za-z%]+"
+        }
       }
     },
     "tag_expr_operator": {
@@ -8771,6 +8794,10 @@
       "content": {
         "type": "CHOICE",
         "members": [
+          {
+            "type": "STRING",
+            "value": "?"
+          },
           {
             "type": "PATTERN",
             "value": "[A-Za-z_$][A-Za-z0-9_.$-]*(?:\\[[^\\]\\n]+\\])+\\??"

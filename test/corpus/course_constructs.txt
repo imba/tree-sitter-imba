@@ -104,8 +104,34 @@ global class CourseEntry < OPEmbed
                     (string_fragment))
                   (yes)))
               (property_identifier))
-            (arguments
-              (number))))))))
+                (arguments
+                  (number))))))))
+
+================================================================================
+method parameter with optional marker type
+================================================================================
+global class Course < OPObject
+	def pagestat label, value\?
+		value
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    modifier: (class_modifier)
+    name: (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    body: (class_body
+      member: (method_definition
+        name: (property_identifier)
+        parameters: (formal_parameters
+          (identifier)
+          (typed_parameter
+            name: (identifier)
+            type: (type_reference)))
+        body: (statement_block
+          (identifier))))))
 
 ================================================================================
 tag and css recovery
@@ -256,3 +282,47 @@ def op
                   (tag_modifier_name)
                   (tag_value
                     (tag_value_identifier)))))))))))
+
+================================================================================
+tag style functions and percent units
+================================================================================
+def render
+	<.teachers[d:grid gtc:repeat(auto-fit,minmax(320px,1fr)) g:4]>
+		<otile(teacher) [w:100% contain:layout]>
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (tag_statement
+        (tag_element
+          (tag_modifier
+            (tag_modifier_name))
+          (tag_style_block
+            (tag_style_property
+              (tag_style_property_name)
+              (tag_value_identifier))
+            (tag_style_property
+              (tag_style_property_name)
+              (tag_style_function))
+            (tag_style_property
+              (tag_style_property_name)
+              (tag_number
+                (tag_number_value)))))
+        (block
+          (tag_statement
+            (tag_element
+              (tag_name)
+              (tag_call
+                (tag_value_identifier))
+              (tag_style_block
+                (tag_style_property
+                  (tag_style_property_name)
+                  (tag_number
+                    (tag_number_value)
+                    (tag_unit)))
+                (tag_style_property
+                  (tag_style_property_name)
+                  (tag_value_identifier))))))))))

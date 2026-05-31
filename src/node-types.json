@@ -1506,6 +1506,10 @@
             "named": true
           },
           {
+            "type": "css_group",
+            "named": true
+          },
+          {
             "type": "css_interpolation",
             "named": true
           },
@@ -4934,6 +4938,10 @@
           "named": true
         },
         {
+          "type": "tag_style_function",
+          "named": true
+        },
+        {
           "type": "tag_style_modifier",
           "named": true
         },
@@ -5000,6 +5008,10 @@
           },
           {
             "type": "tag_string",
+            "named": true
+          },
+          {
+            "type": "tag_style_function",
             "named": true
           },
           {
@@ -6049,6 +6061,10 @@
   },
   {
     "type": "tag_string",
+    "named": true
+  },
+  {
+    "type": "tag_style_function",
     "named": true
   },
   {

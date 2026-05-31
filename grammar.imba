@@ -301,7 +301,7 @@ module.exports = grammar
 		css_statement: do prec.right 4, seq
 			optional 'global'
 			'css'
-			repeat field('selector', choice($1.css_function, $1.css_selector, $1.css_operator, $1.css_property, $1.css_number, $1.css_string, $1.css_interpolation, $1.css_value))
+			repeat field('selector', choice($1.css_function, $1.css_selector, $1.css_operator, $1.css_property, $1.css_group, $1.css_number, $1.css_string, $1.css_interpolation, $1.css_value))
 			choice
 				field('body', $1.css_block)
 				$1._newline
@@ -701,6 +701,7 @@ module.exports = grammar
 			repeat choice
 				$1.tag_style_property
 				$1.tag_style_modifier
+				$1.tag_style_function
 				$1.tag_interpolation
 				$1.tag_call
 				$1.tag_string
@@ -717,6 +718,7 @@ module.exports = grammar
 				$1.tag_interpolation
 				$1.tag_call
 				$1.tag_string
+				$1.tag_style_function
 				$1.tag_number
 				$1.tag_reference
 				$1.tag_style_value
@@ -785,12 +787,13 @@ module.exports = grammar
 		tag_modifier_name: do token(/[A-Za-z_][A-Za-z0-9_-]*/)
 		tag_style_property_name: do token(/[$#@]?[A-Za-z_][A-Za-z0-9_$@!-]*|@@?[0-9]+[A-Za-z0-9_-]*/)
 		tag_value_identifier: do token(/\$|[A-Za-z_][A-Za-z0-9_$?-]*/)
+		tag_style_function: do token(/[A-Za-z_][A-Za-z0-9_-]*\([^)\]\n]*(?:\([^)\]\n]*\)[^)\]\n]*)*\)/)
 		tag_string: do token(choice(seq('"', /[^"\n]*/, '"'), seq("'", /[^'\n]*/, "'"), seq('`', /[^`\n]*/, '`')))
 		tag_number: do seq
 			field('value', $1.tag_number_value)
 			optional field('unit', $1.tag_unit)
 		tag_number_value: do token(/(?:\d[\d_]*(\.\d[\d_]*)?|\.\d[\d_]*)/)
-		tag_unit: do token.immediate(/[A-Za-z%]+/)
+		tag_unit: do token.immediate(prec(1, /[A-Za-z%]+/))
 		tag_expr_operator: do token(/[.,?:!+\-*\/<>=]+/)
 		tag_style_value: do token(/#[A-Za-z0-9_][A-Za-z0-9_$%()-]*|[A-Za-z_][A-Za-z0-9_$%()-]*/)
 		tag_value_raw: do token(/[^\s0-9>\]\)\(]+/)
@@ -1500,6 +1503,7 @@ module.exports = grammar
 		_type: do $1.type_reference
 
 		type_reference: do token(choice(
+			'?'
 			/[A-Za-z_$][A-Za-z0-9_.$-]*(?:\[[^\]\n]+\])+\??/
 			/[A-Za-z_$][A-Za-z0-9_.$-]*(?:<[^\n]+>)?(?:\[\])?\??/
 			/<[^>\n]+>\??/

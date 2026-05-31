@@ -170,6 +170,34 @@ css @.done c:green6
     (css_value)))
 
 ================================================================================
+css statement header with parenthesized unit
+================================================================================
+
+css size:(1ics)px
+	path stroke:currentColor
+
+--------------------------------------------------------------------------------
+
+(program
+  (css_statement
+    (css_property
+      (css_property_name))
+    (css_group
+      (css_number
+        (css_number_value)
+        (css_unit)))
+    (css_value)
+    (css_block
+      (css_rule
+        (css_part
+          (css_value))
+        (css_part
+          (css_property
+            (css_property_name)))
+        (css_part
+          (css_value))))))
+
+================================================================================
 css interpolated values and var functions
 ================================================================================
 

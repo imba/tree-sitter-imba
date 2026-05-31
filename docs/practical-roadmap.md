@@ -16,10 +16,10 @@ We are not at 80%+ practical coverage.
 
 Current strict whole-file coverage over the local target repos:
 
-- `../scrimba-next`: `671/1033` clean files, or `64.96%`.
-- `../scrimba-next`: `34.68%` clean bytes.
-- `../op`: `166/239` clean files, or `69.46%`.
-- `../op`: `48.29%` clean bytes.
+- `../scrimba-next`: `674/1033` clean files, or `65.25%`.
+- `../scrimba-next`: `35.37%` clean bytes.
+- `../op`: `167/239` clean files, or `69.87%`.
+- `../op`: `48.42%` clean bytes.
 
 The tests are in a good baseline posture:
 
@@ -45,24 +45,24 @@ coverage because the grammar has not reached that mark yet.
 
 The current high-rate blockers are:
 
-1. `class-shape` (`20.09%`): class, tag, and member declaration shapes.
-2. `css-island` (`16.49%`): CSS selectors, style shorthand, and tag-local
+1. `class-shape` (`21.83%`): class, tag, and member declaration shapes.
+2. `css-island` (`15.39%`): CSS selectors, style shorthand, and tag-local
    CSS/value lines.
-3. `string-or-interpolation` (`14.14%`): strings, regex-like syntax, template
+3. `string-or-interpolation` (`14.09%`): strings, regex-like syntax, template
    literals, and interpolation recovery.
-4. `call-expression-statement` (`13.64%`): call and parenless-call statements.
-5. `postfix-loop-statement` (`13.40%`): same-line postfix loops and loop-like
+4. `call-expression-statement` (`13.90%`): call and parenless-call statements.
+5. `postfix-loop-statement` (`13.31%`): same-line postfix loops and loop-like
    bodies.
-6. `control-flow-condition` (`9.97%`): control heads and suite recovery.
-7. `assignment-expression-recovery` (`6.54%`): assignment expression recovery.
-8. `lexical-declaration-recovery` (`6.46%`): `let`/`const` declarations and
+6. `control-flow-condition` (`10.16%`): control heads and suite recovery.
+7. `tag-island` (`6.16%`): tag expression and body recovery.
+8. `assignment-expression-recovery` (`6.15%`): assignment expression recovery.
+9. `lexical-declaration-recovery` (`6.02%`): `let`/`const` declarations and
    initializer variants.
-9. `tag-island` (`6.42%`): tag expression and body recovery.
-10. `object-array-config` (`5.53%`): object, array, and config literal
+10. `object-array-config` (`5.20%`): object, array, and config literal
     recovery.
 
 The earlier `expression-statement-recovery` bucket has been split enough to
-fall to `3.20%`. It is now instrumentation and sync-loss debt, not the primary
+fall to `3.72%`. It is now instrumentation and sync-loss debt, not the primary
 design driver. The first design task is to avoid reintroducing broad expression
 ambiguity while fixing the concrete buckets now exposed.
 
@@ -188,10 +188,12 @@ Move the grammar toward a "structural shell plus islands" design:
    because this bucket overlaps with tags, CSS, and object/config recovery.
 
 4. Build a CSS/tag recovery layer.
-   Prioritize CSS value lines with functions such as `var(...)`, tag style
-   blocks like `[d:hcc g:1ffg]`, dynamic tag heads, text/expression children,
-   and nested tag-local CSS. CSS and tags should be designed together because
-   many failed slices alternate between tag heads and style islands.
+   Parenthesized CSS statement-header units, tag style functions such as
+   `repeat(...)`, and percent units are covered. Continue with CSS value lines
+   with functions such as `var(...)`, tag style blocks like `[d:hcc g:1ffg]`,
+   dynamic tag heads, text/expression children, and nested tag-local CSS. CSS
+   and tags should be designed together because many failed slices alternate
+   between tag heads and style islands.
 
 5. Improve remaining string/interpolation recovery.
    Keep Imba's distinction between interpolating and non-interpolating strings:
