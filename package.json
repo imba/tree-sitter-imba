@@ -23,7 +23,7 @@
     "wasm": {
       "command": "tree-sitter build-wasm",
       "dependencies": [
-        "build"
+        "generate-grammar"
       ]
     },
     "pg": {
