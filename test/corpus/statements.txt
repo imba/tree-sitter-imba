@@ -8,9 +8,10 @@ class Worker < Base
 
 (program
   (class_declaration
-    (identifier)
-    (class_heritage
+    (class_name
       (identifier))
+    (class_heritage
+      (type_reference))
     (class_body
       (getter
         (property_identifier)
@@ -28,9 +29,10 @@ class Worker < Base
 
 (program
   (class_declaration
-    (identifier)
-    (class_heritage
+    (class_name
       (identifier))
+    (class_heritage
+      (type_reference))
     (class_body
       (field_definition
         (property_identifier))
@@ -54,7 +56,7 @@ def subtract
     (identifier)
     (statement_block
       (yes)))
-	(function_declaration
+  (function_declaration
     (identifier)
     (statement_block
       (no))))
@@ -74,11 +76,11 @@ def add
   (function_declaration
     (identifier)
     (statement_block
-      (yes)
-      (if_statement
+      (postfix_condition_statement
         (yes)
-        (block
-          (no)))
+        (yes))
+      (statement_block
+        (no))
       (function_declaration
         (identifier)
         (statement_block
@@ -120,9 +122,10 @@ class Worker < Base
 
 (program
   (class_declaration
-    (identifier)
-    (class_heritage
+    (class_name
       (identifier))
+    (class_heritage
+      (type_reference))
     (class_body
       (method_definition
         (property_identifier)
@@ -139,9 +142,10 @@ class Worker < Base
 
 (program
   (class_declaration
-    (identifier)
-    (class_heritage
+    (class_name
       (identifier))
+    (class_heritage
+      (type_reference))
     (class_body
       (setter
         (property_identifier)
@@ -161,9 +165,10 @@ class Worker < Base
 
 (program
   (class_declaration
-    (identifier)
-    (class_heritage
+    (class_name
       (identifier))
+    (class_heritage
+      (type_reference))
     (class_body
       (setter
         (property_identifier)
@@ -197,9 +202,9 @@ def add
       (return_statement
         (yes)))))
 
-============================================
+================================================================================
 Imports
-============================================
+================================================================================
 
 import defaultMember from "module-name";
 import * as name from "module-name";
@@ -211,39 +216,111 @@ import defaultMember, { member1, member2 as alias2 } from "module-name";
 import defaultMember, * as name from "module-name";
 import "module-name";
 import { member1 , member2 as alias2, } from "module-name";
+import {
+	member1
+	member2 as alias2
+} from "module-name";
 # import("a");
 # import("a").then((m) => {});
 # import.meta.url;
 
-----
+--------------------------------------------------------------------------------
 
 (program
   (import_statement
-    (import_clause (identifier)) (string (string_fragment)))
+    (import_clause
+      (identifier))
+    (string
+      (string_fragment)))
   (import_statement
-    (import_clause (namespace_import (identifier))) (string (string_fragment)))
+    (import_clause
+      (namespace_import
+        (identifier)))
+    (string
+      (string_fragment)))
   (import_statement
-    (import_clause (named_imports (import_specifier (identifier)))) (string (string_fragment)))
+    (import_clause
+      (named_imports
+        (import_specifier
+          (identifier))))
+    (string
+      (string_fragment)))
   (import_statement
-    (import_clause (named_imports (import_specifier (identifier)) (import_specifier (identifier)))) (string (string_fragment)))
+    (import_clause
+      (named_imports
+        (import_specifier
+          (identifier))
+        (import_specifier
+          (identifier))))
+    (string
+      (string_fragment)))
   (import_statement
-    (import_clause (named_imports (import_specifier (identifier)) (import_specifier (identifier) (identifier)))) (string (string_fragment)))
+    (import_clause
+      (named_imports
+        (import_specifier
+          (identifier))
+        (import_specifier
+          (identifier)
+          (identifier))))
+    (string
+      (string_fragment)))
   (import_statement
-    (import_clause (named_imports (import_specifier (string (string_fragment)) (identifier)))) (string (string_fragment)))
+    (import_clause
+      (named_imports
+        (import_specifier
+          (string
+            (string_fragment))
+          (identifier))))
+    (string
+      (string_fragment)))
   (import_statement
-    (import_clause (identifier) (named_imports (import_specifier (identifier)) (import_specifier (identifier) (identifier)))) (string (string_fragment)))
+    (import_clause
+      (identifier)
+      (named_imports
+        (import_specifier
+          (identifier))
+        (import_specifier
+          (identifier)
+          (identifier))))
+    (string
+      (string_fragment)))
   (import_statement
-    (import_clause (identifier) (namespace_import (identifier))) (string (string_fragment)))
+    (import_clause
+      (identifier)
+      (namespace_import
+        (identifier)))
+    (string
+      (string_fragment)))
   (import_statement
-    (string (string_fragment)))
+    (string
+      (string_fragment)))
   (import_statement
-    (import_clause (named_imports (import_specifier (identifier)) (import_specifier (identifier) (identifier)))) (string (string_fragment)))
-  (comment)  (comment)  (comment))
+    (import_clause
+      (named_imports
+        (import_specifier
+          (identifier))
+        (import_specifier
+          (identifier)
+          (identifier))))
+    (string
+      (string_fragment)))
+  (import_statement
+    (import_clause
+      (named_imports
+        (import_specifier
+          (identifier))
+        (import_specifier
+          (identifier)
+          (identifier))))
+    (string
+      (string_fragment)))
+  (comment)
+  (comment)
+  (comment))
 
-
-============================================
+================================================================================
 Exports
-============================================
+================================================================================
 
 export { name1, name2, name3, nameN };
 export { variable1 as name1, variable2 as name2, nameN };
@@ -266,74 +343,128 @@ export { import1 as name1, import2 as name2, nameN } from 'foo';
 export { import1 as "string name" } from 'foo';
 export { "string import" as "string export" } from 'foo';
 
-----
+--------------------------------------------------------------------------------
 
 (program
   (export_statement
     (export_clause
-      (export_specifier name: (identifier))
-      (export_specifier name: (identifier))
-      (export_specifier name: (identifier))
-      (export_specifier name: (identifier))))
+      (export_specifier
+        name: (identifier))
+      (export_specifier
+        name: (identifier))
+      (export_specifier
+        name: (identifier))
+      (export_specifier
+        name: (identifier))))
   (export_statement
     (export_clause
-      (export_specifier name: (identifier) alias: (identifier))
-      (export_specifier name: (identifier) alias: (identifier))
-      (export_specifier name: (identifier))))
+      (export_specifier
+        name: (identifier)
+        alias: (identifier))
+      (export_specifier
+        name: (identifier)
+        alias: (identifier))
+      (export_specifier
+        name: (identifier))))
   (export_statement
     (export_clause
-      (export_specifier name: (identifier) alias: (string (string_fragment)))))
+      (export_specifier
+        name: (identifier)
+        alias: (string
+          (string_fragment)))))
   (export_statement
     declaration: (lexical_declaration
-      (variable_declarator name: (identifier))
-      (variable_declarator name: (identifier))
-      (variable_declarator name: (identifier))))
+      (variable_declarator
+        name: (identifier))
+      (variable_declarator
+        name: (identifier))
+      (variable_declarator
+        name: (identifier))))
   (export_statement
     declaration: (lexical_declaration
-      (variable_declarator name: (identifier) value: (identifier))
-      (variable_declarator name: (identifier) value: (identifier))
-      (variable_declarator name: (identifier))
-      (variable_declarator name: (identifier))))
+      (variable_declarator
+        name: (identifier)
+        value: (identifier))
+      (variable_declarator
+        name: (identifier)
+        value: (identifier))
+      (variable_declarator
+        name: (identifier))
+      (variable_declarator
+        name: (identifier))))
   (export_statement
     value: (identifier))
   (export_statement
     value: (object
-      (pair key: (property_identifier) value: (number))
-      (pair key: (property_identifier) value: (array))))
+      (pair
+        key: (property_identifier)
+        value: (number))
+      (pair
+        key: (property_identifier)
+        value: (array))))
   (export_statement
     value: (arrow_function
-          body: (yes)))
+      body: (yes)))
   (export_statement
-    declaration: (function_declaration name: (identifier) body: (statement_block
-            (yes))))
-	(export_statement
-    (export_clause (export_specifier name: (identifier) alias: (identifier))))
-  (export_statement
-    source: (string (string_fragment)))
-  (export_statement
-    (namespace_export (identifier))
-    source: (string (string_fragment)))
-  (export_statement
-    (namespace_export (string (string_fragment)))
-    source: (string (string_fragment)))
+    declaration: (function_declaration
+      name: (identifier)
+      body: (statement_block
+        (yes))))
   (export_statement
     (export_clause
-      (export_specifier name: (identifier))
-      (export_specifier name: (identifier))
-      (export_specifier name: (identifier)))
-    source: (string (string_fragment)))
+      (export_specifier
+        name: (identifier)
+        alias: (identifier))))
+  (export_statement
+    source: (string
+      (string_fragment)))
+  (export_statement
+    (namespace_export
+      (identifier))
+    source: (string
+      (string_fragment)))
+  (export_statement
+    (namespace_export
+      (string
+        (string_fragment)))
+    source: (string
+      (string_fragment)))
   (export_statement
     (export_clause
-      (export_specifier name: (identifier) alias: (identifier))
-      (export_specifier name: (identifier) alias: (identifier))
-      (export_specifier name: (identifier)))
-    source: (string (string_fragment)))
+      (export_specifier
+        name: (identifier))
+      (export_specifier
+        name: (identifier))
+      (export_specifier
+        name: (identifier)))
+    source: (string
+      (string_fragment)))
   (export_statement
     (export_clause
-      (export_specifier name: (identifier) alias: (string (string_fragment))))
-    source: (string (string_fragment)))
+      (export_specifier
+        name: (identifier)
+        alias: (identifier))
+      (export_specifier
+        name: (identifier)
+        alias: (identifier))
+      (export_specifier
+        name: (identifier)))
+    source: (string
+      (string_fragment)))
   (export_statement
     (export_clause
-      (export_specifier name: (string (string_fragment)) alias: (string (string_fragment))))
-    source: (string (string_fragment))))
-
+      (export_specifier
+        name: (identifier)
+        alias: (string
+          (string_fragment))))
+    source: (string
+      (string_fragment)))
+  (export_statement
+    (export_clause
+      (export_specifier
+        name: (string
+          (string_fragment))
+        alias: (string
+          (string_fragment))))
+    source: (string
+      (string_fragment))))

@@ -1,0 +1,362 @@
+================================================================================
+course shorthand, units, and postfix await
+================================================================================
+global class CourseEntry < OPEmbed
+	visited @event.pov.throttle(10s)
+	entries @children(!&.self-hidden?).sorted(_pos:1)
+
+	def publish item
+		await item.save! if item.dirty?
+		try completed = yes
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    (class_body
+      (field_definition
+        (property_identifier)
+        (decorator
+          (call_expression
+            (member_expression
+              (member_expression
+                (decorator_identifier)
+                (property_identifier))
+              (property_identifier))
+            (arguments
+              (number)))))
+      (field_definition
+        (property_identifier)
+        (decorator
+          (call_expression
+            (member_expression
+              (call_expression
+                (decorator_identifier)
+                (arguments
+                  (unary_expression
+                    (shorthand_function
+                      (property_identifier)))))
+              (property_identifier))
+            (arguments
+              (pair
+                (property_identifier)
+                (number))))))
+      (method_definition
+        (property_identifier)
+        (formal_parameters
+          (identifier))
+        (statement_block
+          (postfix_condition_statement
+            (unary_expression
+              (bang_expression
+                (member_expression
+                  (identifier)
+                  (property_identifier))))
+            (member_expression
+              (identifier)
+              (property_identifier)))
+          (unary_expression
+            (assignment_expression
+              (identifier)
+              (yes))))))))
+
+================================================================================
+typed and decorated getters
+================================================================================
+global class CourseEntry < OPEmbed
+	get course\Course
+		$root
+
+	@computed get resumable
+		lessons.desc('visited', yes).at(0)
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    (class_body
+      (getter
+        (property_identifier)
+        (type_reference)
+        (statement_block
+          (identifier)))
+      (getter
+        (decorator
+          (decorator_identifier))
+        (property_identifier)
+        (statement_block
+          (call_expression
+            (member_expression
+              (call_expression
+                (member_expression
+                  (identifier)
+                  (property_identifier))
+                (arguments
+                  (string
+                    (string_fragment))
+                  (yes)))
+              (property_identifier))
+            (arguments
+              (number))))))))
+
+================================================================================
+method parameter with optional marker type
+================================================================================
+global class Course < OPObject
+	def pagestat label, value\?
+		value
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    modifier: (class_modifier)
+    name: (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    body: (class_body
+      member: (method_definition
+        name: (property_identifier)
+        parameters: (formal_parameters
+          (identifier)
+          (typed_parameter
+            name: (identifier)
+            type: (type_reference)))
+        body: (statement_block
+          (identifier))))))
+
+================================================================================
+tag and css recovery
+================================================================================
+global class CourseEntry < OPEmbed
+	def op-breadcrumbs
+		<div>
+			css span @after content:"/" @last:"" mx:1ex o:0.6
+			for item in path.slice(1)
+				<span> item.name
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    (class_body
+      (method_definition
+        (property_identifier)
+        (statement_block
+          (tag_statement
+            (tag_element
+              (tag_name))
+            (block
+              (css_statement
+                (css_value)
+                (css_selector)
+                (css_property
+                  (css_property_name))
+                (css_string)
+                (css_property
+                  (css_property_name))
+                (css_string)
+                (css_property
+                  (css_property_name))
+                (css_number
+                  (css_number_value)
+                  (css_unit))
+                (css_property
+                  (css_property_name))
+                (css_number
+                  (css_number_value)))
+              (for_statement
+                (identifier)
+                (call_expression
+                  (member_expression
+                    (identifier)
+                    (property_identifier))
+                  (arguments
+                    (number)))
+                (block
+                  (tag_statement
+                    (tag_element
+                      (tag_name))
+                    (member_expression
+                      (identifier)
+                      (property_identifier))))))))))))
+
+================================================================================
+parenless string call recovery
+================================================================================
+def test
+	OP.logged "Error {id}", e, {urgent:yes}
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (parenless_call_statement
+        (member_expression
+          (identifier)
+          (property_identifier))
+        (parenless_call_statement_raw_tail)))))
+
+================================================================================
+rich tag highlighting parts
+================================================================================
+def op
+	<section.xli data=self @click.!closest('a,op-button').emit('open',self)>
+		<ostat(modules.size > 3 ? modules : lessons)>
+		<div[d:hcc miw:1fis $progress:{prog * 100}] .completed=completed>
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (tag_statement
+        (tag_element
+          (tag_name)
+          (tag_modifier
+            (tag_modifier_name))
+          (tag_attribute
+            (tag_attribute_name)
+            (tag_value
+              (tag_value_identifier)))
+          (tag_event
+            (tag_modifier_name)
+            (tag_modifier
+              (tag_modifier_name)
+              (tag_call
+                (tag_string)))
+            (tag_modifier
+              (tag_modifier_name)
+              (tag_call
+                (tag_string)
+                (tag_expr_operator)
+                (tag_value_identifier)))))
+        (block
+          (tag_statement
+            (tag_element
+              (tag_name)
+              (tag_call
+                (tag_value_identifier)
+                (tag_expr_operator)
+                (tag_value_identifier)
+                (tag_expr_operator)
+                (tag_number
+                  (tag_number_value))
+                (tag_expr_operator)
+                (tag_value_identifier)
+                (tag_expr_operator)
+                (tag_value_identifier)))
+            (tag_statement
+              (tag_element
+                (tag_name)
+                (tag_style_block
+                  (tag_style_property
+                    (tag_style_property_name)
+                    (tag_value_identifier))
+                  (tag_style_property
+                    (tag_style_property_name)
+                    (tag_number
+                      (tag_number_value)
+                      (tag_unit)))
+                  (tag_style_property
+                    (tag_style_property_name)
+                    (tag_interpolation
+                      (tag_value_identifier)
+                      (tag_expr_operator)
+                      (tag_number
+                        (tag_number_value)))))
+                (tag_modifier
+                  (tag_modifier_name)
+                  (tag_value
+                    (tag_value_identifier)))))))))))
+
+================================================================================
+tag style functions and percent units
+================================================================================
+def render
+	<.teachers[d:grid gtc:repeat(auto-fit,minmax(320px,1fr)) g:4]>
+		<otile(teacher) [w:100% contain:layout]>
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (tag_statement
+        (tag_element
+          (tag_modifier
+            (tag_modifier_name))
+          (tag_style_block
+            (tag_style_property
+              (tag_style_property_name)
+              (tag_value_identifier))
+            (tag_style_property
+              (tag_style_property_name)
+              (tag_style_function))
+            (tag_style_property
+              (tag_style_property_name)
+              (tag_number
+                (tag_number_value)))))
+        (block
+          (tag_statement
+            (tag_element
+              (tag_name)
+              (tag_call
+                (tag_value_identifier))
+              (tag_style_block
+                (tag_style_property
+                  (tag_style_property_name)
+                  (tag_number
+                    (tag_number_value)
+                    (tag_unit)))
+                (tag_style_property
+                  (tag_style_property_name)
+                  (tag_value_identifier))))))))))
+
+================================================================================
+tag style interpolated value with unit
+================================================================================
+def render
+	<self[w:{Math.max(data.width or 430, 430)}px]>
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (tag_statement
+        (tag_element
+          (tag_name)
+          (tag_style_block
+            (tag_style_property
+              (tag_style_property_name)
+              (tag_interpolation
+                (tag_value_identifier)
+                (tag_expr_operator)
+                (tag_value_identifier)
+                (tag_call
+                  (tag_value_identifier)
+                  (tag_expr_operator)
+                  (tag_value_identifier)
+                  (tag_value_identifier)
+                  (tag_number
+                    (tag_number_value))
+                  (tag_expr_operator)
+                  (tag_number
+                    (tag_number_value))))
+              (tag_unit))))))))

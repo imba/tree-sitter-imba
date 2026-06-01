@@ -16,6 +16,14 @@
         "named": true
       },
       {
+        "type": "mixin_declaration",
+        "named": true
+      },
+      {
+        "type": "tag_declaration",
+        "named": true
+      },
+      {
         "type": "variable_declaration",
         "named": true
       }
@@ -26,6 +34,10 @@
     "named": true,
     "subtypes": [
       {
+        "type": "arrow_function",
+        "named": true
+      },
+      {
         "type": "assignment_expression",
         "named": true
       },
@@ -34,19 +46,31 @@
         "named": true
       },
       {
+        "type": "binary_expression",
+        "named": true
+      },
+      {
+        "type": "for_statement",
+        "named": true
+      },
+      {
+        "type": "new_expression",
+        "named": true
+      },
+      {
         "type": "primary_expression",
         "named": true
       },
       {
-        "type": "self_closing_tag_element",
+        "type": "ternary_expression",
         "named": true
       },
       {
-        "type": "tag_element",
+        "type": "type_cast_expression",
         "named": true
       },
       {
-        "type": "tag_fragment",
+        "type": "unary_expression",
         "named": true
       }
     ]
@@ -56,11 +80,27 @@
     "named": true,
     "subtypes": [
       {
+        "type": "array_pattern",
+        "named": true
+      },
+      {
+        "type": "at_property_identifier",
+        "named": true
+      },
+      {
         "type": "identifier",
         "named": true
       },
       {
         "type": "member_expression",
+        "named": true
+      },
+      {
+        "type": "object_pattern",
+        "named": true
+      },
+      {
+        "type": "private_property_identifier",
         "named": true
       },
       {
@@ -86,7 +126,11 @@
         "named": true
       },
       {
-        "type": "arrow_function",
+        "type": "at_property_identifier",
+        "named": true
+      },
+      {
+        "type": "bang_expression",
         "named": true
       },
       {
@@ -114,6 +158,10 @@
         "named": true
       },
       {
+        "type": "method_modifier",
+        "named": true
+      },
+      {
         "type": "no",
         "named": true
       },
@@ -134,6 +182,22 @@
         "named": true
       },
       {
+        "type": "placeholder",
+        "named": true
+      },
+      {
+        "type": "private_property_identifier",
+        "named": true
+      },
+      {
+        "type": "regex",
+        "named": true
+      },
+      {
+        "type": "shorthand_function",
+        "named": true
+      },
+      {
         "type": "string",
         "named": true
       },
@@ -143,6 +207,14 @@
       },
       {
         "type": "super",
+        "named": true
+      },
+      {
+        "type": "tag_element",
+        "named": true
+      },
+      {
+        "type": "template_string",
         "named": true
       },
       {
@@ -164,52 +236,6 @@
     ]
   },
   {
-    "type": "statement",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "break_statement",
-        "named": true
-      },
-      {
-        "type": "continue_statement",
-        "named": true
-      },
-      {
-        "type": "debugger_statement",
-        "named": true
-      },
-      {
-        "type": "declaration",
-        "named": true
-      },
-      {
-        "type": "export_statement",
-        "named": true
-      },
-      {
-        "type": "expression_statement",
-        "named": true
-      },
-      {
-        "type": "if_statement",
-        "named": true
-      },
-      {
-        "type": "import_statement",
-        "named": true
-      },
-      {
-        "type": "return_statement",
-        "named": true
-      },
-      {
-        "type": "statement_block",
-        "named": true
-      }
-    ]
-  },
-  {
     "type": "arguments",
     "named": true,
     "fields": {},
@@ -222,6 +248,18 @@
           "named": true
         },
         {
+          "type": "pad_call_expression",
+          "named": true
+        },
+        {
+          "type": "pair",
+          "named": true
+        },
+        {
+          "type": "parenless_call_expression",
+          "named": true
+        },
+        {
           "type": "spread_element",
           "named": true
         }
@@ -231,11 +269,26 @@
   {
     "type": "array",
     "named": true,
-    "fields": {},
+    "fields": {
+      "trailing_comment": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
         {
           "type": "expression_statement",
           "named": true
@@ -275,7 +328,107 @@
         "required": false,
         "types": [
           {
-            "type": "statement",
+            "type": "break_statement",
+            "named": true
+          },
+          {
+            "type": "comment",
+            "named": true
+          },
+          {
+            "type": "compile_condition_statement",
+            "named": true
+          },
+          {
+            "type": "continue_statement",
+            "named": true
+          },
+          {
+            "type": "continued_member_statement",
+            "named": true
+          },
+          {
+            "type": "css_statement",
+            "named": true
+          },
+          {
+            "type": "debugger_statement",
+            "named": true
+          },
+          {
+            "type": "declaration",
+            "named": true
+          },
+          {
+            "type": "decorated_field_statement",
+            "named": true
+          },
+          {
+            "type": "elif_clause",
+            "named": true
+          },
+          {
+            "type": "else_clause",
+            "named": true
+          },
+          {
+            "type": "export_statement",
+            "named": true
+          },
+          {
+            "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "import_statement",
+            "named": true
+          },
+          {
+            "type": "parenless_call_statement",
+            "named": true
+          },
+          {
+            "type": "parenless_do_statement",
+            "named": true
+          },
+          {
+            "type": "postfix_condition_statement",
+            "named": true
+          },
+          {
+            "type": "postfix_control_statement",
+            "named": true
+          },
+          {
+            "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "statement_block",
+            "named": true
+          },
+          {
+            "type": "tag_statement",
+            "named": true
+          },
+          {
+            "type": "throw_statement",
+            "named": true
+          },
+          {
+            "type": "try_statement",
+            "named": true
+          },
+          {
+            "type": "update_statement",
+            "named": true
+          },
+          {
+            "type": "while_statement",
             "named": true
           }
         ]
@@ -285,6 +438,10 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
         {
           "type": "formal_parameters",
           "named": true
@@ -301,6 +458,10 @@
         "required": true,
         "types": [
           {
+            "type": "at_property_identifier",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
@@ -313,12 +474,34 @@
             "named": true
           },
           {
+            "type": "private_property_identifier",
+            "named": true
+          },
+          {
             "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "typed_identifier",
             "named": true
           },
           {
             "type": "undefined",
             "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "=",
+            "named": false
+          },
+          {
+            "type": "=?",
+            "named": false
           }
         ]
       },
@@ -345,6 +528,10 @@
           {
             "type": "pattern",
             "named": true
+          },
+          {
+            "type": "typed_parameter",
+            "named": true
           }
         ]
       },
@@ -369,6 +556,10 @@
         "required": true,
         "types": [
           {
+            "type": "at_property_identifier",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
@@ -378,6 +569,10 @@
           },
           {
             "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "private_property_identifier",
             "named": true
           },
           {
@@ -395,11 +590,19 @@
             "named": false
           },
           {
+            "type": "%=?",
+            "named": false
+          },
+          {
             "type": "&&=",
             "named": false
           },
           {
             "type": "&=",
+            "named": false
+          },
+          {
+            "type": "&=?",
             "named": false
           },
           {
@@ -411,7 +614,15 @@
             "named": false
           },
           {
+            "type": "*=?",
+            "named": false
+          },
+          {
             "type": "+=",
+            "named": false
+          },
+          {
+            "type": "+=?",
             "named": false
           },
           {
@@ -419,7 +630,15 @@
             "named": false
           },
           {
+            "type": "-=?",
+            "named": false
+          },
+          {
             "type": "/=",
+            "named": false
+          },
+          {
+            "type": "/=?",
             "named": false
           },
           {
@@ -443,11 +662,27 @@
             "named": false
           },
           {
+            "type": "^=?",
+            "named": false
+          },
+          {
             "type": "|=",
             "named": false
           },
           {
+            "type": "|=?",
+            "named": false
+          },
+          {
             "type": "||=",
+            "named": false
+          },
+          {
+            "type": "~=",
+            "named": false
+          },
+          {
+            "type": "~=?",
             "named": false
           }
         ]
@@ -465,6 +700,99 @@
     }
   },
   {
+    "type": "bang_expression",
+    "named": true,
+    "fields": {
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "binary_expression",
+    "named": true,
+    "fields": {
+      "left": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "augmented_assignment_expression",
+            "named": true
+          },
+          {
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "binary_operator",
+            "named": true
+          }
+        ]
+      },
+      "right": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "augmented_assignment_expression",
+            "named": true
+          },
+          {
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "binary_operator",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "block",
     "named": true,
     "fields": {},
@@ -473,7 +801,122 @@
       "required": true,
       "types": [
         {
-          "type": "statement",
+          "type": "break_statement",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "compile_condition_statement",
+          "named": true
+        },
+        {
+          "type": "continue_statement",
+          "named": true
+        },
+        {
+          "type": "continued_member_statement",
+          "named": true
+        },
+        {
+          "type": "css_statement",
+          "named": true
+        },
+        {
+          "type": "debugger_statement",
+          "named": true
+        },
+        {
+          "type": "declaration",
+          "named": true
+        },
+        {
+          "type": "decorated_field_statement",
+          "named": true
+        },
+        {
+          "type": "elif_clause",
+          "named": true
+        },
+        {
+          "type": "else_clause",
+          "named": true
+        },
+        {
+          "type": "export_statement",
+          "named": true
+        },
+        {
+          "type": "expression_statement",
+          "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "import_statement",
+          "named": true
+        },
+        {
+          "type": "parenless_call_statement",
+          "named": true
+        },
+        {
+          "type": "parenless_do_statement",
+          "named": true
+        },
+        {
+          "type": "postfix_condition_statement",
+          "named": true
+        },
+        {
+          "type": "postfix_control_statement",
+          "named": true
+        },
+        {
+          "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "statement_block",
+          "named": true
+        },
+        {
+          "type": "tag_statement",
+          "named": true
+        },
+        {
+          "type": "throw_statement",
+          "named": true
+        },
+        {
+          "type": "try_statement",
+          "named": true
+        },
+        {
+          "type": "update_statement",
+          "named": true
+        },
+        {
+          "type": "while_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "break_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "expression_statement",
           "named": true
         }
       ]
@@ -490,6 +933,14 @@
           {
             "type": "arguments",
             "named": true
+          },
+          {
+            "type": "arrow_function",
+            "named": true
+          },
+          {
+            "type": "template_string",
+            "named": true
           }
         ]
       },
@@ -498,7 +949,11 @@
         "required": true,
         "types": [
           {
-            "type": "expression_statement",
+            "type": "decorator_identifier",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -516,6 +971,32 @@
     }
   },
   {
+    "type": "catch_clause",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "parameter": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "pattern",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "class_body",
     "named": true,
     "fields": {
@@ -523,6 +1004,14 @@
         "multiple": true,
         "required": false,
         "types": [
+          {
+            "type": "comment",
+            "named": true
+          },
+          {
+            "type": "css_statement",
+            "named": true
+          },
           {
             "type": "field_definition",
             "named": true
@@ -532,11 +1021,23 @@
             "named": true
           },
           {
+            "type": "leading_decorated_field_definition",
+            "named": true
+          },
+          {
             "type": "method_definition",
             "named": true
           },
           {
+            "type": "mixin_application",
+            "named": true
+          },
+          {
             "type": "setter",
+            "named": true
+          },
+          {
+            "type": "tag_statement",
             "named": true
           }
         ]
@@ -557,12 +1058,22 @@
           }
         ]
       },
+      "modifier": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "class_modifier",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "identifier",
+            "type": "class_name",
             "named": true
           }
         ]
@@ -590,10 +1101,78 @@
           {
             "type": "<",
             "named": false
+          },
+          {
+            "type": ">",
+            "named": false
           }
         ]
       }
     },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "type_reference",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "class_modifier",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "class_name",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "at_property_identifier",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "type_parameters",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "comment",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "compile_condition_statement",
+    "named": true,
+    "fields": {
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "method_modifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "computed_property_name",
+    "named": true,
+    "fields": {},
     "children": {
       "multiple": false,
       "required": true,
@@ -606,12 +1185,174 @@
     }
   },
   {
-    "type": "comment",
+    "type": "continue_statement",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "expression_statement",
+          "named": true
+        }
+      ]
+    }
   },
   {
-    "type": "computed_property_name",
+    "type": "continued_member_statement",
+    "named": true,
+    "fields": {
+      "object": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "bang_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "member_continuation",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "css_arguments",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "css_function",
+          "named": true
+        },
+        {
+          "type": "css_group",
+          "named": true
+        },
+        {
+          "type": "css_interpolation",
+          "named": true
+        },
+        {
+          "type": "css_number",
+          "named": true
+        },
+        {
+          "type": "css_operator",
+          "named": true
+        },
+        {
+          "type": "css_selector",
+          "named": true
+        },
+        {
+          "type": "css_string",
+          "named": true
+        },
+        {
+          "type": "css_value",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "css_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "css_rule",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "css_function",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "css_arguments",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "css_selector",
+            "named": true
+          },
+          {
+            "type": "css_value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "css_number",
+    "named": true,
+    "fields": {
+      "unit": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "css_unit",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "css_number_value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "css_part",
     "named": true,
     "fields": {},
     "children": {
@@ -619,7 +1360,319 @@
       "required": true,
       "types": [
         {
-          "type": "expression_statement",
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "css_function",
+          "named": true
+        },
+        {
+          "type": "css_group",
+          "named": true
+        },
+        {
+          "type": "css_interpolation",
+          "named": true
+        },
+        {
+          "type": "css_number",
+          "named": true
+        },
+        {
+          "type": "css_operator",
+          "named": true
+        },
+        {
+          "type": "css_property",
+          "named": true
+        },
+        {
+          "type": "css_selector",
+          "named": true
+        },
+        {
+          "type": "css_string",
+          "named": true
+        },
+        {
+          "type": "css_value",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "css_property",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "css_property_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "css_rule",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "css_block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "css_part",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "css_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "css_block",
+            "named": true
+          }
+        ]
+      },
+      "selector": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "css_function",
+            "named": true
+          },
+          {
+            "type": "css_group",
+            "named": true
+          },
+          {
+            "type": "css_interpolation",
+            "named": true
+          },
+          {
+            "type": "css_number",
+            "named": true
+          },
+          {
+            "type": "css_operator",
+            "named": true
+          },
+          {
+            "type": "css_property",
+            "named": true
+          },
+          {
+            "type": "css_selector",
+            "named": true
+          },
+          {
+            "type": "css_string",
+            "named": true
+          },
+          {
+            "type": "css_value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "decorated_field_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "statement_block",
+            "named": true
+          }
+        ]
+      },
+      "decorator": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "decorator",
+            "named": true
+          }
+        ]
+      },
+      "modifier": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "and",
+            "named": false
+          },
+          {
+            "type": "declare",
+            "named": false
+          },
+          {
+            "type": "method_modifier",
+            "named": true
+          },
+          {
+            "type": "or",
+            "named": false
+          }
+        ]
+      },
+      "property": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "\\",
+            "named": false
+          },
+          {
+            "type": "at_property_identifier",
+            "named": true
+          },
+          {
+            "type": "computed_property_name",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "private_property_identifier",
+            "named": true
+          },
+          {
+            "type": "property_identifier",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "type_reference",
+            "named": true
+          }
+        ]
+      },
+      "trailing_comment": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_reference",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "parenless_member_call_expression",
+            "named": true
+          },
+          {
+            "type": "parenless_named_call_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "decorated_method_name",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "decorator_identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_reference",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "type_parameters",
           "named": true
         }
       ]
@@ -638,7 +1691,7 @@
           "named": true
         },
         {
-          "type": "identifier",
+          "type": "decorator_identifier",
           "named": true
         },
         {
@@ -646,6 +1699,94 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "elif_clause",
+    "named": true,
+    "fields": {
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "lexical_declaration",
+            "named": true
+          }
+        ]
+      },
+      "consequence": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "trailing_comment": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "else_clause",
+    "named": true,
+    "fields": {
+      "consequence": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "break_statement",
+            "named": true
+          },
+          {
+            "type": "continue_statement",
+            "named": true
+          },
+          {
+            "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "parenless_call_statement",
+            "named": true
+          },
+          {
+            "type": "parenless_do_statement",
+            "named": true
+          },
+          {
+            "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "throw_statement",
+            "named": true
+          },
+          {
+            "type": "update_statement",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -761,10 +1902,60 @@
     "type": "field_definition",
     "named": true,
     "fields": {
-      "property": {
+      "body": {
         "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "statement_block",
+            "named": true
+          }
+        ]
+      },
+      "decorator": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "decorator",
+            "named": true
+          }
+        ]
+      },
+      "modifier": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "and",
+            "named": false
+          },
+          {
+            "type": "declare",
+            "named": false
+          },
+          {
+            "type": "method_modifier",
+            "named": true
+          },
+          {
+            "type": "or",
+            "named": false
+          }
+        ]
+      },
+      "property": {
+        "multiple": true,
         "required": true,
         "types": [
+          {
+            "type": "\\",
+            "named": false
+          },
+          {
+            "type": "at_property_identifier",
+            "named": true
+          },
           {
             "type": "computed_property_name",
             "named": true
@@ -784,6 +1975,158 @@
           {
             "type": "string",
             "named": true
+          },
+          {
+            "type": "type_reference",
+            "named": true
+          }
+        ]
+      },
+      "trailing_comment": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_reference",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "parenless_member_call_expression",
+            "named": true
+          },
+          {
+            "type": "parenless_named_call_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "finally_clause",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "for_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "expression_statement",
+            "named": true
+          }
+        ]
+      },
+      "left": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "pattern",
+            "named": true
+          },
+          {
+            "type": "typed_identifier",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "in",
+            "named": false
+          },
+          {
+            "type": "of",
+            "named": false
+          }
+        ]
+      },
+      "right": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression_statement",
+            "named": true
+          }
+        ]
+      },
+      "trailing_comment": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
           }
         ]
       }
@@ -798,11 +2141,19 @@
       "required": false,
       "types": [
         {
+          "type": "assignment_expression",
+          "named": true
+        },
+        {
           "type": "assignment_pattern",
           "named": true
         },
         {
           "type": "pattern",
+          "named": true
+        },
+        {
+          "type": "typed_parameter",
           "named": true
         }
       ]
@@ -827,7 +2178,15 @@
         "required": true,
         "types": [
           {
+            "type": "decorated_method_name",
+            "named": true
+          },
+          {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "typed_identifier",
             "named": true
           }
         ]
@@ -850,7 +2209,7 @@
     "fields": {
       "body": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "statement_block",
@@ -858,10 +2217,42 @@
           }
         ]
       },
+      "decorator": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "decorator",
+            "named": true
+          }
+        ]
+      },
+      "modifier": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "declare",
+            "named": false
+          },
+          {
+            "type": "method_modifier",
+            "named": true
+          }
+        ]
+      },
       "name": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
+          {
+            "type": "\\",
+            "named": false
+          },
+          {
+            "type": "at_property_identifier",
+            "named": true
+          },
           {
             "type": "computed_property_name",
             "named": true
@@ -881,6 +2272,30 @@
           {
             "type": "string",
             "named": true
+          },
+          {
+            "type": "type_reference",
+            "named": true
+          }
+        ]
+      },
+      "trailing_comment": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_reference",
+            "named": true
           }
         ]
       }
@@ -890,12 +2305,40 @@
     "type": "if_statement",
     "named": true,
     "fields": {
+      "alternative": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "elif_clause",
+            "named": true
+          },
+          {
+            "type": "else_clause",
+            "named": true
+          }
+        ]
+      },
+      "alternative_comment": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          }
+        ]
+      },
       "condition": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "lexical_declaration",
             "named": true
           }
         ]
@@ -906,6 +2349,16 @@
         "types": [
           {
             "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "trailing_comment": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
             "named": true
           }
         ]
@@ -959,6 +2412,10 @@
         "required": true,
         "types": [
           {
+            "type": "decorator_identifier",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
@@ -974,6 +2431,16 @@
     "type": "import_statement",
     "named": true,
     "fields": {
+      "modifier": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "method_modifier",
+            "named": true
+          }
+        ]
+      },
       "source": {
         "multiple": false,
         "required": true,
@@ -997,6 +2464,169 @@
     }
   },
   {
+    "type": "interpolation_object",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "pair",
+          "named": true
+        },
+        {
+          "type": "spread_element",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "leading_decorated_field_definition",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "statement_block",
+            "named": true
+          }
+        ]
+      },
+      "decorator": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "decorator",
+            "named": true
+          }
+        ]
+      },
+      "modifier": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "and",
+            "named": false
+          },
+          {
+            "type": "declare",
+            "named": false
+          },
+          {
+            "type": "method_modifier",
+            "named": true
+          },
+          {
+            "type": "or",
+            "named": false
+          }
+        ]
+      },
+      "property": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "\\",
+            "named": false
+          },
+          {
+            "type": "at_property_identifier",
+            "named": true
+          },
+          {
+            "type": "computed_property_name",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "private_property_identifier",
+            "named": true
+          },
+          {
+            "type": "property_identifier",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "type_reference",
+            "named": true
+          }
+        ]
+      },
+      "trailing_comment": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_reference",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "parenless_member_call_expression",
+            "named": true
+          },
+          {
+            "type": "parenless_named_call_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "lexical_declaration",
     "named": true,
     "fields": {
@@ -1010,6 +2640,24 @@
           },
           {
             "type": "let",
+            "named": false
+          }
+        ]
+      },
+      "modifier": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "class_modifier",
+            "named": true
+          },
+          {
+            "type": "method_modifier",
+            "named": true
+          },
+          {
+            "type": "static",
             "named": false
           }
         ]
@@ -1035,7 +2683,11 @@
         "required": true,
         "types": [
           {
-            "type": "expression_statement",
+            "type": "decorator_identifier",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -1054,6 +2706,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "at_property_identifier",
+            "named": true
+          },
           {
             "type": "private_property_identifier",
             "named": true
@@ -1080,12 +2736,48 @@
           }
         ]
       },
+      "decorator": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "decorator",
+            "named": true
+          }
+        ]
+      },
+      "modifier": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "declare",
+            "named": false
+          },
+          {
+            "type": "method_modifier",
+            "named": true
+          }
+        ]
+      },
       "name": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
+            "type": "\\",
+            "named": false
+          },
+          {
+            "type": "at_property_identifier",
+            "named": true
+          },
+          {
             "type": "computed_property_name",
+            "named": true
+          },
+          {
+            "type": "decorated_method_name",
             "named": true
           },
           {
@@ -1103,6 +2795,10 @@
           {
             "type": "string",
             "named": true
+          },
+          {
+            "type": "type_reference",
+            "named": true
           }
         ]
       },
@@ -1115,7 +2811,83 @@
             "named": true
           }
         ]
+      },
+      "trailing_comment": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_reference",
+            "named": true
+          }
+        ]
       }
+    }
+  },
+  {
+    "type": "mixin_application",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mixin_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "class_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "class_heritage",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1168,13 +2940,164 @@
     }
   },
   {
+    "type": "new_class_body",
+    "named": true,
+    "fields": {
+      "member": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          },
+          {
+            "type": "css_statement",
+            "named": true
+          },
+          {
+            "type": "field_definition",
+            "named": true
+          },
+          {
+            "type": "getter",
+            "named": true
+          },
+          {
+            "type": "leading_decorated_field_definition",
+            "named": true
+          },
+          {
+            "type": "method_definition",
+            "named": true
+          },
+          {
+            "type": "mixin_application",
+            "named": true
+          },
+          {
+            "type": "setter",
+            "named": true
+          },
+          {
+            "type": "tag_statement",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "new_class_expression",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "new_class_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "class_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "class_heritage",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "new_expression",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "arguments",
+            "named": true
+          },
+          {
+            "type": "arrow_function",
+            "named": true
+          },
+          {
+            "type": "object",
+            "named": true
+          }
+        ]
+      },
+      "constructor": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "tag_element",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "new_class_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "object",
     "named": true,
-    "fields": {},
+    "fields": {
+      "trailing_comment": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
         {
           "type": "method_definition",
           "named": true
@@ -1256,6 +3179,40 @@
     }
   },
   {
+    "type": "pad_call_expression",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      },
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "pair",
     "named": true,
     "fields": {
@@ -1263,6 +3220,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "at_property_identifier",
+            "named": true
+          },
           {
             "type": "computed_property_name",
             "named": true
@@ -1306,6 +3267,10 @@
         "required": true,
         "types": [
           {
+            "type": "at_property_identifier",
+            "named": true
+          },
+          {
             "type": "computed_property_name",
             "named": true
           },
@@ -1344,6 +3309,339 @@
     }
   },
   {
+    "type": "parenless_args",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "parenless_pair",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "parenless_call_expression",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parenless_call_raw_tail",
+            "named": true
+          }
+        ]
+      },
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "parenless_call_statement",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parenless_call_statement_raw_tail",
+            "named": true
+          }
+        ]
+      },
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "await",
+            "named": false
+          },
+          {
+            "type": "try",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "parenless_do_statement",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parenless_do_tail",
+            "named": true
+          }
+        ]
+      },
+      "body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "break_statement",
+            "named": true
+          },
+          {
+            "type": "comment",
+            "named": true
+          },
+          {
+            "type": "compile_condition_statement",
+            "named": true
+          },
+          {
+            "type": "continue_statement",
+            "named": true
+          },
+          {
+            "type": "continued_member_statement",
+            "named": true
+          },
+          {
+            "type": "css_statement",
+            "named": true
+          },
+          {
+            "type": "debugger_statement",
+            "named": true
+          },
+          {
+            "type": "declaration",
+            "named": true
+          },
+          {
+            "type": "decorated_field_statement",
+            "named": true
+          },
+          {
+            "type": "elif_clause",
+            "named": true
+          },
+          {
+            "type": "else_clause",
+            "named": true
+          },
+          {
+            "type": "export_statement",
+            "named": true
+          },
+          {
+            "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "import_statement",
+            "named": true
+          },
+          {
+            "type": "parenless_call_statement",
+            "named": true
+          },
+          {
+            "type": "parenless_do_statement",
+            "named": true
+          },
+          {
+            "type": "postfix_condition_statement",
+            "named": true
+          },
+          {
+            "type": "postfix_control_statement",
+            "named": true
+          },
+          {
+            "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "statement_block",
+            "named": true
+          },
+          {
+            "type": "tag_statement",
+            "named": true
+          },
+          {
+            "type": "throw_statement",
+            "named": true
+          },
+          {
+            "type": "try_statement",
+            "named": true
+          },
+          {
+            "type": "update_statement",
+            "named": true
+          },
+          {
+            "type": "while_statement",
+            "named": true
+          }
+        ]
+      },
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "await",
+            "named": false
+          },
+          {
+            "type": "try",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "parenless_member_call_expression",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parenless_call_raw_tail",
+            "named": true
+          }
+        ]
+      },
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "member_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "parenless_named_call_expression",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parenless_args",
+            "named": true
+          }
+        ]
+      },
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "parenless_pair",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "property_identifier",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression_statement",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "parenthesized_expression",
     "named": true,
     "fields": {},
@@ -1359,6 +3657,171 @@
     }
   },
   {
+    "type": "placeholder",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "postfix_condition_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "augmented_assignment_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "expression_statement",
+            "named": true
+          }
+        ]
+      },
+      "condition_operator": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "binary_operator",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "if",
+            "named": false
+          },
+          {
+            "type": "unless",
+            "named": false
+          },
+          {
+            "type": "while",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "postfix_control_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "tag_statement",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "lexical_declaration",
+            "named": true
+          }
+        ]
+      },
+      "condition_operator": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "binary_operator",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "break",
+            "named": false
+          },
+          {
+            "type": "continue",
+            "named": false
+          },
+          {
+            "type": "return",
+            "named": false
+          },
+          {
+            "type": "throw",
+            "named": false
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "if",
+            "named": false
+          },
+          {
+            "type": "unless",
+            "named": false
+          },
+          {
+            "type": "until",
+            "named": false
+          },
+          {
+            "type": "while",
+            "named": false
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "expression_statement",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "program",
     "named": true,
     "fields": {},
@@ -1367,7 +3830,107 @@
       "required": false,
       "types": [
         {
-          "type": "statement",
+          "type": "break_statement",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "compile_condition_statement",
+          "named": true
+        },
+        {
+          "type": "continue_statement",
+          "named": true
+        },
+        {
+          "type": "continued_member_statement",
+          "named": true
+        },
+        {
+          "type": "css_statement",
+          "named": true
+        },
+        {
+          "type": "debugger_statement",
+          "named": true
+        },
+        {
+          "type": "declaration",
+          "named": true
+        },
+        {
+          "type": "decorated_field_statement",
+          "named": true
+        },
+        {
+          "type": "elif_clause",
+          "named": true
+        },
+        {
+          "type": "else_clause",
+          "named": true
+        },
+        {
+          "type": "export_statement",
+          "named": true
+        },
+        {
+          "type": "expression_statement",
+          "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "import_statement",
+          "named": true
+        },
+        {
+          "type": "parenless_call_statement",
+          "named": true
+        },
+        {
+          "type": "parenless_do_statement",
+          "named": true
+        },
+        {
+          "type": "postfix_condition_statement",
+          "named": true
+        },
+        {
+          "type": "postfix_control_statement",
+          "named": true
+        },
+        {
+          "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "statement_block",
+          "named": true
+        },
+        {
+          "type": "tag_statement",
+          "named": true
+        },
+        {
+          "type": "throw_statement",
+          "named": true
+        },
+        {
+          "type": "try_statement",
+          "named": true
+        },
+        {
+          "type": "update_statement",
+          "named": true
+        },
+        {
+          "type": "while_statement",
           "named": true
         }
       ]
@@ -1382,11 +3945,19 @@
       "required": true,
       "types": [
         {
+          "type": "at_property_identifier",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
         {
           "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "private_property_identifier",
           "named": true
         },
         {
@@ -1416,22 +3987,6 @@
     }
   },
   {
-    "type": "self_closing_tag_element",
-    "named": true,
-    "fields": {
-      "attribute": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "tag_attribute",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "setter",
     "named": true,
     "fields": {
@@ -1445,10 +4000,42 @@
           }
         ]
       },
+      "decorator": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "decorator",
+            "named": true
+          }
+        ]
+      },
+      "modifier": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "declare",
+            "named": false
+          },
+          {
+            "type": "method_modifier",
+            "named": true
+          }
+        ]
+      },
       "name": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
+          {
+            "type": "\\",
+            "named": false
+          },
+          {
+            "type": "at_property_identifier",
+            "named": true
+          },
           {
             "type": "computed_property_name",
             "named": true
@@ -1468,6 +4055,10 @@
           {
             "type": "string",
             "named": true
+          },
+          {
+            "type": "type_reference",
+            "named": true
           }
         ]
       },
@@ -1480,7 +4071,53 @@
             "named": true
           }
         ]
+      },
+      "trailing_comment": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_reference",
+            "named": true
+          }
+        ]
       }
+    }
+  },
+  {
+    "type": "shorthand_function",
+    "named": true,
+    "fields": {
+      "property": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "property_identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "optional_chain",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1507,11 +4144,107 @@
       "required": false,
       "types": [
         {
-          "type": "arrow_function",
+          "type": "break_statement",
           "named": true
         },
         {
-          "type": "statement",
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "compile_condition_statement",
+          "named": true
+        },
+        {
+          "type": "continue_statement",
+          "named": true
+        },
+        {
+          "type": "continued_member_statement",
+          "named": true
+        },
+        {
+          "type": "css_statement",
+          "named": true
+        },
+        {
+          "type": "debugger_statement",
+          "named": true
+        },
+        {
+          "type": "declaration",
+          "named": true
+        },
+        {
+          "type": "decorated_field_statement",
+          "named": true
+        },
+        {
+          "type": "elif_clause",
+          "named": true
+        },
+        {
+          "type": "else_clause",
+          "named": true
+        },
+        {
+          "type": "export_statement",
+          "named": true
+        },
+        {
+          "type": "expression_statement",
+          "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "import_statement",
+          "named": true
+        },
+        {
+          "type": "parenless_call_statement",
+          "named": true
+        },
+        {
+          "type": "parenless_do_statement",
+          "named": true
+        },
+        {
+          "type": "postfix_condition_statement",
+          "named": true
+        },
+        {
+          "type": "postfix_control_statement",
+          "named": true
+        },
+        {
+          "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "statement_block",
+          "named": true
+        },
+        {
+          "type": "tag_statement",
+          "named": true
+        },
+        {
+          "type": "throw_statement",
+          "named": true
+        },
+        {
+          "type": "try_statement",
+          "named": true
+        },
+        {
+          "type": "update_statement",
+          "named": true
+        },
+        {
+          "type": "while_statement",
           "named": true
         }
       ]
@@ -1532,8 +4265,45 @@
         {
           "type": "string_fragment",
           "named": true
+        },
+        {
+          "type": "string_interpolation",
+          "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "string_fragment",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "string_interpolation",
+    "named": true,
+    "fields": {
+      "expression": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "interpolation_object",
+            "named": true
+          },
+          {
+            "type": "parenless_call_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1547,6 +4317,10 @@
           {
             "type": "expression_statement",
             "named": true
+          },
+          {
+            "type": "update_expression",
+            "named": true
           }
         ]
       },
@@ -1555,7 +4329,7 @@
         "required": true,
         "types": [
           {
-            "type": "expression_statement",
+            "type": "primary_expression",
             "named": true
           }
         ]
@@ -1575,29 +4349,514 @@
   {
     "type": "tag_attribute",
     "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "tag_attribute_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "tag_value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "tag_call",
+    "named": true,
     "fields": {},
     "children": {
       "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "tag_call",
+          "named": true
+        },
+        {
+          "type": "tag_expr_operator",
+          "named": true
+        },
+        {
+          "type": "tag_expr_raw",
+          "named": true
+        },
+        {
+          "type": "tag_index",
+          "named": true
+        },
+        {
+          "type": "tag_interpolation",
+          "named": true
+        },
+        {
+          "type": "tag_number",
+          "named": true
+        },
+        {
+          "type": "tag_reference",
+          "named": true
+        },
+        {
+          "type": "tag_string",
+          "named": true
+        },
+        {
+          "type": "tag_value_identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tag_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "class_body",
+            "named": true
+          }
+        ]
+      },
+      "modifier": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "class_modifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "class_heritage",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tag_element",
+    "named": true,
+    "fields": {
+      "head": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "tag_call",
+            "named": true
+          },
+          {
+            "type": "tag_dynamic_call",
+            "named": true
+          },
+          {
+            "type": "tag_event",
+            "named": true
+          },
+          {
+            "type": "tag_id",
+            "named": true
+          },
+          {
+            "type": "tag_interpolation",
+            "named": true
+          },
+          {
+            "type": "tag_modifier",
+            "named": true
+          },
+          {
+            "type": "tag_name",
+            "named": true
+          },
+          {
+            "type": "tag_reference",
+            "named": true
+          },
+          {
+            "type": "tag_style_block",
+            "named": true
+          }
+        ]
+      },
+      "part": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          },
+          {
+            "type": "tag_attribute",
+            "named": true
+          },
+          {
+            "type": "tag_call",
+            "named": true
+          },
+          {
+            "type": "tag_event",
+            "named": true
+          },
+          {
+            "type": "tag_id",
+            "named": true
+          },
+          {
+            "type": "tag_modifier",
+            "named": true
+          },
+          {
+            "type": "tag_raw",
+            "named": true
+          },
+          {
+            "type": "tag_reference",
+            "named": true
+          },
+          {
+            "type": "tag_style_block",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "tag_event",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "tag_modifier_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "tag_value",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "tag_call",
+          "named": true
+        },
+        {
+          "type": "tag_modifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tag_fragment",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "tag_id",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "tag_modifier_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "tag_index",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "tag_call",
+          "named": true
+        },
+        {
+          "type": "tag_expr_operator",
+          "named": true
+        },
+        {
+          "type": "tag_expr_raw",
+          "named": true
+        },
+        {
+          "type": "tag_interpolation",
+          "named": true
+        },
+        {
+          "type": "tag_number",
+          "named": true
+        },
+        {
+          "type": "tag_reference",
+          "named": true
+        },
+        {
+          "type": "tag_string",
+          "named": true
+        },
+        {
+          "type": "tag_value_identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tag_interpolation",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "tag_call",
+          "named": true
+        },
+        {
+          "type": "tag_expr_operator",
+          "named": true
+        },
+        {
+          "type": "tag_expr_raw",
+          "named": true
+        },
+        {
+          "type": "tag_number",
+          "named": true
+        },
+        {
+          "type": "tag_reference",
+          "named": true
+        },
+        {
+          "type": "tag_string",
+          "named": true
+        },
+        {
+          "type": "tag_value_identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tag_modifier",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "tag_interpolation",
+            "named": true
+          },
+          {
+            "type": "tag_modifier_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "tag_value",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "tag_call",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tag_number",
+    "named": true,
+    "fields": {
+      "unit": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "tag_unit",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "tag_number_value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "tag_reference",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "tag_modifier_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "tag_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "tag_statement",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "expression_statement",
+            "named": true
+          }
+        ]
+      },
+      "iterator": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "for",
+            "named": false
+          },
+          {
+            "type": "parenless_call_statement_raw_tail",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "if",
+            "named": false
+          },
+          {
+            "type": "unless",
+            "named": false
+          }
+        ]
+      },
+      "tail": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "parenless_call_statement_raw_tail",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
       "required": true,
       "types": [
         {
-          "type": "property_identifier",
-          "named": true
-        },
-        {
-          "type": "self_closing_tag_element",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
           "type": "tag_element",
-          "named": true
-        },
-        {
-          "type": "tag_expression",
           "named": true
         },
         {
@@ -1608,15 +4867,62 @@
     }
   },
   {
-    "type": "tag_element",
+    "type": "tag_style_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "tag_call",
+          "named": true
+        },
+        {
+          "type": "tag_expr_operator",
+          "named": true
+        },
+        {
+          "type": "tag_interpolation",
+          "named": true
+        },
+        {
+          "type": "tag_number",
+          "named": true
+        },
+        {
+          "type": "tag_reference",
+          "named": true
+        },
+        {
+          "type": "tag_string",
+          "named": true
+        },
+        {
+          "type": "tag_style_modifier",
+          "named": true
+        },
+        {
+          "type": "tag_style_property",
+          "named": true
+        },
+        {
+          "type": "tag_style_value",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tag_style_modifier",
     "named": true,
     "fields": {
-      "attribute": {
-        "multiple": true,
-        "required": false,
+      "name": {
+        "multiple": false,
+        "required": true,
         "types": [
           {
-            "type": "tag_attribute",
+            "type": "tag_modifier_name",
             "named": true
           }
         ]
@@ -1624,7 +4930,71 @@
     }
   },
   {
-    "type": "tag_expression",
+    "type": "tag_style_property",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "tag_style_property_name",
+            "named": true
+          }
+        ]
+      },
+      "unit": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "tag_unit",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "tag_call",
+            "named": true
+          },
+          {
+            "type": "tag_interpolation",
+            "named": true
+          },
+          {
+            "type": "tag_number",
+            "named": true
+          },
+          {
+            "type": "tag_reference",
+            "named": true
+          },
+          {
+            "type": "tag_string",
+            "named": true
+          },
+          {
+            "type": "tag_style_function",
+            "named": true
+          },
+          {
+            "type": "tag_style_value",
+            "named": true
+          },
+          {
+            "type": "tag_value_identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "tag_value",
     "named": true,
     "fields": {},
     "children": {
@@ -1632,20 +5002,332 @@
       "required": true,
       "types": [
         {
-          "type": "expression_statement",
+          "type": "tag_call",
           "named": true
         },
         {
-          "type": "spread_element",
+          "type": "tag_interpolation",
+          "named": true
+        },
+        {
+          "type": "tag_number",
+          "named": true
+        },
+        {
+          "type": "tag_reference",
+          "named": true
+        },
+        {
+          "type": "tag_string",
+          "named": true
+        },
+        {
+          "type": "tag_value_identifier",
+          "named": true
+        },
+        {
+          "type": "tag_value_raw",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "tag_fragment",
+    "type": "template_string",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "escape_sequence",
+          "named": true
+        },
+        {
+          "type": "string_fragment",
+          "named": true
+        },
+        {
+          "type": "string_interpolation",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "ternary_expression",
+    "named": true,
+    "fields": {
+      "alternative": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression_statement",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression_statement",
+            "named": true
+          }
+        ]
+      },
+      "consequence": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression_statement",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "throw_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "expression_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "try_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "finalizer": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "finally_clause",
+            "named": true
+          }
+        ]
+      },
+      "handler": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "catch_clause",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "typed_identifier",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_reference",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "typed_parameter",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "pattern",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_reference",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "unary_expression",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "augmented_assignment_expression",
+            "named": true
+          },
+          {
+            "type": "new_expression",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "!",
+            "named": false
+          },
+          {
+            "type": "+",
+            "named": false
+          },
+          {
+            "type": "-",
+            "named": false
+          },
+          {
+            "type": "await",
+            "named": false
+          },
+          {
+            "type": "delete",
+            "named": false
+          },
+          {
+            "type": "not",
+            "named": false
+          },
+          {
+            "type": "try",
+            "named": false
+          },
+          {
+            "type": "typeof",
+            "named": false
+          },
+          {
+            "type": "~",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "update_expression",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "at_property_identifier",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "private_property_identifier",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "++",
+            "named": false
+          },
+          {
+            "type": "--",
+            "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "update_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "update_expression",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "variable_declaration",
@@ -1681,6 +5363,10 @@
           {
             "type": "object_pattern",
             "named": true
+          },
+          {
+            "type": "typed_identifier",
+            "named": true
           }
         ]
       },
@@ -1691,17 +5377,117 @@
           {
             "type": "expression_statement",
             "named": true
+          },
+          {
+            "type": "object",
+            "named": true
+          },
+          {
+            "type": "parenless_member_call_expression",
+            "named": true
+          },
+          {
+            "type": "parenless_named_call_expression",
+            "named": true
           }
         ]
       }
     }
   },
   {
+    "type": "while_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "update_condition_expression",
+            "named": true
+          }
+        ]
+      },
+      "trailing_comment": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "comment",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "!",
+    "named": false
+  },
+  {
+    "type": "!&",
+    "named": false
+  },
+  {
+    "type": "!=",
+    "named": false
+  },
+  {
+    "type": "!==",
+    "named": false
+  },
+  {
+    "type": "!isa",
+    "named": false
+  },
+  {
     "type": "\"",
     "named": false
   },
   {
+    "type": "\"\"\"",
+    "named": false
+  },
+  {
+    "type": "#",
+    "named": false
+  },
+  {
+    "type": "$",
+    "named": false
+  },
+  {
+    "type": "%",
+    "named": false
+  },
+  {
     "type": "%=",
+    "named": false
+  },
+  {
+    "type": "%=?",
+    "named": false
+  },
+  {
+    "type": "&",
+    "named": false
+  },
+  {
+    "type": "&&",
     "named": false
   },
   {
@@ -1713,7 +5499,15 @@
     "named": false
   },
   {
+    "type": "&=?",
+    "named": false
+  },
+  {
     "type": "'",
+    "named": false
+  },
+  {
+    "type": "'''",
     "named": false
   },
   {
@@ -1729,6 +5523,10 @@
     "named": false
   },
   {
+    "type": "**",
+    "named": false
+  },
+  {
     "type": "**=",
     "named": false
   },
@@ -1737,7 +5535,23 @@
     "named": false
   },
   {
+    "type": "*=?",
+    "named": false
+  },
+  {
+    "type": "+",
+    "named": false
+  },
+  {
+    "type": "++",
+    "named": false
+  },
+  {
     "type": "+=",
+    "named": false
+  },
+  {
+    "type": "+=?",
     "named": false
   },
   {
@@ -1745,7 +5559,19 @@
     "named": false
   },
   {
+    "type": "-",
+    "named": false
+  },
+  {
+    "type": "--",
+    "named": false
+  },
+  {
     "type": "-=",
+    "named": false
+  },
+  {
+    "type": "-=?",
     "named": false
   },
   {
@@ -1765,6 +5591,10 @@
     "named": false
   },
   {
+    "type": "/=?",
+    "named": false
+  },
+  {
     "type": ":",
     "named": false
   },
@@ -1777,7 +5607,15 @@
     "named": false
   },
   {
+    "type": "<<",
+    "named": false
+  },
+  {
     "type": "<<=",
+    "named": false
+  },
+  {
+    "type": "<=",
     "named": false
   },
   {
@@ -1785,7 +5623,27 @@
     "named": false
   },
   {
+    "type": "==",
+    "named": false
+  },
+  {
+    "type": "===",
+    "named": false
+  },
+  {
+    "type": "=?",
+    "named": false
+  },
+  {
     "type": ">",
+    "named": false
+  },
+  {
+    "type": ">=",
+    "named": false
+  },
+  {
+    "type": ">>",
     "named": false
   },
   {
@@ -1793,7 +5651,19 @@
     "named": false
   },
   {
+    "type": ">>>",
+    "named": false
+  },
+  {
     "type": ">>>=",
+    "named": false
+  },
+  {
+    "type": "?",
+    "named": false
+  },
+  {
+    "type": "??",
     "named": false
   },
   {
@@ -1809,7 +5679,15 @@
     "named": false
   },
   {
+    "type": "\\",
+    "named": false
+  },
+  {
     "type": "]",
+    "named": false
+  },
+  {
+    "type": "^",
     "named": false
   },
   {
@@ -1817,12 +5695,40 @@
     "named": false
   },
   {
+    "type": "^=?",
+    "named": false
+  },
+  {
+    "type": "`",
+    "named": false
+  },
+  {
+    "type": "```",
+    "named": false
+  },
+  {
+    "type": "and",
+    "named": false
+  },
+  {
     "type": "as",
     "named": false
   },
   {
-    "type": "break_statement",
+    "type": "at_property_identifier",
     "named": true
+  },
+  {
+    "type": "await",
+    "named": false
+  },
+  {
+    "type": "break",
+    "named": false
+  },
+  {
+    "type": "catch",
+    "named": false
   },
   {
     "type": "class",
@@ -1833,11 +5739,59 @@
     "named": false
   },
   {
-    "type": "continue_statement",
+    "type": "continue",
+    "named": false
+  },
+  {
+    "type": "css",
+    "named": false
+  },
+  {
+    "type": "css_group",
+    "named": true
+  },
+  {
+    "type": "css_interpolation",
+    "named": true
+  },
+  {
+    "type": "css_number_value",
+    "named": true
+  },
+  {
+    "type": "css_operator",
+    "named": true
+  },
+  {
+    "type": "css_property_name",
+    "named": true
+  },
+  {
+    "type": "css_selector",
+    "named": true
+  },
+  {
+    "type": "css_string",
+    "named": true
+  },
+  {
+    "type": "css_unit",
+    "named": true
+  },
+  {
+    "type": "css_value",
     "named": true
   },
   {
     "type": "debugger_statement",
+    "named": true
+  },
+  {
+    "type": "declare",
+    "named": false
+  },
+  {
+    "type": "decorator_identifier",
     "named": true
   },
   {
@@ -1849,11 +5803,23 @@
     "named": false
   },
   {
+    "type": "delete",
+    "named": false
+  },
+  {
     "type": "do",
     "named": false
   },
   {
     "type": "do(",
+    "named": false
+  },
+  {
+    "type": "elif",
+    "named": false
+  },
+  {
+    "type": "else",
     "named": false
   },
   {
@@ -1865,8 +5831,20 @@
     "named": false
   },
   {
+    "type": "extend",
+    "named": false
+  },
+  {
     "type": "false",
     "named": true
+  },
+  {
+    "type": "finally",
+    "named": false
+  },
+  {
+    "type": "for",
+    "named": false
   },
   {
     "type": "from",
@@ -1874,6 +5852,10 @@
   },
   {
     "type": "get",
+    "named": false
+  },
+  {
+    "type": "global",
     "named": false
   },
   {
@@ -1889,12 +5871,56 @@
     "named": false
   },
   {
+    "type": "in",
+    "named": false
+  },
+  {
+    "type": "instanceof",
+    "named": false
+  },
+  {
+    "type": "is",
+    "named": false
+  },
+  {
+    "type": "isa",
+    "named": false
+  },
+  {
+    "type": "isnt",
+    "named": false
+  },
+  {
     "type": "let",
+    "named": false
+  },
+  {
+    "type": "local",
+    "named": false
+  },
+  {
+    "type": "member_continuation",
+    "named": true
+  },
+  {
+    "type": "method_modifier",
+    "named": true
+  },
+  {
+    "type": "mixin",
+    "named": false
+  },
+  {
+    "type": "new",
     "named": false
   },
   {
     "type": "no",
     "named": true
+  },
+  {
+    "type": "not",
+    "named": false
   },
   {
     "type": "null",
@@ -1905,7 +5931,31 @@
     "named": true
   },
   {
+    "type": "of",
+    "named": false
+  },
+  {
     "type": "optional_chain",
+    "named": true
+  },
+  {
+    "type": "or",
+    "named": false
+  },
+  {
+    "type": "own",
+    "named": false
+  },
+  {
+    "type": "parenless_call_raw_tail",
+    "named": true
+  },
+  {
+    "type": "parenless_call_statement_raw_tail",
+    "named": true
+  },
+  {
+    "type": "parenless_do_tail",
     "named": true
   },
   {
@@ -1918,6 +5968,10 @@
   },
   {
     "type": "property_identifier",
+    "named": true
+  },
+  {
+    "type": "regex",
     "named": true
   },
   {
@@ -1941,11 +5995,71 @@
     "named": false
   },
   {
-    "type": "string_fragment",
+    "type": "super",
     "named": true
   },
   {
-    "type": "super",
+    "type": "tag",
+    "named": false
+  },
+  {
+    "type": "tag_attribute_name",
+    "named": true
+  },
+  {
+    "type": "tag_dynamic_call",
+    "named": true
+  },
+  {
+    "type": "tag_expr_operator",
+    "named": true
+  },
+  {
+    "type": "tag_expr_raw",
+    "named": true
+  },
+  {
+    "type": "tag_modifier_name",
+    "named": true
+  },
+  {
+    "type": "tag_name",
+    "named": true
+  },
+  {
+    "type": "tag_number_value",
+    "named": true
+  },
+  {
+    "type": "tag_raw",
+    "named": true
+  },
+  {
+    "type": "tag_string",
+    "named": true
+  },
+  {
+    "type": "tag_style_function",
+    "named": true
+  },
+  {
+    "type": "tag_style_property_name",
+    "named": true
+  },
+  {
+    "type": "tag_style_value",
+    "named": true
+  },
+  {
+    "type": "tag_unit",
+    "named": true
+  },
+  {
+    "type": "tag_value_identifier",
+    "named": true
+  },
+  {
+    "type": "tag_value_raw",
     "named": true
   },
   {
@@ -1953,8 +6067,36 @@
     "named": true
   },
   {
+    "type": "throw",
+    "named": false
+  },
+  {
     "type": "true",
     "named": true
+  },
+  {
+    "type": "try",
+    "named": false
+  },
+  {
+    "type": "type",
+    "named": false
+  },
+  {
+    "type": "type_cast_expression",
+    "named": true
+  },
+  {
+    "type": "type_parameters",
+    "named": true
+  },
+  {
+    "type": "type_reference",
+    "named": true
+  },
+  {
+    "type": "typeof",
+    "named": false
   },
   {
     "type": "undefined",
@@ -1965,7 +6107,23 @@
     "named": false
   },
   {
+    "type": "until",
+    "named": false
+  },
+  {
+    "type": "update_condition_expression",
+    "named": true
+  },
+  {
     "type": "var",
+    "named": false
+  },
+  {
+    "type": "when",
+    "named": false
+  },
+  {
+    "type": "while",
     "named": false
   },
   {
@@ -1977,7 +6135,19 @@
     "named": false
   },
   {
+    "type": "|",
+    "named": false
+  },
+  {
     "type": "|=",
+    "named": false
+  },
+  {
+    "type": "|=?",
+    "named": false
+  },
+  {
+    "type": "||",
     "named": false
   },
   {
@@ -1986,6 +6156,18 @@
   },
   {
     "type": "}",
+    "named": false
+  },
+  {
+    "type": "~",
+    "named": false
+  },
+  {
+    "type": "~=",
+    "named": false
+  },
+  {
+    "type": "~=?",
     "named": false
   }
 ]

@@ -1,0 +1,1834 @@
+================================================================================
+decorated class fields and export default
+================================================================================
+
+export default class Value
+	@observable value
+
+	def set val
+		value = val
+
+	def get
+		value
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_statement
+    (class_declaration
+      (class_name
+        (identifier))
+      (class_body
+        (leading_decorated_field_definition
+          (decorator
+            (decorator_identifier))
+          (property_identifier))
+        (method_definition
+          (property_identifier)
+          (formal_parameters
+            (identifier))
+          (statement_block
+            (assignment_expression
+              (identifier)
+              (identifier))))
+        (method_definition
+          (property_identifier)
+          (statement_block
+            (identifier)))))))
+
+================================================================================
+inline else and throw arrow body
+================================================================================
+
+const editorConfig =
+	theme: {}
+	onError: do(error) throw error
+	nodes: []
+
+def launch executablePath
+	if executablePath
+		chromium.launch({executablePath})
+	else chromium.launch({})
+
+def update editor
+	editor.update(&, HISTORY_MERGE_OPTIONS) do
+		yes
+
+extend class HostTerminal
+	start @action.rpc.streamable $node$ and do(reader)
+		#start ||= new Promise do(resolve)
+			let cwd = $root.cwd
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (object
+        (pair
+          (property_identifier)
+          (object))
+        (pair
+          (property_identifier)
+          (arrow_function
+            (formal_parameters
+              (identifier))
+            (throw_statement
+              (identifier))))
+        (pair
+          (property_identifier)
+          (array)))))
+  (function_declaration
+    (identifier)
+    (formal_parameters
+      (identifier))
+    (statement_block
+      (if_statement
+        (identifier)
+        (block
+          (call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (arguments
+              (object
+                (shorthand_property_identifier)))))
+        (else_clause
+          (call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (arguments
+              (object)))))))
+  (function_declaration
+    (identifier)
+    (formal_parameters
+      (identifier))
+    (statement_block
+      (call_expression
+        (call_expression
+          (member_expression
+            (identifier)
+            (property_identifier))
+          (arguments
+            (placeholder)
+            (identifier)))
+        (arrow_function
+          (yes)))))
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_body
+      (field_definition
+        (property_identifier)
+        (decorator
+          (member_expression
+            (member_expression
+              (decorator_identifier)
+              (property_identifier))
+            (property_identifier)))
+        (method_modifier)
+        (statement_block
+          (arrow_function
+            (formal_parameters
+              (identifier))
+            (augmented_assignment_expression
+              (private_property_identifier)
+              (new_expression
+                (identifier)
+                (arrow_function
+                  (formal_parameters
+                    (identifier))
+                  (lexical_declaration
+                    (variable_declarator
+                      (identifier)
+                      (member_expression
+                        (identifier)
+                        (property_identifier)))))))))))))
+
+================================================================================
+decorated method name with return type
+================================================================================
+
+extend class OPBase
+	def @action\OPActionField ...params
+		let field = new OPActionField(...params)
+		return field
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_body
+      (method_definition
+        (decorated_method_name
+          (decorator_identifier)
+          (type_reference))
+        (formal_parameters
+          (rest_pattern
+            (identifier)))
+        (statement_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (new_expression
+                (identifier)
+                (arguments
+                  (spread_element
+                    (identifier))))))
+          (return_statement
+            (identifier)))))))
+
+================================================================================
+extend tag declaration
+================================================================================
+
+extend tag element
+	get fx
+		effects.from(self)
+
+--------------------------------------------------------------------------------
+
+(program
+  (tag_declaration
+    (class_modifier)
+    (identifier)
+    (class_body
+      (getter
+        (property_identifier)
+        (statement_block
+          (call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (arguments
+              (identifier))))))))
+
+================================================================================
+tag declaration with greater-than heritage
+================================================================================
+
+tag ide-transcript-modal > op-simple-modal
+	prop data\ClipTimeline
+	prop ide\scrim-view
+
+	display_timestamps = yes
+
+--------------------------------------------------------------------------------
+
+(program
+  (tag_declaration
+    name: (identifier)
+    (class_heritage
+      (type_reference))
+    body: (class_body
+      member: (field_definition
+        property: (property_identifier)
+        type: (type_reference))
+      member: (field_definition
+        property: (property_identifier)
+        type: (type_reference))
+      member: (field_definition
+        property: (property_identifier)
+        value: (yes)))))
+
+================================================================================
+typed local with indexed access type
+================================================================================
+
+def motion
+	let ease\TimelineOptions["easing"] = 'linear'
+	ease
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (lexical_declaration
+        (variable_declarator
+          (typed_identifier
+            (identifier)
+            (type_reference))
+          (string
+            (string_fragment))))
+      (identifier))))
+
+================================================================================
+binary call with do block
+================================================================================
+
+def finish
+	true && setTimeout(&,10) do
+		state.cleanup()
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (binary_expression
+        (true)
+        (binary_operator)
+        (call_expression
+          (call_expression
+            (identifier)
+            (arguments
+              (placeholder)
+              (number)))
+          (arrow_function
+            (call_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (arguments))))))))
+
+================================================================================
+top-level decorated function
+================================================================================
+
+def @memo target, key, desc
+	return desc
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (decorated_method_name
+      (decorator_identifier))
+    (formal_parameters
+      (identifier)
+      (identifier)
+      (identifier))
+    (statement_block
+      (return_statement
+        (identifier)))))
+
+================================================================================
+static typed accessors and OP field references
+================================================================================
+
+global class OPObject
+	static get key\OPKeyField
+		self.prototype.@@id.forType(self)
+
+	static set key\OPKeyField value
+		self.prototype.@@id = value
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_body
+      (getter
+        (property_identifier)
+        (type_reference)
+        (statement_block
+          (call_expression
+            (member_expression
+              (member_expression
+                (member_expression
+                  (identifier)
+                  (property_identifier))
+                (at_property_identifier))
+              (property_identifier))
+            (arguments
+              (identifier)))))
+      (setter
+        (property_identifier)
+        (type_reference)
+        (formal_parameters
+          (identifier))
+        (statement_block
+          (assignment_expression
+            (member_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (at_property_identifier))
+            (identifier)))))))
+
+================================================================================
+OP types and conditional assignment operators
+================================================================================
+
+global class OPObject
+	declare static types\NamedSet<typeof OPObject>
+	declare static root\(typeof OPObject)
+	declare static table\(typeof OPObject | boolean)
+
+	static def getType data\(string | {id: any})
+		data
+
+	static def finalize
+		return unless finalized =? yes
+
+		if 3 > r > -1 # this was created locally
+			yes
+
+		if #flags |=? OPFLAGS.REFCOUNTED
+			yes
+
+		if #flags ~=? OPFLAGS.DEREFERENCED
+			yes
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_body
+      (field_definition
+        (property_identifier)
+        (type_reference))
+      (field_definition
+        (property_identifier)
+        (type_reference))
+      (field_definition
+        (property_identifier)
+        (type_reference))
+      (method_definition
+        (property_identifier)
+        (formal_parameters
+          (typed_parameter))
+        (statement_block
+          (identifier)))
+      (method_definition
+        (property_identifier)
+        (statement_block
+          (postfix_control_statement
+            (assignment_expression
+              (identifier)
+              (yes)))
+          (if_statement
+            (binary_expression
+              (number)
+              (binary_operator)
+              (identifier)
+              (binary_operator)
+              (unary_expression
+                (number)))
+            (comment)
+            (block
+              (yes)))
+          (if_statement
+            (augmented_assignment_expression
+              (private_property_identifier)
+              (member_expression
+                (identifier)
+                (property_identifier)))
+            (block
+              (yes)))
+          (if_statement
+            (augmented_assignment_expression
+              (private_property_identifier)
+              (member_expression
+                (identifier)
+                (property_identifier)))
+            (block
+              (yes))))))))
+
+================================================================================
+Bitwise unset assignment
+================================================================================
+
+def setup
+	res ~= num
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (augmented_assignment_expression
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Bodyless compile condition
+================================================================================
+
+def serialize
+	if $node$
+	return item.dehydrate-for(OP.agent)
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (compile_condition_statement
+        (method_modifier))
+      (return_statement
+        (call_expression
+          (member_expression
+            (identifier)
+            (property_identifier))
+          (arguments
+            (member_expression
+              (identifier)
+              (property_identifier))))))))
+
+================================================================================
+New expression
+================================================================================
+
+def build
+	let item = new(data,ctx)
+	let clip = new ClipboardData(data,ctx)
+	item
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (lexical_declaration
+        (variable_declarator
+          (identifier)
+          (new_expression
+            (arguments
+              (identifier)
+              (identifier)))))
+      (lexical_declaration
+        (variable_declarator
+          (identifier)
+          (new_expression
+            (identifier)
+            (arguments
+              (identifier)
+              (identifier)))))
+      (identifier))))
+
+================================================================================
+Initializer parenless member call
+================================================================================
+
+def load
+	let ctx = canvas.getContext '2d'
+	let mini = ctx.getImageData 0, 0, 4, 4
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (lexical_declaration
+        (variable_declarator
+          (identifier)
+          (parenless_member_call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (parenless_call_raw_tail))))
+      (lexical_declaration
+        (variable_declarator
+          (identifier)
+          (parenless_member_call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (parenless_call_raw_tail)))))))
+
+================================================================================
+New class expression
+================================================================================
+
+global.OPFieldRegistry = new class OPFields < Array
+	get $memo
+		length
+
+--------------------------------------------------------------------------------
+
+(program
+  (assignment_expression
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (new_expression
+      (new_class_expression
+        (class_name
+          (identifier))
+        (class_heritage
+          (type_reference))
+        (new_class_body
+          (getter
+            (property_identifier)
+            (statement_block
+              (identifier))))))))
+
+================================================================================
+Postfix control with lexical condition
+================================================================================
+
+def interactive-create
+	return unless let typ = types.len == 1 ? self : await OP.pick them
+	typ
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (postfix_control_statement
+        (lexical_declaration
+          (variable_declarator
+            (identifier)
+            (ternary_expression
+              (binary_expression
+                (member_expression
+                  (identifier)
+                  (property_identifier))
+                (binary_operator)
+                (number))
+              (identifier)
+              (unary_expression
+                (member_expression
+                  (identifier)
+                  (property_identifier)))))))
+      (identifier)
+      (identifier))))
+
+================================================================================
+Postfix control expression and star spread
+================================================================================
+
+def normalize next, params
+	continue unless next isa Text and editorText(next.textContent) != ''
+	doc.execCommand(*params)
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (formal_parameters
+      (identifier)
+      (identifier))
+    (statement_block
+      (postfix_control_statement
+        (identifier)
+        (binary_operator)
+        (identifier)
+        (binary_operator)
+        (call_expression
+          (identifier)
+          (arguments
+            (member_expression
+              (identifier)
+              (property_identifier))))
+        (binary_operator)
+        (string))
+      (call_expression
+        (member_expression
+          (identifier)
+          (property_identifier))
+        (arguments
+          (spread_element
+            (identifier)))))))
+
+================================================================================
+Method signature trailing comment
+================================================================================
+
+class Value
+	def deserialize item,ctx # rename item to raw
+		item
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_name
+      (identifier))
+    (class_body
+      (method_definition
+        (property_identifier)
+        (formal_parameters
+          (identifier)
+          (identifier))
+        (comment)
+        (statement_block
+          (identifier))))))
+
+================================================================================
+Static lexical declaration
+================================================================================
+
+def cache
+	static let m = {}
+	m
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (lexical_declaration
+        (variable_declarator
+          (identifier)
+          (object)))
+      (identifier))))
+
+================================================================================
+Parenless assertions with nested calls
+================================================================================
+
+ok heading.textContent, 'Title'
+ok controllerFor(heading) isa HeadingNode
+ok editor.toMarkdown!, "# Title\n\nHello **world**"
+
+--------------------------------------------------------------------------------
+
+(program
+  (parenless_call_statement
+    (identifier)
+    (parenless_call_statement_raw_tail))
+  (parenless_call_statement
+    (identifier)
+    (parenless_call_statement_raw_tail))
+  (parenless_call_statement
+    (identifier)
+    (parenless_call_statement_raw_tail)))
+
+================================================================================
+Standalone update statements
+================================================================================
+
+bit++
+stats.saving--
+
+--------------------------------------------------------------------------------
+
+(program
+  (update_statement
+    (update_expression
+      (identifier)))
+  (update_statement
+    (update_expression
+      (member_expression
+        (identifier)
+        (property_identifier)))))
+
+================================================================================
+Expression type cast island
+================================================================================
+
+Object.defineProperty(OPObject.prototype\any,'then',{
+	get: do this.resolved? ? null : this.thenable
+})
+
+--------------------------------------------------------------------------------
+
+(program
+  (call_expression
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (arguments
+      (type_cast_expression)
+      (string
+        (string_fragment))
+      (object
+        (pair
+          (property_identifier)
+          (ternary_expression
+            (arrow_function
+              (member_expression
+                (this)
+                (property_identifier)))
+            (null)
+            (member_expression
+              (this)
+              (property_identifier))))))))
+
+================================================================================
+Await new with do block
+================================================================================
+
+const p = await new Promise do $1()
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (unary_expression
+        (new_expression
+          (identifier)
+          (arrow_function
+            (call_expression
+              (identifier)
+              (arguments))))))))
+
+================================================================================
+Empty do parameters with block
+================================================================================
+
+event.preventDefault = do()
+	event.prevented = yes
+
+--------------------------------------------------------------------------------
+
+(program
+  (assignment_expression
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (arrow_function
+      (assignment_expression
+        (member_expression
+          (identifier)
+          (property_identifier))
+        (yes)))))
+
+================================================================================
+Do parameters with trailing comment
+================================================================================
+
+let round = do(val, to = 0.5) # CHECK
+	Math.round(val / to) * to
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (arrow_function
+        (formal_parameters
+          (identifier))
+        (formal_parameters
+          (assignment_expression
+            (identifier)
+            (number)))
+        (comment)
+        (binary_expression
+          (call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (arguments
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (identifier))))
+          (binary_operator)
+          (identifier))))))
+
+================================================================================
+Parenless string do block
+================================================================================
+
+test.web "core renders markdown" do
+	editor.dom.remove!
+
+--------------------------------------------------------------------------------
+
+(program
+  (parenless_do_statement
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (parenless_do_tail)
+    (bang_expression
+      (member_expression
+        (member_expression
+          (identifier)
+          (property_identifier))
+        (property_identifier)))))
+
+================================================================================
+Postfix bang in member chain
+================================================================================
+
+range.toString!.replace(/\u200b/g, '')
+
+--------------------------------------------------------------------------------
+
+(program
+  (call_expression
+    (member_expression
+      (bang_expression
+        (member_expression
+          (identifier)
+          (property_identifier)))
+      (property_identifier))
+    (arguments
+      (regex)
+      (string))))
+
+================================================================================
+Indented member continuation
+================================================================================
+
+def label
+	name
+		.replace(/([a-z])([A-Z])/g,'$1 $2')
+		.replace(/([A-Z]+)([A-Z][a-z])/g,'$1 $2')
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (continued_member_statement
+        (identifier)
+        (member_continuation)
+        (member_continuation)))))
+
+================================================================================
+Nested generic return type
+================================================================================
+
+class Value
+	static def all\OPIterable<Any<self>> ...refinements
+		OP.all(self,...refinements).resolved
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_name
+      (identifier))
+    (class_body
+      (method_definition
+        (property_identifier)
+        (type_reference)
+        (formal_parameters
+          (rest_pattern
+            (identifier)))
+        (statement_block
+          (member_expression
+            (call_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (arguments
+                (identifier)
+                (spread_element
+                  (identifier))))
+            (property_identifier)))))))
+
+================================================================================
+Postfix update in subscript index
+================================================================================
+
+let key = keys[i++]
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (subscript_expression
+        (identifier)
+        (update_expression
+          (identifier))))))
+
+================================================================================
+Export default typed function
+================================================================================
+
+export default def init\Promise<Server> filepath, o = {}
+	return filepath
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_statement
+    (function_declaration
+      (typed_identifier)
+      (formal_parameters
+        (identifier)
+        (assignment_expression
+          (identifier)
+          (object)))
+      (statement_block
+        (return_statement
+          (identifier))))))
+
+================================================================================
+Double private property
+================================================================================
+
+let d = ##data
+##data[0]
+el.##placeholderNode
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (private_property_identifier)))
+  (subscript_expression
+    (private_property_identifier)
+    (number))
+  (member_expression
+    (identifier)
+    (private_property_identifier)))
+
+================================================================================
+Dynamic tag modifier
+================================================================================
+
+<self .{kind}>
+
+--------------------------------------------------------------------------------
+
+(program
+  (tag_statement
+    (tag_element
+      (tag_name)
+      (tag_modifier
+        (tag_interpolation
+          (tag_value_identifier))))))
+
+================================================================================
+Tag hex color style value
+================================================================================
+
+def render
+	<a[cursor:pointer c:#61bdff9e] @click=dispute>
+		"Dispute here"
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (statement_block
+      (tag_statement
+        (tag_element
+          (tag_name)
+          (tag_style_block
+            (tag_style_property
+              (tag_style_property_name)
+              (tag_value_identifier))
+            (tag_style_property
+              (tag_style_property_name)
+              (tag_style_value)))
+          (tag_event
+            (tag_modifier_name)
+            (tag_value
+              (tag_value_identifier))))
+        (block
+          (string
+            (string_fragment)))))))
+
+================================================================================
+Fragment tag with postfix for
+================================================================================
+
+<> for item in (items or [])
+	<op-option-new data=item>
+
+--------------------------------------------------------------------------------
+
+(program
+  (tag_statement
+    (tag_fragment)
+    (parenless_call_statement_raw_tail)
+    (block
+      (tag_statement
+        (tag_element
+          (tag_name)
+          (tag_attribute
+            (tag_attribute_name)
+            (tag_value
+              (tag_value_identifier))))))))
+
+================================================================================
+Typed identifiers in fields assignments and loops
+================================================================================
+
+class TypedBits
+	declare ui\<op-ui>
+	get ide\<scrim-view>
+		ctx.ide
+	def add chunk, offset\number
+		self.last\[any,number,number] = null
+		dupes\(Record<string, number>) = {}
+		for ci\ClipboardItem in items
+			ci
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_name
+      (identifier))
+    (class_body
+      (field_definition
+        (property_identifier)
+        (type_reference))
+      (getter
+        (property_identifier)
+        (type_reference)
+        (statement_block
+          (member_expression
+            (identifier)
+            (property_identifier))))
+      (method_definition
+        (property_identifier)
+        (formal_parameters
+          (identifier)
+          (typed_parameter))
+        (statement_block
+          (assignment_expression
+            (typed_identifier)
+            (null))
+          (assignment_expression
+            (typed_identifier)
+            (object))
+          (for_statement
+            (typed_identifier
+              (identifier)
+              (type_reference))
+            (identifier)
+            (block
+              (identifier))))))))
+
+================================================================================
+New tag expression
+================================================================================
+
+let tip = new <op-tip data=val anchor=node>
+imba.mount(new <op-picker all=all bind=typ title="Select Type">)
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (new_expression
+        (tag_element
+          (tag_name)
+          (tag_attribute
+            (tag_attribute_name)
+            (tag_value
+              (tag_value_identifier)))
+          (tag_attribute
+            (tag_attribute_name)
+            (tag_value
+              (tag_value_identifier)))))))
+  (call_expression
+    (member_expression
+      (identifier)
+      (property_identifier))
+    (arguments
+      (new_expression
+        (tag_element
+          (tag_name)
+          (tag_attribute
+            (tag_attribute_name)
+            (tag_value
+              (tag_value_identifier)))
+          (tag_attribute
+            (tag_attribute_name)
+            (tag_value
+              (tag_value_identifier)))
+          (tag_attribute
+            (tag_attribute_name)
+            (tag_value
+              (tag_string))))))))
+
+================================================================================
+Dynamic call tag head
+================================================================================
+
+<(item[view-type](data,self))
+	key=item
+	@opdrag
+>
+
+--------------------------------------------------------------------------------
+
+(program
+  (tag_statement
+    (tag_element
+      (tag_dynamic_call)
+      (tag_attribute
+        (tag_attribute_name)
+        (tag_value
+          (tag_value_identifier)))
+      (tag_event
+        (tag_modifier_name)))))
+
+================================================================================
+Tag comments and dynamic modifiers
+================================================================================
+
+<(item[view-type](data,self))
+	key=item
+	@opdrag
+	# @drag.image('.dragimage')
+	sorter=sorter
+	.{"@checked"}=(selected == item)
+>
+
+--------------------------------------------------------------------------------
+
+(program
+  (tag_statement
+    (tag_element
+      (tag_dynamic_call)
+      (tag_attribute
+        (tag_attribute_name)
+        (tag_value
+          (tag_value_identifier)))
+      (tag_event
+        (tag_modifier_name))
+      (comment)
+      (tag_attribute
+        (tag_attribute_name)
+        (tag_value
+          (tag_value_identifier)))
+      (tag_modifier
+        (tag_interpolation
+          (tag_string))
+        (tag_value
+          (tag_call
+            (tag_value_identifier)
+            (tag_expr_operator)
+            (tag_value_identifier)))))))
+
+================================================================================
+For expression and for await
+================================================================================
+
+let params = for part,i in path.split('/') when part[0] == ':'
+	part.slice(1)
+
+for await item of cursor
+	add(item)
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (for_statement
+        (identifier)
+        (identifier)
+        (call_expression
+          (member_expression
+            (identifier)
+            (property_identifier))
+          (arguments
+            (string
+              (string_fragment))))
+        (binary_expression
+          (subscript_expression
+            (identifier)
+            (number))
+          (binary_operator)
+          (string
+            (string_fragment)))
+        (block
+          (call_expression
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (arguments
+              (number)))))))
+  (for_statement
+    (identifier)
+    (identifier)
+    (block
+      (call_expression
+        (identifier)
+        (arguments
+          (identifier))))))
+
+================================================================================
+New expression with parenless object
+================================================================================
+
+let client = new GoogleGenAI
+	apiKey: process.env.GEMINI_API_KEY
+	httpOptions: { apiVersion: 'v1alpha' }
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (new_expression
+        (identifier)
+        (object
+          (pair
+            (property_identifier)
+            (member_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (property_identifier)))
+          (pair
+            (property_identifier)
+            (object
+              (pair
+                (property_identifier)
+                (string
+                  (string_fragment))))))))))
+
+================================================================================
+Class field new expression initializer
+================================================================================
+
+export class Room < Component
+	prop name
+	prop sockets = new Set
+	prop inbox = []
+
+	def awaited
+		yes
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_statement
+    declaration: (class_declaration
+      name: (class_name
+        (identifier))
+      (class_heritage
+        (type_reference))
+      body: (class_body
+        member: (field_definition
+          property: (property_identifier))
+        member: (field_definition
+          property: (property_identifier)
+          value: (new_expression
+            constructor: (identifier)))
+        member: (field_definition
+          property: (property_identifier)
+          value: (array))
+        member: (method_definition
+          name: (property_identifier)
+          body: (statement_block
+            (yes)))))))
+
+================================================================================
+Bodyless getter member
+================================================================================
+
+class FileBlob < OPBlob
+	get byteLength
+
+	def loadFromUrl url
+		yes
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    name: (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    body: (class_body
+      member: (getter
+        name: (property_identifier))
+      member: (method_definition
+        name: (property_identifier)
+        parameters: (formal_parameters
+          (identifier))
+        body: (statement_block
+          (yes))))))
+
+================================================================================
+Trailing object comments and break values
+================================================================================
+
+let opts = {
+	maxPayloadLength: 1024 * 4096, # keep payload bounded
+	upgrade: upgrade
+}
+
+def check workers
+	for worker of workers
+		if worker.idle?
+			break worker.check!
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      name: (identifier)
+      value: (object
+        (pair
+          key: (property_identifier)
+          value: (binary_expression
+            left: (number)
+            operator: (binary_operator)
+            right: (number)))
+        (comment)
+        (pair
+          key: (property_identifier)
+          value: (identifier)))))
+  (function_declaration
+    name: (identifier)
+    parameters: (formal_parameters
+      (identifier))
+    body: (statement_block
+      (for_statement
+        left: (identifier)
+        right: (identifier)
+        body: (block
+          (if_statement
+            condition: (member_expression
+              object: (identifier)
+              property: (property_identifier))
+            consequence: (block
+              (break_statement
+                (bang_expression
+                  function: (member_expression
+                    object: (identifier)
+                    property: (property_identifier)))))))))))
+
+================================================================================
+Inline fragment body
+================================================================================
+
+<>
+	for item, index in hits
+		<> display(item, index)
+
+--------------------------------------------------------------------------------
+
+(program
+  (tag_statement
+    (tag_fragment)
+    (block
+      (for_statement
+        (identifier)
+        (identifier)
+        (identifier)
+        (block
+          (tag_statement
+            (tag_fragment)
+            (call_expression
+              (identifier)
+              (arguments
+                (identifier)
+                (identifier)))))))))
+
+================================================================================
+Typed function parameter arrow type
+================================================================================
+
+def pub cond\T,setup\((walker:OPPubResults,item:(InstanceType<T>))=>any),options={}
+	OP.pub(cond,setup,options)
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    name: (identifier)
+    parameters: (formal_parameters
+      (typed_parameter)
+      (typed_parameter)
+      (assignment_expression
+        left: (identifier)
+        right: (object)))
+    body: (statement_block
+      (call_expression
+        function: (member_expression
+          object: (identifier)
+          property: (property_identifier))
+        arguments: (arguments
+          (identifier)
+          (identifier)
+          (identifier))))))
+
+================================================================================
+Method named static with typed parameters
+================================================================================
+
+class Server
+	def static path\string, dir\string, options = {}
+		dir = np.resolve(process.cwd!,dir)
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    name: (class_name
+      (identifier))
+    body: (class_body
+      member: (method_definition
+        name: (property_identifier)
+        parameters: (formal_parameters
+          (typed_parameter)
+          (typed_parameter)
+          (assignment_expression
+            left: (identifier)
+            right: (object)))
+        body: (statement_block
+          (assignment_expression
+            left: (identifier)
+            right: (call_expression
+              function: (member_expression
+                object: (identifier)
+                property: (property_identifier))
+              arguments: (arguments
+                (bang_expression
+                  function: (member_expression
+                    object: (identifier)
+                    property: (property_identifier)))
+                (identifier)))))))))
+
+================================================================================
+String interpolation parenless calls and updates
+================================================================================
+
+def headers age
+	headers['cache-control'] ||= `private, max-age={Math.floor age / 1000}`
+	self.namespace = "sp{counter++}"
+	let res = await sql`select * from {sql tbl} where id = {v1id} limit 1`
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    name: (identifier)
+    parameters: (formal_parameters
+      (identifier))
+    body: (statement_block
+      (augmented_assignment_expression
+        left: (subscript_expression
+          object: (identifier)
+          index: (string
+            (string_fragment)))
+        right: (template_string
+          (string_fragment)
+          (string_interpolation
+            expression: (parenless_call_expression
+              function: (member_expression
+                object: (identifier)
+                property: (property_identifier))
+              arguments: (parenless_call_raw_tail)))))
+      (assignment_expression
+        left: (member_expression
+          object: (identifier)
+          property: (property_identifier))
+        right: (string
+          (string_fragment)
+          (string_interpolation
+            expression: (update_expression
+              argument: (identifier)))))
+      (lexical_declaration
+        (variable_declarator
+          name: (identifier)
+          value: (unary_expression
+            argument: (call_expression
+              function: (identifier)
+              arguments: (template_string
+                (string_fragment)
+                (string_interpolation
+                  expression: (parenless_call_expression
+                    function: (identifier)
+                    arguments: (parenless_call_raw_tail)))
+                (string_fragment)
+                (string_interpolation
+                  expression: (identifier))
+                (string_fragment)))))))))
+
+================================================================================
+Call arguments with binary expressions
+================================================================================
+
+def restore-scroll-position
+	let maxTop = Math.max(el.scrollHeight - el.clientHeight, 0)
+	let target = data.local_scroll_top ?? Math.max(maxTop - (data.scroll_offset ?? 0), 0)
+	target = Math.min(target, maxTop)
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    name: (identifier)
+    body: (statement_block
+      (lexical_declaration
+        (variable_declarator
+          name: (identifier)
+          value: (call_expression
+            function: (member_expression
+              object: (identifier)
+              property: (property_identifier))
+            arguments: (arguments
+              (binary_expression
+                left: (member_expression
+                  object: (identifier)
+                  property: (property_identifier))
+                operator: (binary_operator)
+                right: (member_expression
+                  object: (identifier)
+                  property: (property_identifier)))
+              (number)))))
+      (lexical_declaration
+        (variable_declarator
+          name: (identifier)
+          value: (binary_expression
+            left: (member_expression
+              object: (identifier)
+              property: (property_identifier))
+            operator: (binary_operator)
+            right: (call_expression
+              function: (member_expression
+                object: (identifier)
+                property: (property_identifier))
+              arguments: (arguments
+                (binary_expression
+                  left: (identifier)
+                  operator: (binary_operator)
+                  right: (parenthesized_expression
+                    (binary_expression
+                      left: (member_expression
+                        object: (identifier)
+                        property: (property_identifier))
+                      operator: (binary_operator)
+                      right: (number))))
+                (number))))))
+      (assignment_expression
+        left: (identifier)
+        right: (call_expression
+          function: (member_expression
+            object: (identifier)
+            property: (property_identifier))
+          arguments: (arguments
+            (identifier)
+            (identifier)))))))
+
+================================================================================
+Private typed declarations inside method body
+================================================================================
+
+def constructor params, branch\IDEStream?
+	#actionCode\number
+	#stream\IDEStream
+	params = params
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    name: (identifier)
+    parameters: (formal_parameters
+      (identifier)
+      (typed_parameter))
+    body: (statement_block
+      (type_cast_expression)
+      (type_cast_expression)
+      (assignment_expression
+        left: (identifier)
+        right: (identifier)))))
+
+================================================================================
+Declare field with parenthesized function union type
+================================================================================
+
+global class OPIterable<T> < Array<T>
+	#
+	declare $sorter\(OPSortFunction | (a:T,b:T)=>number)
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier)
+      (type_parameters))
+    (class_heritage
+      (type_reference))
+    (class_body
+      (comment)
+      (field_definition
+        (property_identifier)
+        (type_reference)))))
+
+================================================================================
+Try augmented assignment expression
+================================================================================
+
+def run
+	try OP.context.roles |= OPSRV
+	try
+		yes
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    name: (identifier)
+    body: (statement_block
+      (unary_expression
+        argument: (augmented_assignment_expression
+          left: (member_expression
+            object: (member_expression
+              object: (identifier)
+              property: (property_identifier))
+            property: (property_identifier))
+          right: (identifier)))
+      (try_statement
+        body: (block
+          (yes))))))
+
+================================================================================
+Computed static method with instanceof
+================================================================================
+
+global class OPType < OPBase
+	static def [Symbol.hasInstance] val
+		(val.prototype instanceof OPObject) or val === OPObject
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    modifier: (class_modifier)
+    name: (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    body: (class_body
+      member: (method_definition
+        name: (computed_property_name
+          (member_expression
+            object: (identifier)
+            property: (property_identifier)))
+        parameters: (formal_parameters
+          (identifier))
+        body: (statement_block
+          (binary_expression
+            left: (parenthesized_expression
+              (binary_expression
+                left: (member_expression
+                  object: (identifier)
+                  property: (property_identifier))
+                operator: (binary_operator)
+                right: (identifier)))
+            operator: (binary_operator)
+            right: (identifier)
+            operator: (binary_operator)
+            right: (identifier)))))))
+
+================================================================================
+Exported at-property class name
+================================================================================
+
+export class @prop
+	callback = null
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_statement
+    declaration: (class_declaration
+      name: (class_name
+        (at_property_identifier))
+      body: (class_body
+        member: (field_definition
+          property: (property_identifier)
+          value: (null))))))
+
+================================================================================
+Union and unicode type references
+================================================================================
+
+global class CachedResource < OPObject
+	static def from-url(url\string|URL)
+		url
+
+global class OPRefField<T> < OPEmbedField<T>
+	declare $options\ƒ?
+
+def @ref<T extends ƒc = typeof OPObject>\OPRefField<OPInstanceType<T>> type\T?
+	new OPRefField(type ?? OPObject)
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    modifier: (class_modifier)
+    name: (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    body: (class_body
+      member: (method_definition
+        name: (property_identifier)
+        parameters: (formal_parameters
+          (typed_parameter))
+        body: (statement_block
+          (identifier)))))
+  (class_declaration
+    modifier: (class_modifier)
+    name: (class_name
+      (identifier)
+      (type_parameters))
+    (class_heritage
+      (type_reference))
+    body: (class_body
+      member: (field_definition
+        property: (property_identifier)
+        type: (type_reference))))
+  (function_declaration
+    name: (decorated_method_name
+      name: (decorator_identifier)
+      (type_parameters)
+      type: (type_reference))
+    parameters: (formal_parameters
+      (typed_parameter))
+    body: (statement_block
+      (new_expression
+        constructor: (identifier)
+        arguments: (arguments
+          (binary_expression
+            left: (identifier)
+            operator: (binary_operator)
+            right: (identifier)))))))
+
+================================================================================
+While update condition
+================================================================================
+
+while current++ < colsCount
+	insertCol!
+
+--------------------------------------------------------------------------------
+
+(program
+  (while_statement
+    (update_condition_expression)
+    (block
+      (bang_expression
+        (identifier)))))

@@ -13,6 +13,63 @@
     - to run a specific test containing "only" : `npm run test --watch -- -f only`
     - to debug a specific test: `npm run test --watch -- -d -f only`
 
+### Coverage and CI
+
+Current local practical coverage is below the 80% target:
+
+- `../scrimba-next`: `700/1033` clean files, `67.76%`.
+- `../op`: `171/239` clean files, `71.55%`.
+
+The current blocker list and next work are tracked in
+`docs/practical-roadmap.md` and `docs/practical-shortcomings.md`.
+
+Run the normal local gate:
+
+```
+npm test
+```
+
+The test scripts set `HOME=$PWD/.tmp/tree-sitter-home` for tree-sitter so the
+compiled parser cache is written inside the ignored workspace temp directory
+instead of `~/.tree-sitter`.
+
+Run the practical coverage check against sibling `../scrimba-next` and `../op`
+repositories:
+
+```
+npm run test:practical-coverage
+```
+
+That command is the 80% target gate and currently fails until practical
+coverage reaches the documented target.
+
+For failed-file and byte-coverage diagnostics:
+
+```
+npm run report:practical-coverage
+```
+
+Check that generated parser artifacts are committed after changing
+`grammar.imba`:
+
+```
+npm run check:generated
+```
+
+Current design decisions, coverage status, and tradeoffs are documented in
+`docs/grammar-design-status.md`.
+
+The current 80% blocker audit is documented in
+`docs/practical-coverage-blockers.md`.
+
+The parser architecture decision is documented in
+`docs/tree-sitter-design-evaluation.md`.
+
+Current parser budget is enforced by `npm test` through
+`scripts/check-parser-metrics.js`. The grammar deliberately uses compact raw
+tokens for some Imba constructs, especially types and parenless call tails, to
+keep the Zed wasm under the documented size cap.
+
 ### Debugging
 	- In order to debug indentation logic, check the scanner code, add print statements and (if you know how) add 
 	breakpoints in C code and step through them by using a C debugger. Something like this should work:

@@ -1,0 +1,245 @@
+================================================================================
+css blocks and shorthand values
+================================================================================
+global css @root
+	interpolate-size: allow-keywords
+	# base duration for transitions
+	1fxd:300ms .initing:0ms
+	1gih: 220px # grid item height
+	$sait: env(safe-area-inset-top,0px)
+	#accent:lch(55 66 270)
+
+--------------------------------------------------------------------------------
+
+(program
+  (css_statement
+    (css_selector)
+    (css_block
+      (css_rule
+        (css_part
+          (css_property
+            (css_property_name)))
+        (css_part
+          (css_value)))
+      (css_rule
+        (css_part
+          (comment)))
+      (css_rule
+        (css_part
+          (css_property
+            (css_property_name)))
+        (css_part
+          (css_number
+            (css_number_value)
+            (css_unit)))
+        (css_part
+          (css_property
+            (css_property_name)))
+        (css_part
+          (css_number
+            (css_number_value)
+            (css_unit))))
+      (css_rule
+        (css_part
+          (css_property
+            (css_property_name)))
+        (css_part
+          (css_number
+            (css_number_value)
+            (css_unit)))
+        (css_part
+          (comment)))
+      (css_rule
+        (css_part
+          (css_property
+            (css_property_name)))
+        (css_part
+          (css_function
+            (css_value)
+            (css_arguments))))
+      (css_rule
+        (css_part
+          (css_property
+            (css_property_name)))
+        (css_part
+          (css_function
+            (css_value)
+            (css_arguments)))))))
+
+================================================================================
+css parent selectors
+================================================================================
+global css
+	.field
+		t:-20px l:0px
+		o:0.5 ^@focin:1
+
+	^.ofield > .label d:none
+
+--------------------------------------------------------------------------------
+
+(program
+  (css_statement
+    (css_block
+      (css_rule
+        (css_part
+          (css_selector))
+        (css_block
+          (css_rule
+            (css_part
+              (css_property
+                (css_property_name)))
+            (css_part
+              (css_operator))
+            (css_part
+              (css_number
+                (css_number_value)
+                (css_unit)))
+            (css_part
+              (css_property
+                (css_property_name)))
+            (css_part
+              (css_number
+                (css_number_value)
+                (css_unit))))
+          (css_rule
+            (css_part
+              (css_property
+                (css_property_name)))
+            (css_part
+              (css_number
+                (css_number_value)))
+            (css_part
+              (css_property
+                (css_property_name)))
+            (css_part
+              (css_number
+                (css_number_value))))))
+      (css_rule
+        (css_part
+          (css_selector))
+        (css_part
+          (css_operator))
+        (css_part
+          (css_selector))
+        (css_part
+          (css_property
+            (css_property_name)))
+        (css_part
+          (css_value))))))
+
+================================================================================
+css data url value
+================================================================================
+
+global css
+	.op-checkbox
+		background-image: url(data:image/svg+xml;utf8,%3Csvg%20width=%2210%22%3E)
+
+--------------------------------------------------------------------------------
+
+(program
+  (css_statement
+    (css_block
+      (css_rule
+        (css_part
+          (css_selector))
+        (css_block
+          (css_rule
+            (css_part
+              (css_property
+                (css_property_name)))
+            (css_part
+              (css_function
+                (css_value)
+                (css_arguments)))))))))
+
+================================================================================
+css at selector shorthand
+================================================================================
+
+css @.done c:green6
+
+--------------------------------------------------------------------------------
+
+(program
+  (css_statement
+    (css_selector)
+    (css_property
+      (css_property_name))
+    (css_value)))
+
+================================================================================
+css statement header with parenthesized unit
+================================================================================
+
+css size:(1ics)px
+	path stroke:currentColor
+
+--------------------------------------------------------------------------------
+
+(program
+  (css_statement
+    (css_property
+      (css_property_name))
+    (css_group)
+    (css_value)
+    (css_block
+      (css_rule
+        (css_part
+          (css_value))
+        (css_part
+          (css_property
+            (css_property_name)))
+        (css_part
+          (css_value))))))
+
+================================================================================
+css interpolated values and var functions
+================================================================================
+
+global css
+	.loader
+		> animation:fade {total}ms linear infinite rd:1px
+		ff:var(--font-sans, -apple-system, system-ui, sans-serif)
+
+--------------------------------------------------------------------------------
+
+(program
+  (css_statement
+    (css_block
+      (css_rule
+        (css_part
+          (css_selector))
+        (css_block
+          (css_rule
+            (css_part
+              (css_operator))
+            (css_part
+              (css_property
+                (css_property_name)))
+            (css_part
+              (css_value))
+            (css_part
+              (css_interpolation))
+            (css_part
+              (css_value))
+            (css_part
+              (css_value))
+            (css_part
+              (css_value))
+            (css_part
+              (css_property
+                (css_property_name)))
+            (css_part
+              (css_number
+                (css_number_value)
+                (css_unit))))
+          (css_rule
+            (css_part
+              (css_property
+                (css_property_name)))
+            (css_part
+              (css_function
+                (css_value)
+                (css_arguments)))))))))

@@ -9,13 +9,21 @@
     "wasm": "wireit",
     "pg": "wireit",
     "test": "wireit",
+    "ci": "npm test && npm run check:generated && npm run report:practical-coverage -- --optional",
+    "check:generated": "git diff --exit-code -- grammar.js src/grammar.json src/node-types.json src/parser.c",
+    "test:corpus": "HOME=$PWD/.tmp/tree-sitter-home tree-sitter test",
+    "test:parser-metrics": "node scripts/check-parser-metrics.js",
+    "test:practical-coverage": "node scripts/check-practical-coverage.js",
+    "test:practical-coverage:details": "node scripts/check-practical-coverage.js --details --min 0",
+    "report:practical-coverage": "node scripts/check-practical-coverage.js --details --min 0",
+    "report:practical-shortcomings": "node scripts/isolate-practical-shortcomings.js",
     "only": "npm run test --watch -- -f only -d"
   },
   "wireit": {
     "wasm": {
       "command": "tree-sitter build-wasm",
       "dependencies": [
-        "build"
+        "generate-grammar"
       ]
     },
     "pg": {
@@ -32,13 +40,13 @@
       ]
     },
     "compile-grammar": {
-      "command": "imbac grammar.imba --cjs",
+      "command": "imbac grammar.imba --cjs && perl -0pi -e 's/[ \\t]+$//gm' grammar.js",
       "output": [
         "grammar.js"
       ],
       "files": [
         "grammar.imba",
-        "src/scanner.cc"
+        "src/scanner.c"
       ]
     },
     "generate-grammar": {
@@ -48,12 +56,18 @@
       ]
     },
     "test": {
-      "command": "tree-sitter test",
+      "command": "HOME=$PWD/.tmp/tree-sitter-home tree-sitter test && node scripts/check-parser-metrics.js",
       "dependencies": [
         "generate-grammar"
       ],
       "files": [
         "test/**/*"
+      ]
+    },
+    "test:practical-coverage": {
+      "command": "node scripts/check-practical-coverage.js",
+      "dependencies": [
+        "generate-grammar"
       ]
     }
   },

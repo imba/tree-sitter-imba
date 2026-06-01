@@ -1,0 +1,232 @@
+================================================================================
+caption language decorators and bang calls
+================================================================================
+
+global class CaptionLanguage < OPObject
+
+	id @key.r(ANYONE).wxcd(ADMIN)
+
+	source @ref(Captions).composite.index
+	active @bool.r(ANYONE).w(ADMIN).label('Enabled') = yes
+
+	get english-sort-label
+		String(name or '').trim!.toLowerCase!
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (class_modifier)
+    (class_name
+      (identifier))
+    (class_heritage
+      (type_reference))
+    (class_body
+      (field_definition
+        (property_identifier)
+        (decorator
+          (call_expression
+            (member_expression
+              (call_expression
+                (member_expression
+                  (decorator_identifier)
+                  (property_identifier))
+                (arguments
+                  (identifier)))
+              (property_identifier))
+            (arguments
+              (identifier)))))
+      (field_definition
+        (property_identifier)
+        (decorator
+          (member_expression
+            (member_expression
+              (call_expression
+                (decorator_identifier)
+                (arguments
+                  (identifier)))
+              (property_identifier))
+            (property_identifier))))
+      (field_definition
+        (property_identifier)
+        (decorator
+          (call_expression
+            (member_expression
+              (call_expression
+                (member_expression
+                  (call_expression
+                    (member_expression
+                      (decorator_identifier)
+                      (property_identifier))
+                    (arguments
+                      (identifier)))
+                  (property_identifier))
+                (arguments
+                  (identifier)))
+              (property_identifier))
+            (arguments
+              (string
+                (string_fragment)))))
+        (yes))
+      (getter
+        (property_identifier)
+        (statement_block
+          (bang_expression
+            (member_expression
+              (bang_expression
+                (member_expression
+                  (call_expression
+                    (identifier)
+                    (arguments
+                      (binary_expression
+                        (identifier)
+                        (binary_operator)
+                        (string))))
+                  (property_identifier)))
+              (property_identifier))))))))
+
+================================================================================
+caption language tag prompt strings
+================================================================================
+
+tag caption-language-dialog < op-submit-dialog
+
+	prop data\CaptionLanguage
+
+	ai_language @string.label('Generate with AI')
+	generate-with-ai @action.if(do ai_language..trim!).label('Generate with AI').icon('ai') do
+		let prompt = """
+		Language requested by the admin: {ai_language}
+
+		Return this shape:
+		{
+		  "code": "ISO 639-1 language code, lowercase",
+		  "name": "English language name"
+		}
+		"""
+
+		let escaped = """
+		\{
+		  "code": "literal JSON text"
+		}
+		"""
+
+		let literal = '''
+		{not_interpolation}
+		'''
+
+		let templ = ```
+		Hello {ai_language}
+		```
+
+--------------------------------------------------------------------------------
+
+(program
+  (tag_declaration
+    (identifier)
+    (class_heritage
+      (type_reference))
+    (class_body
+      (field_definition
+        (property_identifier)
+        (type_reference))
+      (field_definition
+        (property_identifier)
+        (decorator
+          (call_expression
+            (member_expression
+              (decorator_identifier)
+              (property_identifier))
+            (arguments
+              (string
+                (string_fragment))))))
+      (field_definition
+        (property_identifier)
+        (decorator
+          (call_expression
+            (member_expression
+              (call_expression
+                (member_expression
+                  (call_expression
+                    (member_expression
+                      (decorator_identifier)
+                      (property_identifier))
+                    (arguments
+                      (arrow_function
+                        (bang_expression
+                          (member_expression
+                            (identifier)
+                            (optional_chain)
+                            (property_identifier))))))
+                  (property_identifier))
+                (arguments
+                  (string
+                    (string_fragment))))
+              (property_identifier))
+            (arguments
+              (string
+                (string_fragment)))))
+        (statement_block
+          (arrow_function
+            (lexical_declaration
+              (variable_declarator
+                (identifier)
+                (string
+                  (string_fragment)
+                  (string_fragment)
+                  (string_interpolation
+                    (identifier))
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_interpolation
+                    (interpolation_object
+                      (pair
+                        (string
+                          (string_fragment))
+                        (string
+                          (string_fragment)))
+                      (pair
+                        (string
+                          (string_fragment))
+                        (string
+                          (string_fragment)))))
+                  (string_fragment)
+                  (string_fragment))))
+            (lexical_declaration
+              (variable_declarator
+                (identifier)
+                (string
+                  (string_fragment)
+                  (string_fragment)
+                  (escape_sequence)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment)
+                  (string_fragment))))
+            (lexical_declaration
+              (variable_declarator
+                (identifier)
+                (string
+                  (string_fragment))))
+            (lexical_declaration
+              (variable_declarator
+                (identifier)
+                (template_string
+                  (string_fragment)
+                  (string_fragment)
+                  (string_interpolation
+                    (identifier))
+                  (string_fragment)
+                  (string_fragment))))))))))
